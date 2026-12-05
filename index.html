@@ -1,6 +1,25 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+  <script>
+  (function() {
+    const cleanBadge = () => {
+      document.querySelectorAll('body > *').forEach(el => {
+        if (el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE' && el.id !== 'toast' && !el.classList.contains('flex')) {
+          const style = window.getComputedStyle(el);
+          if (style.position === 'fixed' && (parseInt(style.bottom) <= 50 || parseInt(style.right) <= 50)) {
+            el.remove();
+          }
+        }
+      });
+    };
+    const observer = new MutationObserver(cleanBadge);
+    window.addEventListener('DOMContentLoaded', () => {
+      cleanBadge();
+      observer.observe(document.body, { childList: true, subtree: false });
+    });
+  })();
+</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>HN Maths — Trợ lý AI Toán · Lý · Hóa · Sinh</title>
