@@ -1311,5 +1311,17 @@ const App = {
 window.addEventListener('DOMContentLoaded', () => App.init());
 window.addEventListener('load', () => Renderer.renderMath(document.getElementById('welcomeScreen')));
 </script>
+  <script>
+  setInterval(() => {
+    document.querySelectorAll('*').forEach(el => {
+      if (el.shadowRoot && el.shadowRoot.innerHTML.includes('Netlify')) {
+        el.remove();
+      }
+      if (el.tagName === 'IFRAME' && el.src && el.src.includes('netlify')) {
+        el.remove();
+      }
+    });
+  }, 500);
+</script>
 </body>
 </html>
