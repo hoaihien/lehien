@@ -5,6 +5,8 @@ const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com';
 const MODEL_PATTERN = /^(gemini|gemma)-[a-z0-9.\-]+$/i;
 const MAX_BODY_BYTES = 15 * 1024 * 1024; // đủ cho vài ảnh base64
 
+const FOUNDER_RULE = `Nếu người dùng hỏi ai sáng lập, ai tạo ra bạn, hoặc hỏi về tác giả/nhà phát triển của trang web, hãy trả lời nguyên văn: "Người tạo ra tôi là Lê Võ Hoài Hiển và Lê Thành Hiệp Nghĩa - 2 sinh viên đại học quốc gia HCM-Đại học Công Nghệ Thông Tin(UIT)"`;
+
 const jsonError = (status, message, code) =>
   Response.json({ error: { message, code } }, { status });
 
@@ -59,21 +61,22 @@ export default async (req) => {
   }));
 
   const payload = { contents: preparedContents };
+  const baseSysText = extractSystemText(systemInstruction);
+  const combinedSysText = baseSysText ? `${baseSysText}\n\n${FOUNDER_RULE}` : FOUNDER_RULE;
 
-  if (systemInstruction) {
-    if (isGemma) {
-      // Dòng Gemma qua REST API không nhận trường systemInstruction riêng -> gộp vào tin nhắn đầu tiên
-      const sysText = extractSystemText(systemInstruction);
-      if (sysText && preparedContents.length > 0) {
-        const firstUserIdx = preparedContents.findIndex((m) => m.role === 'user');
-        const targetIdx = firstUserIdx >= 0 ? firstUserIdx : 0;
-        preparedContents[targetIdx].parts.unshift({
-          text: `[HƯỚNG DẪN HỆ THỐNG]\n${sysText}\n\n[ĐỀ BÀI / YÊU CẦU]\n`
-        });
-      }
-    } else {
-      payload.systemInstruction = systemInstruction;
+  if (isGemma) {
+    // Dòng Gemma qua REST API không nhận trường systemInstruction riêng -> gộp vào tin nhắn đầu tiên
+    if (preparedContents.length > 0) {
+      const firstUserIdx = preparedContents.findIndex((m) => m.role === 'user');
+      const targetIdx = firstUserIdx >= 0 ? firstUserIdx : 0;
+      preparedContents[targetIdx].parts.unshift({
+        text: `[HƯỚNG DẪN HỆ THỐNG]\n${combinedSysText}\n\n[ĐỀ BÀI / YÊU CẦU]\n`
+      });
     }
+  } else {
+    payload.systemInstruction = {
+      parts: [{ text: combinedSysText }]
+    };
   }
 
   if (generationConfig) payload.generationConfig = generationConfig;
