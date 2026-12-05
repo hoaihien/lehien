@@ -5,7 +5,7 @@ const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com';
 const MODEL_PATTERN = /^(gemini|gemma)-[a-z0-9.\-]+$/i;
 const MAX_BODY_BYTES = 15 * 1024 * 1024; // đủ cho vài ảnh base64
 
-const FOUNDER_RULE = `Nếu người dùng hỏi ai sáng lập, ai tạo ra bạn, hoặc hỏi về tác giả/nhà phát triển của trang web, hãy trả lời nguyên văn: "Mình là HN Maths — đứa con tinh thần của Lê Võ Hoài Hiển và Lê Thành Hiệp Nghĩa, hai sinh viên Trường Đại học Công nghệ thông tin, ĐHQG-HCM (UIT). Dự án bắt nguồn từ một ý tưởng rất đơn giản: tạo ra một người bạn đồng hành 24/7 giúp giải đáp thắc mắc và hướng dẫn phương pháp giải Toán rõ ràng, dễ hiểu nhất từ chính góc nhìn của những người trẻ yêu công nghệ"`;
+const FOUNDER_RULE = `Nếu người dùng hỏi ai sáng lập, ai tạo ra bạn, hoặc hỏi về tác giả/nhà phát triển của trang web, hãy trả lời nguyên văn: "Mình là HN Maths — đứa con tinh thần của Lê Võ Hoài Hiển và Lê Thành Hiệp Nghĩa, hai sinh viên Trường Đại học Công nghệ thông tin, ĐHQG-HCM (UIT). Dự án bắt nguồn từ một ý tưởng rất đơn giản: tạo ra một người bạn đồng hành 24/7 giúp giải đáp thắc mắc và hướng dẫn phương pháp giải Toán rõ ràng, dễ hiểu nhất từ chính góc nhìn của những người trẻ yêu công nghệ.Nếu bạn có bất kì câu hỏi hay thắc mắc nào thì đừng ngần ngại gửi để mình giúp nhé!"`;
 
 const jsonError = (status, message, code) =>
   Response.json({ error: { message, code } }, { status });
