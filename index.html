@@ -426,8 +426,8 @@
 <!-- Floating: Liên hệ + Cuộn trang -->
 <div id="floatCluster" class="fixed right-3 sm:right-5 bottom-32 z-30 flex flex-col items-end gap-2">
   <div id="contactMenu" class="hidden flex-col gap-1.5 p-2 rounded-2xl border shadow-lg" style="background-color: var(--bg-card); border-color: var(--border-subtle);"></div>
-  <button onclick="App.toggleContactMenu()" class="px-3.5 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-lg flex items-center gap-1.5 transition-all hover:opacity-90" style="background-color: var(--accent); color: #fff;" title="Liên hệ hỗ trợ">
-    <span>💬</span><span>Liên hệ hỗ trợ</span>
+  <button onclick="App.toggleContactMenu()" class="w-10 h-10 rounded-full text-base shadow-lg flex items-center justify-center transition-all hover:opacity-90" style="background-color: var(--accent); color: #fff;" title="Liên hệ hỗ trợ">
+    <span>💬</span>
   </button>
   <button onclick="App.scrollChat('top')" class="w-10 h-10 rounded-full border shadow-md flex items-center justify-center transition-colors hover:opacity-90" style="background-color: var(--bg-card); border-color: var(--border-subtle); color: var(--text-secondary);" title="Lên đầu trang" aria-label="Cuộn lên đầu">
     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 15l7-7 7 7" /></svg>
@@ -505,10 +505,10 @@ const Config = Object.freeze({
     KNOWLEDGE_PREFIX: 'hn_maths_knowledge_v1::'
   },
   // >>> ĐIỀN THÔNG TIN LIÊN HỆ HỖ TRỢ CỦA BẠN VÀO ĐÂY (để trống thì mục đó sẽ tự ẩn) <<<
-  CONTACT: {
-    zalo: '',      // số điện thoại Zalo hoặc link, ví dụ: '0901234567' hoặc 'https://zalo.me/0901234567'
-    facebook: '',  // ví dụ: 'https://facebook.com/ten-trang-cua-ban'
-    phone: ''      // ví dụ: '0901234567'
+    CONTACT: {
+    zalo: '/zalo?a=1',   // số thật nằm trong biến ZALO_ADMIN_1 trên Cloudflare
+    facebook: '',
+    phone: ''
   },
   MAX_KNOWLEDGE_ITEMS: 50,
   MAX_KNOWLEDGE_CHARS: 600,
@@ -517,7 +517,7 @@ THÔNG TIN VỀ ĐỘI NGŨ SÁNG LẬP (chỉ dùng khi người dùng hỏi v�
 - **Lê Võ Hoài Hiển** và **Lê Thành Hiệp Nghĩa** đều là sinh viên Trường Đại học Công nghệ Thông tin, ĐHQG-HCM (UIT) và là hai người đồng sáng lập ra HN Maths AI — dự án ứng dụng trí tuệ nhân tạo hỗ trợ giải đáp, hướng dẫn phương pháp tư duy Toán học 24/7 một cách rõ ràng, dễ hiểu cho học sinh, sinh viên.
 - Khi được hỏi chung về "người sáng lập / ai tạo ra HN Maths": giới thiệu cả hai bạn như trên.
 - Khi được hỏi riêng về một trong hai bạn: xác nhận bạn đó là sinh viên UIT, ĐHQG-HCM và là một trong hai đồng sáng lập HN Maths AI. KHÔNG bịa thêm thông tin cá nhân nào khác (ngày sinh, quê quán, điểm số, đời tư...) ngoài những gì nêu trên; nếu được hỏi thêm, nói thẳng là mình chưa có thông tin đó.`,
-  API_ENDPOINT: '/.netlify/functions/gemini',
+  API_ENDPOINT: '/gemini',
   DEFAULT_MODEL: 'gemma-4-31b-it',
   FALLBACK_MODELS: ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'],
   MODE_META: {
@@ -1506,19 +1506,19 @@ const App = {
 
   /* --- Nút liên hệ & cuộn trang --- */
   toggleContactMenu() {
-    const menu = document.getElementById('contactMenu');
-    if (!menu.classList.contains('hidden')) { menu.classList.replace('flex', 'hidden'); return; }
-    const c = Config.CONTACT;
-    const items = [];
-    if (c.zalo) items.push(['💙 Zalo', /^https?:/i.test(c.zalo) ? c.zalo : `https://zalo.me/${c.zalo.replace(/\D/g, '')}`]);
-    if (c.facebook) items.push(['📘 Facebook', c.facebook]);
-    if (c.phone) items.push(['📞 Gọi ' + c.phone, `tel:${c.phone.replace(/[^\d+]/g, '')}`]);
-    if (!items.length) { this.showToast('Chưa cấu hình thông tin liên hệ (xem Config.CONTACT).'); return; }
-    menu.innerHTML = items.map(([label, href]) =>
-      `<a href="${Renderer.escapeHtml(href)}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl text-sm whitespace-nowrap hover:bg-black/5 dark:hover:bg-white/10" style="color: var(--text-primary);">${Renderer.escapeHtml(label)}</a>`
-    ).join('');
-    menu.classList.replace('hidden', 'flex');
-  },
+  const menu = document.getElementById('contactMenu');
+  if (!menu.classList.contains('hidden')) { menu.classList.replace('flex', 'hidden'); return; }
+  const c = Config.CONTACT;
+  const items = [];
+  if (c.zalo) items.push(['💙 Chat qua Zalo', /^(https?:|\/)/i.test(c.zalo) ? c.zalo : `https://zalo.me/${c.zalo.replace(/\D/g, '')}`]);
+  if (c.facebook) items.push(['📘 Facebook', c.facebook]);
+  if (c.phone) items.push(['📞 Gọi điện hỗ trợ', `tel:${c.phone.replace(/[^\d+]/g, '')}`]);
+  if (!items.length) { this.showToast('Chưa cấu hình thông tin liên hệ (xem Config.CONTACT).'); return; }
+  menu.innerHTML = items.map(([label, href]) =>
+    `<a href="${Renderer.escapeHtml(href)}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl text-sm whitespace-nowrap hover:bg-black/5 dark:hover:bg-white/10" style="color: var(--text-primary);">${Renderer.escapeHtml(label)}</a>`
+  ).join('');
+  menu.classList.replace('hidden', 'flex');
+},
   scrollChat(where) {
     const c = document.getElementById('chatContainer');
     c.scrollTo({ top: where === 'top' ? 0 : c.scrollHeight, behavior: 'smooth' });
