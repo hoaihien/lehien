@@ -30,8 +30,6 @@ export async function onRequestPost(context) {
       generationConfig: body.generationConfig || {}
     };
 
-    // Nếu có GEMINI_BASE_URL (Cloudflare AI Gateway) thì đi qua gateway để tránh lỗi
-    // "User location is not supported"; nếu không có thì gọi thẳng Google như cũ.
     const base = (env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/+$/, '');
     const url = `${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
@@ -40,7 +38,6 @@ export async function onRequestPost(context) {
       headers: {
         'Content-Type': 'application/json',
         'x-goog-api-key': apiKey,
-        // Chỉ cần khi AI Gateway bật xác thực (Authenticated Gateway)
         ...(env.CF_AIG_TOKEN ? { 'cf-aig-authorization': `Bearer ${env.CF_AIG_TOKEN}` } : {})
       },
       body: JSON.stringify(payload)
@@ -72,7 +69,6 @@ export async function onRequestOptions() {
   });
 }
 
-// Đường kiểm tra nhanh: mở https://<tên-miền-của-bạn>/gemini trên trình duyệt
 export async function onRequestGet({ env }) {
   return new Response(
     JSON.stringify({
