@@ -39,7 +39,9 @@ export async function onRequestPost(context) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey
+        'x-goog-api-key': apiKey,
+        // Chỉ cần khi AI Gateway bật xác thực (Authenticated Gateway)
+        ...(env.CF_AIG_TOKEN ? { 'cf-aig-authorization': `Bearer ${env.CF_AIG_TOKEN}` } : {})
       },
       body: JSON.stringify(payload)
     });
@@ -68,4 +70,18 @@ export async function onRequestOptions() {
       'Access-Control-Allow-Headers': 'Content-Type'
     }
   });
+}
+
+// Đường kiểm tra nhanh: mở https://<tên-miền-của-bạn>/gemini trên trình duyệt
+export async function onRequestGet({ env }) {
+  return new Response(
+    JSON.stringify({
+      ok: true,
+      message: 'Hàm /gemini đang chạy.',
+      hasApiKey: Boolean(env.GEMINI_API_KEY),
+      hasBaseUrl: Boolean(env.GEMINI_BASE_URL),
+      hasAigToken: Boolean(env.CF_AIG_TOKEN)
+    }),
+    { headers: { 'Content-Type': 'application/json; charset=utf-8' } }
+  );
 }
