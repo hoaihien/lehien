@@ -1,25 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <script>
-  (function() {
-    const cleanBadge = () => {
-      document.querySelectorAll('body > *').forEach(el => {
-        if (el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE' && el.id !== 'toast' && !el.classList.contains('flex')) {
-          const style = window.getComputedStyle(el);
-          if (style.position === 'fixed' && (parseInt(style.bottom) <= 50 || parseInt(style.right) <= 50)) {
-            el.remove();
-          }
-        }
-      });
-    };
-    const observer = new MutationObserver(cleanBadge);
-    window.addEventListener('DOMContentLoaded', () => {
-      cleanBadge();
-      observer.observe(document.body, { childList: true, subtree: false });
-    });
-  })();
-</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>HN Maths — Trợ lý AI Toán · Lý · Hóa · Sinh</title>
@@ -43,17 +24,6 @@
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 
 <style>
-  /* Ẩn hoàn toàn badge Powered by Netlify trên mọi thiết bị */
-a[href*="netlify.com"],
-a[aria-label*="Netlify"],
-div[id*="netlify"],
-div[class*="netlify"],
-iframe[src*="netlify"] {
-  display: none !important;
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
   :root {
     --bg-main: #ffffff;
     --bg-sidebar: #f0f4f9;
@@ -263,6 +233,14 @@ iframe[src*="netlify"] {
 
   <!-- Footer Controls -->
   <div class="p-3 border-t space-y-1.5" style="border-color: var(--border-subtle);">
+    <button onclick="App.openNameModal()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition-colors hover:bg-black/5 dark:hover:bg-white/5">
+      <span class="flex items-center gap-3 min-w-0"><span>👤</span><span id="userNameLabel" class="truncate">Nhập tên của bạn</span></span>
+      <span class="text-xs" style="color: var(--text-muted);">Đổi</span>
+    </button>
+    <button onclick="App.openKnowledgeModal()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition-colors hover:bg-black/5 dark:hover:bg-white/5">
+      <span class="flex items-center gap-3"><span>🧠</span><span>Kiến thức đã dạy AI</span></span>
+      <span id="kbBadge" class="text-xs px-2 py-0.5 rounded-full" style="background-color: var(--bg-surface-hover); color: var(--text-muted);">0</span>
+    </button>
     <button onclick="App.toggleTheme()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition-colors hover:bg-black/5 dark:hover:bg-white/5">
       <span class="flex items-center gap-3">
         <span id="themeIcon">🌙</span>
@@ -287,6 +265,9 @@ iframe[src*="netlify"] {
       </span>
     </div>
     <div class="flex items-center gap-1">
+      <button onclick="App.openKnowledgeModal()" class="px-3 py-1.5 rounded-full text-xs font-medium transition-all hover:opacity-90 flex items-center gap-1.5" style="background-color: var(--accent-soft); color: var(--accent-text);" title="Dạy kiến thức mới cho AI / xem lại kho kiến thức">
+        <span>🧠</span><span class="hidden sm:inline">Dạy AI</span>
+      </button>
       <button onclick="App.toggleTheme()" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors" title="Chuyển giao diện Sáng / Tối" aria-label="Chuyển giao diện">
         <span id="headerThemeIcon" class="text-lg">🌙</span>
       </button>
@@ -442,6 +423,58 @@ iframe[src*="netlify"] {
   </footer>
 </main>
 
+<!-- Floating: Liên hệ + Cuộn trang -->
+<div id="floatCluster" class="fixed right-3 sm:right-5 bottom-32 z-30 flex flex-col items-end gap-2">
+  <div id="contactMenu" class="hidden flex-col gap-1.5 p-2 rounded-2xl border shadow-lg" style="background-color: var(--bg-card); border-color: var(--border-subtle);"></div>
+  <button onclick="App.toggleContactMenu()" class="px-3.5 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-lg flex items-center gap-1.5 transition-all hover:opacity-90" style="background-color: var(--accent); color: #fff;" title="Liên hệ hỗ trợ">
+    <span>💬</span><span>Liên hệ hỗ trợ</span>
+  </button>
+  <button onclick="App.scrollChat('top')" class="w-10 h-10 rounded-full border shadow-md flex items-center justify-center transition-colors hover:opacity-90" style="background-color: var(--bg-card); border-color: var(--border-subtle); color: var(--text-secondary);" title="Lên đầu trang" aria-label="Cuộn lên đầu">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 15l7-7 7 7" /></svg>
+  </button>
+  <button onclick="App.scrollChat('bottom')" class="w-10 h-10 rounded-full border shadow-md flex items-center justify-center transition-colors hover:opacity-90" style="background-color: var(--bg-card); border-color: var(--border-subtle); color: var(--text-secondary);" title="Xuống cuối trang" aria-label="Cuộn xuống cuối">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7" /></svg>
+  </button>
+</div>
+
+<!-- Modal: Tên người dùng -->
+<div id="nameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
+  <div class="w-full max-w-sm rounded-3xl p-5 shadow-2xl border" style="background-color: var(--bg-card); border-color: var(--border-subtle);">
+    <div class="font-semibold text-base mb-1">👤 Bạn tên là gì?</div>
+    <div class="text-xs mb-3" style="color: var(--text-muted);">Tên chỉ lưu trên trình duyệt này, dùng để mình gọi bạn và lưu riêng kho kiến thức bạn dạy cho mình.</div>
+    <input id="nameInput" maxlength="30" placeholder="Nhập tên của bạn..." class="w-full px-4 py-2.5 rounded-xl border outline-none text-sm" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);" onkeydown="if(event.key==='Enter')App.saveName()" />
+    <div class="flex justify-end gap-2 mt-4">
+      <button onclick="App.skipName()" class="px-4 py-2 rounded-full text-sm hover:bg-black/5 dark:hover:bg-white/10" style="color: var(--text-secondary);">Bỏ qua</button>
+      <button onclick="App.saveName()" class="px-4 py-2 rounded-full text-sm font-medium" style="background-color: var(--accent); color: #fff;">Lưu tên</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Kho kiến thức tự học -->
+<div id="kbModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-sm" onclick="App.closeKnowledgeModal()">
+  <div class="w-full max-w-lg max-h-[88vh] rounded-3xl shadow-2xl border flex flex-col overflow-hidden" style="background-color: var(--bg-card); border-color: var(--border-subtle);" onclick="event.stopPropagation()">
+    <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
+      <div>
+        <div class="font-semibold text-base">🧠 Dạy kiến thức mới cho AI</div>
+        <div class="text-xs mt-0.5" style="color: var(--text-muted);">Kho của: <b id="kbOwner">khách</b> · Mình sẽ áp dụng ở mọi câu hỏi sau.</div>
+      </div>
+      <button onclick="App.closeKnowledgeModal()" class="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label="Đóng">✕</button>
+    </div>
+    <div class="p-5 overflow-y-auto flex-1">
+      <textarea id="kbInput" rows="3" maxlength="600" placeholder="Ví dụ: Quy ước của lớp mình: kí hiệu tổ hợp là C(n,k) thay vì C_n^k..." class="w-full px-4 py-2.5 rounded-xl border outline-none text-sm resize-none" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);"></textarea>
+      <div class="flex items-center justify-between mt-2">
+        <span class="text-[11px]" style="color: var(--text-muted);">Mẹo: trong khung chat, gõ "Hãy nhớ rằng ..." cũng được.</span>
+        <button onclick="App.addKnowledgeFromModal()" class="px-4 py-2 rounded-full text-sm font-medium shrink-0" style="background-color: var(--accent); color: #fff;">Dạy AI</button>
+      </div>
+      <div class="mt-5 mb-2 flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Đã dạy (<span id="kbCount">0</span>)</span>
+        <button onclick="App.clearKnowledge()" class="text-xs hover:underline" style="color: var(--text-muted);">Xóa tất cả</button>
+      </div>
+      <div id="kbList" class="space-y-2"></div>
+    </div>
+  </div>
+</div>
+
 <!-- SVG Zoom Modal -->
 <div id="svgZoomModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm" onclick="App.closeSvgModal()">
   <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
@@ -467,8 +500,23 @@ const Config = Object.freeze({
   STORAGE_KEYS: {
     CHATS: 'hn_maths_chats_v3',
     ACTIVE_CHAT: 'hn_maths_active_chat_v3',
-    THEME: 'hn_maths_theme_v1'
+    THEME: 'hn_maths_theme_v1',
+    USER_NAME: 'hn_maths_user_name_v1',
+    KNOWLEDGE_PREFIX: 'hn_maths_knowledge_v1::'
   },
+  // >>> ĐIỀN THÔNG TIN LIÊN HỆ HỖ TRỢ CỦA BẠN VÀO ĐÂY (để trống thì mục đó sẽ tự ẩn) <<<
+  CONTACT: {
+    zalo: '',      // số điện thoại Zalo hoặc link, ví dụ: '0901234567' hoặc 'https://zalo.me/0901234567'
+    facebook: '',  // ví dụ: 'https://facebook.com/ten-trang-cua-ban'
+    phone: ''      // ví dụ: '0901234567'
+  },
+  MAX_KNOWLEDGE_ITEMS: 50,
+  MAX_KNOWLEDGE_CHARS: 600,
+  FOUNDER_RULE: `
+THÔNG TIN VỀ ĐỘI NGŨ SÁNG LẬP (chỉ dùng khi người dùng hỏi về HN Maths AI, người tạo ra bạn hoặc về hai bạn này):
+- **Lê Võ Hoài Hiển** và **Lê Thành Hiệp Nghĩa** đều là sinh viên Trường Đại học Công nghệ Thông tin, ĐHQG-HCM (UIT) và là hai người đồng sáng lập ra HN Maths AI — dự án ứng dụng trí tuệ nhân tạo hỗ trợ giải đáp, hướng dẫn phương pháp tư duy Toán học 24/7 một cách rõ ràng, dễ hiểu cho học sinh, sinh viên.
+- Khi được hỏi chung về "người sáng lập / ai tạo ra HN Maths": giới thiệu cả hai bạn như trên.
+- Khi được hỏi riêng về một trong hai bạn: xác nhận bạn đó là sinh viên UIT, ĐHQG-HCM và là một trong hai đồng sáng lập HN Maths AI. KHÔNG bịa thêm thông tin cá nhân nào khác (ngày sinh, quê quán, điểm số, đời tư...) ngoài những gì nêu trên; nếu được hỏi thêm, nói thẳng là mình chưa có thông tin đó.`,
   API_ENDPOINT: '/.netlify/functions/gemini',
   DEFAULT_MODEL: 'gemma-4-31b-it',
   FALLBACK_MODELS: ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'],
@@ -541,6 +589,55 @@ const Storage = {
         this.saveChats();
       }
     }
+  }
+};
+
+/* ============================================================
+   3b. USER MEMORY: TÊN NGƯỜI DÙNG + KHO KIẾN THỨC TỰ HỌC
+   ============================================================ */
+const Memory = {
+  userName() {
+    try { return (localStorage.getItem(Config.STORAGE_KEYS.USER_NAME) || '').trim(); } catch { return ''; }
+  },
+  hasAskedName() {
+    try { return localStorage.getItem(Config.STORAGE_KEYS.USER_NAME) !== null; } catch { return true; }
+  },
+  setUserName(name) {
+    try { localStorage.setItem(Config.STORAGE_KEYS.USER_NAME, name); } catch {}
+  },
+  key() {
+    const n = this.userName().toLowerCase();
+    return Config.STORAGE_KEYS.KNOWLEDGE_PREFIX + (n || 'guest');
+  },
+  load() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(this.key()) || '[]');
+      return Array.isArray(arr) ? arr.filter(x => x && typeof x.text === 'string') : [];
+    } catch { return []; }
+  },
+  save(list) {
+    try { localStorage.setItem(this.key(), JSON.stringify(list)); return true; } catch { return false; }
+  },
+  add(rawText) {
+    const text = String(rawText || '').replace(/\s+/g, ' ').trim().slice(0, Config.MAX_KNOWLEDGE_CHARS);
+    if (text.length < 5) return { ok: false, reason: 'short' };
+    const list = this.load();
+    if (list.some(x => x.text.toLowerCase() === text.toLowerCase())) return { ok: false, reason: 'dup' };
+    list.push({ text, at: Date.now() });
+    while (list.length > Config.MAX_KNOWLEDGE_ITEMS) list.shift();
+    return this.save(list) ? { ok: true, text } : { ok: false, reason: 'storage' };
+  },
+  remove(index) {
+    const list = this.load();
+    list.splice(index, 1);
+    this.save(list);
+  },
+  clear() { this.save([]); },
+  // Nhận diện câu lệnh dạy: "Hãy nhớ rằng ...", "Ghi nhớ kiến thức này: ..."
+  extractTeachCommand(text) {
+    const t = String(text || '').normalize('NFC').trim();
+    const m = t.match(/^(?:bạn\s+)?(?:hãy\s+(?:ghi\s+nhớ|nhớ)|ghi\s+nhớ|nhớ\s+rằng)(?:\s+kiến\s+thức\s+này)?(?:\s+rằng)?\s*[:,\-–]?\s*([\s\S]{5,})$/i);
+    return m ? m[1].trim() : null;
   }
 };
 
@@ -801,7 +898,23 @@ CHẾ ĐỘ ĐANG CHỌN: VẼ HÌNH / SƠ ĐỒ VÀ GIẢI
 - SAU ĐÓ trình bày lời giải chi tiết từng bước gắn với hình vẽ và kiểm tra lại đáp án.`
     };
 
-    return `${coreRules}\n${visionDirective}\n${modeDirectives[mode] || modeDirectives.direct}`;
+    return `${coreRules}\n${Config.FOUNDER_RULE}\n${this.buildPersonalContext()}\n${visionDirective}\n${modeDirectives[mode] || modeDirectives.direct}`;
+  },
+
+  // Nạp tên người dùng + kho kiến thức tự học vào "não" AI ở mỗi lượt hỏi
+  buildPersonalContext() {
+    const name = Memory.userName().replace(/["\n\r]/g, ' ').slice(0, 30);
+    const kb = Memory.load().slice(-30);
+    let out = '';
+    if (name) {
+      out += `\nTHÔNG TIN NGƯỜI DÙNG:\n- Tên người dùng: "${name}". Có thể thỉnh thoảng gọi tên cho thân thiện nhưng vẫn xưng "mình" và gọi "bạn".`;
+    }
+    if (kb.length) {
+      out += `\nKIẾN THỨC NGƯỜI DÙNG ĐÃ DẠY (bộ nhớ tự học):\n` +
+        kb.map((k, i) => `${i + 1}. ${k.text}`).join('\n') +
+        `\n- Hãy áp dụng đúng các quy ước / phương pháp / công thức trên khi chúng liên quan đến câu hỏi hiện tại.\n- Nếu một mục dạy rõ ràng SAI về mặt khoa học, đừng làm theo mù quáng: nói rõ chỗ sai một cách lịch sự và nêu cách đúng.\n- Chỉ nhắc lại các mục này khi cần, không liệt kê thừa.`;
+    }
+    return out;
   },
 
   async callModel(modelName, contents, systemInstruction, mode, signal, useThinking = true) {
@@ -901,6 +1014,8 @@ const App = {
     this.renderCurrentChat();
     this.updateMascotSlots();
     this.setMode('direct');
+    this.updateUserUI();
+    if (!Memory.hasAskedName()) setTimeout(() => this.openNameModal(), 400);
   },
 
   /* --- Theme --- */
@@ -1062,6 +1177,13 @@ const App = {
     const text = overrideText !== null ? overrideText.trim() : input.value.trim();
     const hasImage = Boolean(State.pendingImage.base64);
     if (!text && !hasImage) return;
+
+    // Lệnh dạy AI: "Hãy nhớ rằng ..." -> lưu vào kho kiến thức, không cần gọi mô hình
+    const taught = !hasImage ? Memory.extractTeachCommand(text) : null;
+    if (taught) {
+      this.handleTeachCommand(text, taught, overrideText === null);
+      return;
+    }
 
     const msgMode = State.currentMode;
     const defaultUserPrompt = msgMode === 'mcq'
@@ -1283,6 +1405,125 @@ const App = {
     this.showToast('Đã tải xuống hình vẽ SVG!');
   },
 
+  /* --- Tên người dùng --- */
+  updateUserUI() {
+    const name = Memory.userName();
+    document.getElementById('userNameLabel').textContent = name ? name : 'Nhập tên của bạn';
+    const count = Memory.load().length;
+    document.getElementById('kbBadge').textContent = count;
+  },
+  openNameModal() {
+    document.getElementById('nameInput').value = Memory.userName();
+    document.getElementById('nameModal').classList.replace('hidden', 'flex');
+    setTimeout(() => document.getElementById('nameInput').focus(), 50);
+  },
+  closeNameModal() {
+    document.getElementById('nameModal').classList.replace('flex', 'hidden');
+  },
+  saveName() {
+    const name = document.getElementById('nameInput').value.replace(/\s+/g, ' ').trim().slice(0, 30);
+    if (!name) { this.showToast('Bạn hãy nhập tên nhé!'); return; }
+    Memory.setUserName(name);
+    this.closeNameModal();
+    this.updateUserUI();
+    this.showToast(`Chào ${name}! Kho kiến thức của bạn đã sẵn sàng.`);
+  },
+  skipName() {
+    if (!Memory.hasAskedName()) Memory.setUserName('');
+    this.closeNameModal();
+    this.updateUserUI();
+  },
+
+  /* --- Kho kiến thức tự học --- */
+  openKnowledgeModal() {
+    this.renderKnowledge();
+    document.getElementById('kbModal').classList.replace('hidden', 'flex');
+    this.toggleSidebar(false);
+  },
+  closeKnowledgeModal() {
+    document.getElementById('kbModal').classList.replace('flex', 'hidden');
+  },
+  renderKnowledge() {
+    const list = Memory.load();
+    document.getElementById('kbOwner').textContent = Memory.userName() || 'khách';
+    document.getElementById('kbCount').textContent = list.length;
+    document.getElementById('kbList').innerHTML = list.length
+      ? list.map((k, i) => `
+        <div class="flex items-start gap-2 p-3 rounded-xl border text-sm" style="border-color: var(--border-subtle); background-color: var(--bg-surface);">
+          <span class="text-xs mt-0.5 opacity-70">${i + 1}.</span>
+          <div class="flex-1 min-w-0 whitespace-pre-wrap break-words">${Renderer.escapeHtml(k.text)}</div>
+          <button onclick="App.deleteKnowledge(${i})" class="p-1 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 text-xs shrink-0" title="Xóa mục này">🗑️</button>
+        </div>`).join('')
+      : `<div class="text-xs text-center py-4" style="color: var(--text-muted);">Chưa có kiến thức nào. Hãy dạy mình điều gì đó nhé!</div>`;
+    this.updateUserUI();
+  },
+  addKnowledgeFromModal() {
+    const el = document.getElementById('kbInput');
+    const r = Memory.add(el.value);
+    if (r.ok) { el.value = ''; this.showToast('Mình đã ghi nhớ kiến thức mới!'); }
+    else this.showToast(this.knowledgeErrorText(r.reason));
+    this.renderKnowledge();
+  },
+  knowledgeErrorText(reason) {
+    return reason === 'short' ? 'Nội dung hơi ngắn, bạn mô tả rõ hơn nhé.'
+      : reason === 'dup' ? 'Kiến thức này mình đã nhớ rồi.'
+      : 'Không lưu được (bộ nhớ trình duyệt đầy hoặc bị chặn).';
+  },
+  deleteKnowledge(i) {
+    Memory.remove(i);
+    this.renderKnowledge();
+    this.showToast('Đã xóa khỏi kho kiến thức.');
+  },
+  clearKnowledge() {
+    if (!Memory.load().length) return;
+    if (!confirm('Xóa toàn bộ kiến thức đã dạy AI?')) return;
+    Memory.clear();
+    this.renderKnowledge();
+  },
+  handleTeachCommand(rawText, content, fromInput) {
+    if (!State.activeChatId) {
+      const c = { id: 'chat_' + Date.now(), title: rawText.slice(0, 42), createdAt: Date.now(), messages: [] };
+      State.chats.unshift(c);
+      State.activeChatId = c.id;
+    }
+    const chat = State.chats.find(c => c.id === State.activeChatId);
+    const r = Memory.add(content);
+    const reply = r.ok
+      ? `✅ Mình đã ghi nhớ kiến thức này:\n\n> ${r.text.replace(/\n/g, ' ')}\n\nTừ giờ mình sẽ áp dụng vào các bài giải của bạn. Bạn có thể xem lại hoặc xóa trong mục **🧠 Kiến thức đã dạy AI**.`
+      : this.knowledgeErrorText(r.reason);
+    chat.messages.push({ role: 'user', text: rawText, mode: State.currentMode });
+    chat.messages.push({ role: 'model', text: reply, mode: State.currentMode, isError: !r.ok });
+    if (fromInput) {
+      const input = document.getElementById('promptInput');
+      input.value = '';
+      this.autoResizeTextarea(input);
+    }
+    Storage.saveChats();
+    this.renderSidebarHistory();
+    this.renderCurrentChat(false);
+    this.updateUserUI();
+  },
+
+  /* --- Nút liên hệ & cuộn trang --- */
+  toggleContactMenu() {
+    const menu = document.getElementById('contactMenu');
+    if (!menu.classList.contains('hidden')) { menu.classList.replace('flex', 'hidden'); return; }
+    const c = Config.CONTACT;
+    const items = [];
+    if (c.zalo) items.push(['💙 Zalo', /^https?:/i.test(c.zalo) ? c.zalo : `https://zalo.me/${c.zalo.replace(/\D/g, '')}`]);
+    if (c.facebook) items.push(['📘 Facebook', c.facebook]);
+    if (c.phone) items.push(['📞 Gọi ' + c.phone, `tel:${c.phone.replace(/[^\d+]/g, '')}`]);
+    if (!items.length) { this.showToast('Chưa cấu hình thông tin liên hệ (xem Config.CONTACT).'); return; }
+    menu.innerHTML = items.map(([label, href]) =>
+      `<a href="${Renderer.escapeHtml(href)}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl text-sm whitespace-nowrap hover:bg-black/5 dark:hover:bg-white/10" style="color: var(--text-primary);">${Renderer.escapeHtml(label)}</a>`
+    ).join('');
+    menu.classList.replace('hidden', 'flex');
+  },
+  scrollChat(where) {
+    const c = document.getElementById('chatContainer');
+    c.scrollTo({ top: where === 'top' ? 0 : c.scrollHeight, behavior: 'smooth' });
+  },
+
   /* --- Utilities --- */
   async copyMessageText(msgIdx) {
     const text = State.chats.find(c => c.id === State.activeChatId)?.messages?.[msgIdx]?.text;
@@ -1329,18 +1570,6 @@ const App = {
 
 window.addEventListener('DOMContentLoaded', () => App.init());
 window.addEventListener('load', () => Renderer.renderMath(document.getElementById('welcomeScreen')));
-</script>
-  <script>
-  setInterval(() => {
-    document.querySelectorAll('*').forEach(el => {
-      if (el.shadowRoot && el.shadowRoot.innerHTML.includes('Netlify')) {
-        el.remove();
-      }
-      if (el.tagName === 'IFRAME' && el.src && el.src.includes('netlify')) {
-        el.remove();
-      }
-    });
-  }, 500);
 </script>
 </body>
 </html>
