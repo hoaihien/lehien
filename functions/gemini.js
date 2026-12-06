@@ -30,11 +30,17 @@ export async function onRequestPost(context) {
       generationConfig: body.generationConfig || {}
     };
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    // Nếu có GEMINI_BASE_URL (Cloudflare AI Gateway) thì đi qua gateway để tránh lỗi
+    // "User location is not supported"; nếu không có thì gọi thẳng Google như cũ.
+    const base = (env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/+$/, '');
+    const url = `${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
     const upstream = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
+      },
       body: JSON.stringify(payload)
     });
 
