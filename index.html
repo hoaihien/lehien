@@ -1569,12 +1569,12 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     this.updateUnlockBadges();
 
     try {
-      const { data, error } = await this.supabase
-        .from('documents')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(200);
-
+     const { data, error } = await this.supabase
+  .from('documents')
+  .select('*')
+  .eq('status', 'approved')
+  .order('created_at', { ascending: false })
+  .limit(200);
       if (error) throw error;
 
       this.state.remoteDocs = (data || []).map(row => ({
@@ -1936,7 +1936,8 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
           file_name: file.name,
           file_url: fileUrl,
           size_text: this.formatBytes(file.size),
-          uploader: uploaderName
+          uploader: uploaderName,
+          status:'pending'
         }]);
 
       if (dbErr) throw new Error(`Lỗi lưu thông tin tài liệu: ${dbErr.message}`);
@@ -1951,9 +1952,9 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
       this.openLibrary();
 
       App.showToast(
-        wasLocked
-          ? '🎉 Đã gửi tài liệu lên kho chung & mở khóa Xem/Tải cho bạn!'
-          : '✅ Đã chia sẻ tài liệu lên kho cộng đồng thành công!'
+     wasLocked
+       ? '🎉 Đã gửi tài liệu (đang chờ Admin duyệt) & mở khóa Xem/Tải cho bạn!'
+       : '✅ Đã gửi tài liệu! Đề thi sẽ hiển thị công khai sau khi Admin duyệt.'
       );
     } catch (err) {
       this.showUploadError(err.message || 'Gửi tài liệu thất bại, vui lòng thử lại.');
