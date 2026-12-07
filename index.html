@@ -93,6 +93,9 @@
 <!-- Tailwind CSS v3 CDN -->
 <script src="https://cdn.tailwindcss.com"></script>
 
+<!-- Supabase JS SDK v2 (Lưu trữ & chia sẻ tài liệu dùng chung) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <!-- KaTeX + mhchem (Toán, Lý, Hóa, Sinh Rendering) -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -176,7 +179,6 @@
       linear-gradient(180deg, #07101f 0%, #0d1a30 55%, #0b1824 100%);
   }
 
-  /* Decorative winter pine silhouette at very bottom */
   .christmas-pines {
     position: fixed;
     left: 0;
@@ -193,7 +195,6 @@
   }
   html.dark .christmas-pines { opacity: 0.28; }
 
-  /* Subtle twinkling fairy lights along top edge */
   .christmas-lights {
     position: fixed;
     top: 0;
@@ -225,7 +226,6 @@
     50% { opacity: 0.35; transform: scale(0.84); }
   }
 
-  /* Snow Canvas */
   #snowCanvas {
     position: fixed;
     inset: 0;
@@ -237,13 +237,11 @@
     transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
   }
 
-  /* Scrollbar */
   ::-webkit-scrollbar { width: 6px; height: 6px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 999px; }
   ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 
-  /* Brand Gradient */
   .gemini-gradient-text {
     background: linear-gradient(90deg, #dc2626 0%, #16a34a 52%, #2563eb 100%);
     -webkit-background-clip: text;
@@ -255,7 +253,6 @@
     -webkit-text-fill-color: transparent;
   }
 
-  /* Animated Interactive 4K Mascot */
   .mascot-interactive {
     cursor: pointer;
     position: relative;
@@ -312,7 +309,6 @@
     animation: mascotGreetBounce 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Greeting Speech Bubble */
   #mascotGreetingBubble {
     transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -327,7 +323,6 @@
     pointer-events: auto;
   }
 
-  /* Markdown & STEM Typography */
   .prose-math {
     line-height: 1.7;
     font-size: 0.95rem;
@@ -432,7 +427,6 @@
     font-weight: 600;
   }
 
-  /* Document Library Dropzone */
   .doc-dropzone {
     border: 2px dashed var(--border-subtle);
     background-color: var(--bg-surface);
@@ -488,7 +482,7 @@
     </button>
 
     <!-- 1. Kho tài liệu đề thi -->
-    <button onclick="DocLibrary.openLibrary()" class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-sm font-medium border transition-all hover:shadow-sm" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);" title="Kho tài liệu đề thi THCS, THPT, Đại học và ĐGNL">
+    <button onclick="DocLibrary.openLibrary()" class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-sm font-medium border transition-all hover:shadow-sm" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);" title="Kho tài liệu đề thi dùng chung THCS, THPT, Đại học và ĐGNL">
       <span class="flex items-center gap-2.5 min-w-0">
         <span class="text-base shrink-0">📚</span>
         <span class="truncate">Kho tài liệu đề thi</span>
@@ -497,7 +491,7 @@
     </button>
 
     <!-- 2. Gửi tài liệu -->
-    <button onclick="DocLibrary.openUploadModal()" class="w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium border transition-all hover:opacity-90" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);" title="Gửi ít nhất 1 file tài liệu để mở khóa xem & tải kho đề thi">
+    <button onclick="DocLibrary.openUploadModal()" class="w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium border transition-all hover:opacity-90" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);" title="Gửi ít nhất 1 file tài liệu liên quan để mở khóa xem & tải kho đề thi">
       <span class="flex items-center gap-2.5 min-w-0">
         <span class="text-base shrink-0">📤</span>
         <span class="truncate">Gửi tài liệu</span>
@@ -564,7 +558,6 @@
       <div id="welcomeScreen" class="py-5 sm:py-8 flex flex-col items-center text-center">
         <!-- Interactive Animated 4K Mascot -->
         <div class="relative mb-5">
-          <!-- Speech Bubble (auto greet on click) -->
           <div id="mascotGreetingBubble" class="bubble-hidden absolute -top-16 left-1/2 w-64 sm:w-72 px-3.5 py-2.5 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium text-center z-20 backdrop-blur-md" style="background-color: var(--bg-card); border-color: var(--accent); color: var(--text-primary);">
             <span id="mascotGreetingText">Xin chào! Mình là HN Maths 🎄</span>
             <div class="absolute left-1/2 -bottom-1.5 -translate-x-1/2 w-3 h-3 rotate-45 border-r border-b" style="background-color: var(--bg-card); border-color: var(--accent);"></div>
@@ -636,7 +629,7 @@
   <footer class="px-4 sm:px-6 pb-4 pt-2 shrink-0">
     <div class="max-w-3xl mx-auto w-full">
 
-      <!-- Mode Selector: Đưa Chế độ TỰ ĐỘNG lên đầu tiên -->
+      <!-- Mode Selector -->
       <div class="flex items-center gap-2 mb-2.5 overflow-x-auto pb-1">
         <button id="mode-auto" onclick="App.setMode('auto')" class="mode-pill active px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Tự động phân tích độ phức tạp: trả lời nhanh câu đơn giản, giải kỹ lưỡng bài chuyên sâu">
           <span>🤖</span><span>Tự động</span>
@@ -657,7 +650,7 @@
 
       <!-- Input Box -->
       <div class="rounded-3xl border p-2.5 transition-all backdrop-blur-md" style="background-color: var(--bg-surface); border-color: var(--border-subtle); box-shadow: var(--shadow-composer);">
-        <!-- Pending Image Preview & CV Filter Controls -->
+        <!-- Pending Image Preview -->
         <div id="imagePreviewBar" class="hidden px-2 pb-2.5 mb-2 border-b flex items-center justify-between gap-3 flex-wrap" style="border-color: var(--border-subtle);">
           <div class="flex items-center gap-3">
             <div class="relative">
@@ -731,20 +724,22 @@
 </div>
 
 <!-- =========================================================
-     MODAL 1: KHO TÀI LIỆU ĐỀ THI (THCS / THPT / ĐH / ĐGNL)
+     MODAL 1: KHO TÀI LIỆU ĐỀ THI DÙNG CHUNG (THCS / THPT / ĐH / ĐGNL)
      ========================================================= -->
 <div id="docLibraryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-3 sm:p-5 backdrop-blur-sm" onclick="DocLibrary.closeLibrary()">
   <div class="w-full max-w-5xl max-h-[92vh] rounded-3xl shadow-2xl border flex flex-col overflow-hidden" style="background-color: var(--bg-card); border-color: var(--border-subtle);" onclick="event.stopPropagation()">
     <!-- Header -->
     <div class="px-5 py-4 border-b flex items-center justify-between gap-3 flex-wrap" style="border-color: var(--border-subtle);">
       <div class="min-w-0">
-        <div class="font-bold text-base sm:text-lg flex items-center gap-2">
+        <div class="font-bold text-base sm:text-lg flex items-center gap-2 flex-wrap">
           <span>📚</span>
-          <span>Kho tài liệu đề thi HN Maths</span>
+          <span>Kho tài liệu đề thi cộng đồng HN Maths</span>
+          <span id="cloudSyncStatus" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-300">☁️ Đồng bộ trực tuyến</span>
         </div>
-        <div class="text-xs mt-0.5" style="color: var(--text-muted);">Tổng hợp đề thi &amp; tài liệu chọn lọc theo từng khối THCS · THPT · Đại học · ĐGNL</div>
+        <div class="text-xs mt-0.5" style="color: var(--text-muted);">Chia sẻ đề thi &amp; tài liệu giữa các thành viên theo từng khối THCS · THPT · Đại học · ĐGNL</div>
       </div>
       <div class="flex items-center gap-2">
+        <button onclick="DocLibrary.fetchRemoteDocs(true)" class="p-2 rounded-full border text-xs hover:bg-black/5 dark:hover:bg-white/10 transition-colors" style="border-color: var(--border-subtle);" title="Làm mới danh sách từ máy chủ">🔄</button>
         <button onclick="DocLibrary.openUploadModal()" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all hover:opacity-90 flex items-center gap-1.5 shadow-sm" style="background-color: var(--accent); color: #fff;">
           <span>📤</span><span>Gửi tài liệu</span>
         </button>
@@ -757,7 +752,6 @@
 
     <!-- Filters: Level Tabs + Subject Pills + Search -->
     <div class="px-5 py-3.5 border-b space-y-3" style="border-color: var(--border-subtle); background-color: var(--bg-surface);">
-      <!-- Level Tabs & Search Row -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div id="docLevelTabs" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
         <div class="relative sm:w-64 shrink-0">
@@ -766,7 +760,6 @@
         </div>
       </div>
 
-      <!-- Subject Filter Pills -->
       <div id="docSubjectPills" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
     </div>
 
@@ -778,13 +771,13 @@
 </div>
 
 <!-- =========================================================
-     MODAL 2: GỬI TÀI LIỆU (BẮT BUỘC ĐỂ MỞ KHÓA XEM & TẢI)
+     MODAL 2: GỬI TÀI LIỆU LÊN CLOUD (BẮT BUỘC ĐỂ MỞ KHÓA)
      ========================================================= -->
 <div id="docUploadModal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/65 p-3 sm:p-4 backdrop-blur-sm" onclick="DocLibrary.closeUploadModal()">
   <div class="w-full max-w-lg max-h-[92vh] rounded-3xl shadow-2xl border flex flex-col overflow-hidden" style="background-color: var(--bg-card); border-color: var(--border-subtle);" onclick="event.stopPropagation()">
     <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
       <div>
-        <div class="font-bold text-base flex items-center gap-2"><span>📤</span><span>Gửi tài liệu đóng góp</span></div>
+        <div class="font-bold text-base flex items-center gap-2"><span>📤</span><span>Gửi tài liệu lên kho dùng chung</span></div>
         <div class="text-xs mt-0.5" style="color: var(--text-muted);">Gửi ít nhất <strong>1 file tài liệu liên quan</strong> để mở khóa xem &amp; tải toàn bộ kho đề thi.</div>
       </div>
       <button onclick="DocLibrary.closeUploadModal()" class="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label="Đóng">✕</button>
@@ -839,7 +832,7 @@
       <div class="flex items-center justify-end gap-2 pt-2 border-t" style="border-color: var(--border-subtle);">
         <button type="button" onclick="DocLibrary.closeUploadModal()" class="px-4 py-2 rounded-full text-sm hover:bg-black/5 dark:hover:bg-white/10" style="color: var(--text-secondary);">Hủy</button>
         <button id="docUploadSubmitBtn" type="submit" class="px-5 py-2 rounded-full text-sm font-semibold transition-all hover:opacity-90 flex items-center gap-1.5 shadow-sm" style="background-color: var(--accent); color: #fff;">
-          <span>🔓</span><span>Gửi &amp; Mở khóa kho</span>
+          <span>🔓</span><span id="docUploadSubmitLabel">Gửi &amp; Mở khóa kho</span>
         </button>
       </div>
     </form>
@@ -927,9 +920,13 @@
 
 <script>
 /* ============================================================
-   1. CONFIGURATION & LOCKED IDENTITY
+   1. CONFIGURATION & SUPABASE CLOUD KEYS
    ============================================================ */
 const Config = Object.freeze({
+  SUPABASE_URL: 'https://aoddfhlatssprotzjvob.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_nMwrMk-09QAEjosGDOQvKg_eiMj_MMP',
+  SUPABASE_BUCKET: 'exam-docs',
+
   STORAGE_KEYS: {
     CHATS: 'hn_maths_chats_v3',
     ACTIVE_CHAT: 'hn_maths_active_chat_v3',
@@ -937,7 +934,7 @@ const Config = Object.freeze({
     USER_NAME: 'hn_maths_user_name_v1',
     SNOW: 'hn_maths_snow_v1',
     KNOWLEDGE_PREFIX: 'hn_maths_knowledge_v1::',
-    USER_DOCS: 'hn_maths_user_docs_v1'
+    MY_UPLOAD_COUNT: 'hn_maths_my_upload_count_v1'
   },
   ADMINS: [
     { name: 'Admin 1', zalo: 'https://zalo.me/0817689439' },
@@ -1000,7 +997,7 @@ const State = {
 };
 
 /* ============================================================
-   3. CHRISTMAS SNOWFALL ENGINE (CANVAS 60FPS)
+   3. CHRISTMAS SNOWFALL ENGINE
    ============================================================ */
 const SnowEffect = {
   canvas: null,
@@ -1169,75 +1166,8 @@ const Memory = {
 };
 
 /* ============================================================
-   4.5. DOCUMENT FILE STORE (IndexedDB + Memory Fallback) & EXAM LIBRARY
+   4.5. SHARED DOCUMENT LIBRARY (SUPABASE CLOUD + UNLOCK GATE)
    ============================================================ */
-const DocBlobDB = {
-  dbName: 'hn_maths_doc_files_v1',
-  storeName: 'files',
-  memoryFallback: new Map(),
-
-  open() {
-    return new Promise((resolve, reject) => {
-      if (!window.indexedDB) return reject(new Error('NO_IDB'));
-      const req = indexedDB.open(this.dbName, 1);
-      req.onupgradeneeded = (e) => {
-        const db = e.target.result;
-        if (!db.objectStoreNames.contains(this.storeName)) {
-          db.createObjectStore(this.storeName);
-        }
-      };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-  },
-
-  async put(id, blob) {
-    this.memoryFallback.set(id, blob);
-    try {
-      const db = await this.open();
-      await new Promise((resolve, reject) => {
-        const tx = db.transaction(this.storeName, 'readwrite');
-        tx.objectStore(this.storeName).put(blob, id);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-      db.close();
-    } catch { /* fallback to memory map */ }
-  },
-
-  async get(id) {
-    if (this.memoryFallback.has(id)) return this.memoryFallback.get(id);
-    try {
-      const db = await this.open();
-      const blob = await new Promise((resolve, reject) => {
-        const tx = db.transaction(this.storeName, 'readonly');
-        const req = tx.objectStore(this.storeName).get(id);
-        req.onsuccess = () => resolve(req.result || null);
-        req.onerror = () => reject(req.error);
-      });
-      db.close();
-      if (blob) this.memoryFallback.set(id, blob);
-      return blob;
-    } catch {
-      return null;
-    }
-  },
-
-  async remove(id) {
-    this.memoryFallback.delete(id);
-    try {
-      const db = await this.open();
-      await new Promise((resolve, reject) => {
-        const tx = db.transaction(this.storeName, 'readwrite');
-        tx.objectStore(this.storeName).delete(id);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-      db.close();
-    } catch {}
-  }
-};
-
 const DocLibrary = {
   LEVELS: [
     { id: 'ALL', label: 'Tất cả khối', icon: '🗂️' },
@@ -1258,7 +1188,6 @@ const DocLibrary = {
   MAX_FILE_BYTES: 25 * 1024 * 1024,
 
   SAMPLE_DOCS: [
-    // THCS
     {
       id: 'sys_thcs_toan_01',
       level: 'THCS',
@@ -1326,8 +1255,6 @@ const DocLibrary = {
 1. **Câu 1:** Một đoạn gen có chiều dài $5100\\,\\text{\\AA}$ và có số nuclêôtit loại $A$ chiếm $20\\%$ tổng số nuclêôtit của gen. Tính tổng số nuclêôtit, số lượng từng loại $A, T, G, X$ và số liên kết hiđrô của gen.
 2. **Câu 2:** Ở cà chua, tính trạng quả đỏ ($A$) trội hoàn toàn so với quả vàng ($a$). Cho cây quả đỏ thuần chủng lai với cây quả vàng. Xác định tỉ lệ kiểu gen và kiểu hình ở $F_1$ và $F_2$.`
     },
-
-    // THPT
     {
       id: 'sys_thpt_toan_01',
       level: 'THPT',
@@ -1393,8 +1320,6 @@ const DocLibrary = {
 1. **Câu 1 (Di truyền quần thể):** Một quần thể đang cân bằng di truyền có tỉ lệ cá thể mang kiểu hình lặn $aa$ chiếm $16\\%$. Tính tần số alen $A, a$ và tỉ lệ cá thể dị hợp $Aa$ trong quần thể.
 2. **Câu 2 (Hoán vị gen):** Phép lai $P: \\frac{AB}{ab} \\times \\frac{ab}{ab}$ với tần số hoán vị gen $f = 20\\%$ ở giới cái. Xác định tỉ lệ các loại kiểu hình ở đời con $F_1$.`
     },
-
-    // ĐẠI HỌC
     {
       id: 'sys_dh_gt_01',
       level: 'DH',
@@ -1453,8 +1378,6 @@ const DocLibrary = {
 1. **Câu 1 (Cơ học vật rắn):** Một đĩa tròn đồng chất khối lượng $M = 4\\text{ kg}$, bán kính $R = 0,2\\text{ m}$ quay quanh trục đối xứng qua tâm dưới tác dụng của mômen lực không đổi $\\tau = 0,8\\text{ N}\\cdot\\text{m}$. Tính gia tốc góc và vận tốc góc sau $5\\text{ s}$ kể từ lúc đứng yên.
 2. **Câu 2 (Nhiệt động lực học):** Một máy nhiệt lý tưởng hoạt động theo chu trình Carnot giữa hai nguồn nhiệt $T_1 = 600\\text{ K}$ và $T_2 = 300\\text{ K}$. Tính hiệu suất của động cơ và công sinh ra nếu nhận nhiệt lượng $Q_1 = 10\\text{ kJ}$.`
     },
-
-    // ĐGNL
     {
       id: 'sys_dgnl_toan_01',
       level: 'DGNL',
@@ -1509,45 +1432,71 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     }
   ],
 
+  supabase: null,
+
   state: {
     activeLevel: 'ALL',
     activeSubject: 'ALL',
     searchQuery: '',
-    userDocs: [],
+    remoteDocs: [],
+    isLoadingRemote: false,
     pendingFile: null,
-    activePreviewDocId: null,
-    activePreviewObjectUrl: null
+    activePreviewDocId: null
   },
 
   init() {
-    this.loadUserDocs();
+    this.initSupabase();
     this.syncUploadSubjects();
     this.setupUploadDropzone();
     this.updateUnlockBadges();
-  },
-
-  loadUserDocs() {
-    try {
-      const raw = localStorage.getItem(Config.STORAGE_KEYS.USER_DOCS);
-      const parsed = raw ? JSON.parse(raw) : [];
-      this.state.userDocs = Array.isArray(parsed) ? parsed : [];
-    } catch {
-      this.state.userDocs = [];
+    if (this.isConfigured()) {
+      this.fetchRemoteDocs(false);
     }
   },
 
-  saveUserDocs() {
+  isConfigured() {
+    return (
+      Boolean(Config.SUPABASE_URL) &&
+      Boolean(Config.SUPABASE_ANON_KEY) &&
+      !Config.SUPABASE_URL.includes('YOUR_SUPABASE_URL') &&
+      !Config.SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY')
+    );
+  },
+
+  initSupabase() {
+    if (!this.isConfigured() || !window.supabase?.createClient) {
+      this.supabase = null;
+      return;
+    }
     try {
-      localStorage.setItem(Config.STORAGE_KEYS.USER_DOCS, JSON.stringify(this.state.userDocs));
+      this.supabase = window.supabase.createClient(Config.SUPABASE_URL, Config.SUPABASE_ANON_KEY);
+    } catch {
+      this.supabase = null;
+    }
+  },
+
+  getMyUploadCount() {
+    try {
+      return Math.max(0, parseInt(localStorage.getItem(Config.STORAGE_KEYS.MY_UPLOAD_COUNT) || '0', 10) || 0);
+    } catch {
+      return 0;
+    }
+  },
+
+  incrementMyUploadCount() {
+    const next = this.getMyUploadCount() + 1;
+    try {
+      localStorage.setItem(Config.STORAGE_KEYS.MY_UPLOAD_COUNT, String(next));
     } catch {}
+    this.updateUnlockBadges();
   },
 
   isUnlocked() {
-    return this.state.userDocs.length >= 1;
+    return this.getMyUploadCount() >= 1;
   },
 
   getAllDocs() {
-    return [...this.state.userDocs, ...this.SAMPLE_DOCS];
+    return [...this.state.remoteDocs, ...this.SAMPLE_DOCS];
   },
 
   getLevelLabel(levelId) {
@@ -1569,9 +1518,19 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
   },
 
+  slugifyFilename(name) {
+    return String(name || 'document')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+      .replace(/[^a-zA-Z0-9._-]/g, '_')
+      .replace(/_+/g, '_')
+      .slice(-90);
+  },
+
   updateUnlockBadges() {
     const unlocked = this.isUnlocked();
-    const count = this.state.userDocs.length;
+    const count = this.getMyUploadCount();
 
     const lockBadge = document.getElementById('sidebarDocLockBadge');
     if (lockBadge) {
@@ -1588,6 +1547,62 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     if (uploadBadge) {
       uploadBadge.textContent = `${count} file`;
     }
+
+    const syncBadge = document.getElementById('cloudSyncStatus');
+    if (syncBadge) {
+      if (!this.isConfigured()) {
+        syncBadge.textContent = '⚠️ Chưa gắn mã Supabase';
+        syncBadge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300';
+      } else if (this.state.isLoadingRemote) {
+        syncBadge.textContent = '⏳ Đang tải...';
+        syncBadge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-300';
+      } else {
+        syncBadge.textContent = `☁️ ${this.state.remoteDocs.length} tài liệu cộng đồng`;
+        syncBadge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+      }
+    }
+  },
+
+  async fetchRemoteDocs(notify = false) {
+    if (!this.supabase) return;
+    this.state.isLoadingRemote = true;
+    this.updateUnlockBadges();
+
+    try {
+      const { data, error } = await this.supabase
+        .from('documents')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(200);
+
+      if (error) throw error;
+
+      this.state.remoteDocs = (data || []).map(row => ({
+        id: 'cloud_' + row.id,
+        dbId: row.id,
+        level: row.level || 'THPT',
+        subject: row.subject || 'Toán học',
+        title: row.title || row.file_name || 'Tài liệu cộng đồng',
+        desc: row.description || '',
+        format: (row.format || 'FILE').toUpperCase(),
+        fileName: row.file_name || 'tai-lieu',
+        fileUrl: row.file_url,
+        sizeText: row.size_text || '',
+        uploader: row.uploader || 'Thành viên',
+        createdAt: row.created_at,
+        isCommunityDoc: true
+      }));
+
+      if (notify) App.showToast(`Đã cập nhật ${this.state.remoteDocs.length} tài liệu từ cộng đồng!`);
+    } catch (err) {
+      if (notify) App.showToast(`Không tải được danh sách: ${err.message || 'Lỗi kết nối'}`);
+    } finally {
+      this.state.isLoadingRemote = false;
+      this.updateUnlockBadges();
+      if (!document.getElementById('docLibraryModal')?.classList.contains('hidden')) {
+        this.renderLibrary();
+      }
+    }
   },
 
   /* --- Open / Close Library Modal --- */
@@ -1599,6 +1614,7 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     this.renderLibrary();
     document.getElementById('docLibraryModal').classList.replace('hidden', 'flex');
     App.toggleSidebar(false);
+    if (this.supabase) this.fetchRemoteDocs(false);
   },
 
   closeLibrary() {
@@ -1624,16 +1640,22 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
   renderLibrary() {
     this.updateUnlockBadges();
     const unlocked = this.isUnlocked();
-    const uploadCount = this.state.userDocs.length;
+    const uploadCount = this.getMyUploadCount();
 
-    // 1. Unlock Status Banner
     const banner = document.getElementById('docUnlockBanner');
-    if (unlocked) {
+    if (!this.isConfigured()) {
+      banner.style.backgroundColor = 'rgba(239, 68, 68, 0.12)';
+      banner.innerHTML = `
+        <div class="flex items-center gap-2 text-red-700 dark:text-red-300 font-medium">
+          <span>⚙️</span>
+          <span>Bạn chưa dán <strong>SUPABASE_URL</strong> và <strong>SUPABASE_ANON_KEY</strong> vào file <code>index.html</code>. Hãy dán 2 mã để kích hoạt chia sẻ tài liệu dùng chung.</span>
+        </div>`;
+    } else if (unlocked) {
       banner.style.backgroundColor = 'rgba(16, 185, 129, 0.1)';
       banner.innerHTML = `
         <div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-medium">
           <span>🔓</span>
-          <span>Kho tài liệu đã được mở khóa! Cảm ơn bạn đã đóng góp <strong>${uploadCount}</strong> tài liệu cho cộng đồng HN Maths.</span>
+          <span>Kho tài liệu đã mở khóa! Bạn đã đóng góp <strong>${uploadCount}</strong> tài liệu cho cộng đồng HN Maths.</span>
         </div>
         <button onclick="DocLibrary.openUploadModal()" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shrink-0">
           ➕ Đóng góp thêm
@@ -1643,14 +1665,13 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
       banner.innerHTML = `
         <div class="flex items-center gap-2 text-amber-800 dark:text-amber-300 font-medium">
           <span>🔒</span>
-          <span>Chức năng <strong>Xem &amp; Tải</strong> đang tạm khóa. Hãy <strong>gửi ít nhất 1 file tài liệu liên quan</strong> để mở khóa toàn bộ kho đề thi!</span>
+          <span>Chức năng <strong>Xem &amp; Tải</strong> đang tạm khóa. Hãy <strong>gửi ít nhất 1 file tài liệu liên quan</strong> lên kho chung để mở khóa!</span>
         </div>
         <button onclick="DocLibrary.openUploadModal()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-600 text-white hover:bg-amber-700 shrink-0 shadow-sm">
           📤 Gửi 1 file để mở khóa
         </button>`;
     }
 
-    // 2. Level Tabs (THCS, THPT, ĐH, ĐGNL)
     const allDocs = this.getAllDocs();
     document.getElementById('docLevelTabs').innerHTML = this.LEVELS.map(lv => {
       const count = lv.id === 'ALL' ? allDocs.length : allDocs.filter(d => d.level === lv.id).length;
@@ -1663,7 +1684,6 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
         </button>`;
     }).join('');
 
-    // 3. Subject Filter Pills
     const subjects = ['ALL', ...this.getSubjectsForActiveLevel()];
     document.getElementById('docSubjectPills').innerHTML = subjects.map(sub => {
       const active = this.state.activeSubject === sub;
@@ -1682,11 +1702,19 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     const unlocked = this.isUnlocked();
     const q = this.state.searchQuery;
 
+    if (this.state.isLoadingRemote && !this.state.remoteDocs.length) {
+      grid.innerHTML = `
+        <div class="col-span-full py-12 text-center text-xs sm:text-sm" style="color: var(--text-muted);">
+          ⏳ Đang đồng bộ tài liệu từ cộng đồng HN Maths...
+        </div>`;
+      return;
+    }
+
     const filtered = this.getAllDocs().filter(doc => {
       if (this.state.activeLevel !== 'ALL' && doc.level !== this.state.activeLevel) return false;
       if (this.state.activeSubject !== 'ALL' && doc.subject !== this.state.activeSubject) return false;
       if (q) {
-        const hay = `${doc.title} ${doc.subject} ${doc.level} ${doc.desc || ''}`.toLowerCase();
+        const hay = `${doc.title} ${doc.subject} ${doc.level} ${doc.desc || ''} ${doc.uploader || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -1697,7 +1725,7 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
         <div class="col-span-full py-12 text-center rounded-2xl border" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
           <div class="text-3xl mb-2">📭</div>
           <div class="text-sm font-semibold mb-1">Chưa có tài liệu nào trong mục này</div>
-          <div class="text-xs mb-4" style="color: var(--text-muted);">Bạn có thể đóng góp tài liệu đầu tiên cho khối và môn học này!</div>
+          <div class="text-xs mb-4" style="color: var(--text-muted);">Hãy là người đầu tiên chia sẻ tài liệu cho khối và môn học này!</div>
           <button onclick="DocLibrary.openUploadModal()" class="px-4 py-2 rounded-full text-xs font-semibold" style="background-color: var(--accent); color: #fff;">📤 Gửi tài liệu ngay</button>
         </div>`;
       return;
@@ -1705,7 +1733,7 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
 
     grid.innerHTML = filtered.map(doc => {
       const levelBadge = this.getLevelLabel(doc.level);
-      const isUser = Boolean(doc.isUserUploaded);
+      const isCommunity = Boolean(doc.isCommunityDoc);
       const viewBtnLabel = unlocked ? '👁️ Xem' : '🔒 Xem';
       const dlBtnLabel = unlocked ? '⬇️ Tải về' : '🔒 Tải về';
 
@@ -1716,23 +1744,20 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-md" style="background-color: var(--accent-soft); color: var(--accent-text);">${Renderer.escapeHtml(levelBadge)}</span>
                 <span class="text-[11px] font-medium px-2 py-0.5 rounded-md border" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-secondary);">${Renderer.escapeHtml(doc.subject)}</span>
-                ${isUser ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">✨ Bạn đã gửi</span>` : ''}
+                ${isCommunity ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">🌐 Cộng đồng chia sẻ</span>` : ''}
               </div>
               <span class="text-[11px] font-mono px-2 py-0.5 rounded-md" style="background-color: var(--bg-main); color: var(--text-muted);">${Renderer.escapeHtml(doc.format || 'FILE')} · ${Renderer.escapeHtml(doc.sizeText || '')}</span>
             </div>
 
             <h3 class="font-semibold text-sm leading-snug mb-1">${Renderer.escapeHtml(doc.title)}</h3>
-            <p class="text-xs leading-relaxed line-clamp-2" style="color: var(--text-secondary);">${Renderer.escapeHtml(doc.desc || 'Tài liệu ôn tập & đề thi chất lượng cao.')}</p>
+            <p class="text-xs leading-relaxed line-clamp-2" style="color: var(--text-secondary);">${Renderer.escapeHtml(doc.desc || 'Tài liệu ôn tập & đề thi chia sẻ bởi cộng đồng HN Maths.')}</p>
           </div>
 
           <div class="flex items-center justify-between gap-2 pt-2.5 border-t" style="border-color: var(--border-subtle);">
-            <span class="text-[11px]" style="color: var(--text-muted);">
-              ${isUser ? `Đóng góp bởi ${Renderer.escapeHtml(doc.uploader || 'bạn')}` : `Năm ${Renderer.escapeHtml(doc.year || '2026')} · Kho HN Maths`}
+            <span class="text-[11px] truncate" style="color: var(--text-muted);">
+              ${isCommunity ? `👤 ${Renderer.escapeHtml(doc.uploader || 'Thành viên')}` : `Năm ${Renderer.escapeHtml(doc.year || '2026')} · Kho HN Maths`}
             </span>
-            <div class="flex items-center gap-1.5">
-              ${isUser ? `
-                <button onclick="DocLibrary.deleteUserDoc('${doc.id}')" class="p-1.5 rounded-lg text-xs hover:bg-red-500/10 text-red-500 transition-colors" title="Xóa tài liệu này">🗑️</button>
-              ` : ''}
+            <div class="flex items-center gap-1.5 shrink-0">
               <button onclick="DocLibrary.viewDoc('${doc.id}')" class="px-3 py-1.5 rounded-full text-xs font-medium border transition-colors hover:bg-black/5 dark:hover:bg-white/10 ${unlocked ? '' : 'opacity-80'}" style="border-color: var(--border-subtle); color: var(--text-primary);">
                 ${viewBtnLabel}
               </button>
@@ -1745,7 +1770,7 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     }).join('');
   },
 
-  /* --- Upload Flow (Unlock Gate) --- */
+  /* --- Upload Flow (Upload to Supabase Storage + Insert Metadata) --- */
   openUploadModal() {
     this.resetUploadForm();
     if (this.state.activeLevel && this.state.activeLevel !== 'ALL') {
@@ -1825,7 +1850,7 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     this.state.pendingFile = file;
     this.showUploadError('');
     document.getElementById('docDropTitle').textContent = `✅ ${file.name}`;
-    document.getElementById('docDropMeta').textContent = `${ext.toUpperCase()} · ${this.formatBytes(file.size)} — Sẵn sàng gửi`;
+    document.getElementById('docDropMeta').textContent = `${ext.toUpperCase()} · ${this.formatBytes(file.size)} — Sẵn sàng tải lên`;
 
     const titleInput = document.getElementById('uploadDocTitle');
     if (!titleInput.value.trim()) {
@@ -1847,6 +1872,12 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
 
   async handleUploadSubmit(event) {
     event.preventDefault();
+
+    if (!this.supabase) {
+      this.showUploadError('Chưa cấu hình SUPABASE_URL và SUPABASE_ANON_KEY trong file index.html.');
+      return;
+    }
+
     const file = this.state.pendingFile;
     if (!file) {
       this.showUploadError('Bạn bắt buộc phải chọn ít nhất 1 file tài liệu liên quan trước khi gửi.');
@@ -1864,63 +1895,72 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     }
 
     const btn = document.getElementById('docUploadSubmitBtn');
+    const lbl = document.getElementById('docUploadSubmitLabel');
     btn.disabled = true;
+    lbl.textContent = 'Đang tải file lên...';
 
     try {
-      const id = 'user_doc_' + Date.now();
       const ext = (file.name.split('.').pop() || 'FILE').toUpperCase();
-      await DocBlobDB.put(id, file);
+      const safeSlug = this.slugifyFilename(file.name);
+      const storagePath = `${level}/${Date.now()}_${Math.random().toString(36).slice(2, 7)}_${safeSlug}`;
 
-      const newDoc = {
-        id,
-        level,
-        subject,
-        title,
-        desc: desc || `Tài liệu môn ${subject} (${this.getLevelLabel(level)}) do thành viên đóng góp.`,
-        format: ext,
-        fileName: file.name,
-        mimeType: file.type || 'application/octet-stream',
-        sizeText: this.formatBytes(file.size),
-        uploader: Memory.userName() || 'Bạn',
-        uploadedAt: Date.now(),
-        isUserUploaded: true
-      };
+      // 1. Upload file thực tế lên Supabase Storage
+      const { error: uploadErr } = await this.supabase.storage
+        .from(Config.SUPABASE_BUCKET)
+        .upload(storagePath, file, {
+          cacheControl: '3600',
+          upsert: false,
+          contentType: file.type || 'application/octet-stream'
+        });
+
+      if (uploadErr) throw new Error(`Lỗi tải file lên Storage: ${uploadErr.message}`);
+
+      // 2. Lấy đường dẫn công khai (Public URL)
+      const { data: pubData } = this.supabase.storage
+        .from(Config.SUPABASE_BUCKET)
+        .getPublicUrl(storagePath);
+
+      const fileUrl = pubData?.publicUrl;
+      if (!fileUrl) throw new Error('Không lấy được đường dẫn tải file.');
+
+      // 3. Lưu thông tin bài đăng vào bảng documents để mọi người cùng thấy
+      const uploaderName = Memory.userName() || 'Thành viên HN Maths';
+      const { error: dbErr } = await this.supabase
+        .from('documents')
+        .insert([{
+          level,
+          subject,
+          title,
+          description: desc || `Tài liệu môn ${subject} (${this.getLevelLabel(level)}) do ${uploaderName} chia sẻ.`,
+          format: ext,
+          file_name: file.name,
+          file_url: fileUrl,
+          size_text: this.formatBytes(file.size),
+          uploader: uploaderName
+        }]);
+
+      if (dbErr) throw new Error(`Lỗi lưu thông tin tài liệu: ${dbErr.message}`);
 
       const wasLocked = !this.isUnlocked();
-      this.state.userDocs.unshift(newDoc);
-      this.saveUserDocs();
-      this.updateUnlockBadges();
+      this.incrementMyUploadCount();
       this.closeUploadModal();
 
-      // Tự động mở kho tài liệu đúng Khối vừa gửi
+      await this.fetchRemoteDocs(false);
       this.state.activeLevel = level;
       this.state.activeSubject = 'ALL';
       this.openLibrary();
 
       App.showToast(
         wasLocked
-          ? '🎉 Gửi tài liệu thành công! Toàn bộ kho đề thi đã được mở khóa Xem & Tải.'
-          : '✅ Đã thêm tài liệu mới vào kho đề thi!'
+          ? '🎉 Đã gửi tài liệu lên kho chung & mở khóa Xem/Tải cho bạn!'
+          : '✅ Đã chia sẻ tài liệu lên kho cộng đồng thành công!'
       );
-    } catch {
-      this.showUploadError('Không thể lưu file tài liệu. Vui lòng thử lại.');
+    } catch (err) {
+      this.showUploadError(err.message || 'Gửi tài liệu thất bại, vui lòng thử lại.');
     } finally {
       btn.disabled = false;
+      lbl.textContent = 'Gửi & Mở khóa kho';
     }
-  },
-
-  async deleteUserDoc(docId) {
-    const willRelock = this.state.userDocs.length === 1;
-    const msg = willRelock
-      ? 'Đây là tài liệu đóng góp duy nhất của bạn. Nếu xóa, tính năng Xem & Tải kho tài liệu sẽ bị khóa lại. Bạn có chắc muốn xóa?'
-      : 'Xóa tài liệu bạn đã gửi khỏi kho?';
-    if (!confirm(msg)) return;
-
-    this.state.userDocs = this.state.userDocs.filter(d => d.id !== docId);
-    this.saveUserDocs();
-    await DocBlobDB.remove(docId);
-    this.renderLibrary();
-    App.showToast(willRelock ? 'Đã xóa tài liệu. Gửi lại 1 file để mở khóa kho.' : 'Đã xóa tài liệu.');
   },
 
   /* --- Gate Check + View & Download --- */
@@ -1936,40 +1976,36 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     const doc = this.getAllDocs().find(d => d.id === docId);
     if (!doc) return;
 
-    this.cleanupPreviewUrl();
     this.state.activePreviewDocId = doc.id;
-
     document.getElementById('previewDocTitle').textContent = doc.title;
     document.getElementById('previewDocMeta').textContent = `${this.getLevelLabel(doc.level)} · ${doc.subject} · ${doc.format} (${doc.sizeText})`;
 
     const body = document.getElementById('previewDocBody');
     const solveBtn = document.getElementById('previewSolveAiBtn');
 
-    if (doc.isUserUploaded) {
+    if (doc.isCommunityDoc) {
       solveBtn.classList.add('hidden');
-      const blob = await DocBlobDB.get(doc.id);
-      if (!blob) {
-        body.innerHTML = `<div class="p-8 text-center text-sm" style="color: var(--text-muted);">Không tìm thấy dữ liệu file cục bộ trong bộ nhớ trình duyệt này.</div>`;
-      } else {
-        const mime = (blob.type || doc.mimeType || '').toLowerCase();
-        const url = URL.createObjectURL(blob);
-        this.state.activePreviewObjectUrl = url;
+      const ext = (doc.format || '').toLowerCase();
+      const url = doc.fileUrl;
 
-        if (mime.startsWith('image/')) {
-          body.innerHTML = `<div class="flex justify-center"><img src="${url}" alt="${Renderer.escapeHtml(doc.title)}" class="max-w-full max-h-[70vh] rounded-2xl border shadow" style="border-color: var(--border-subtle);" /></div>`;
-        } else if (mime === 'application/pdf' || doc.format === 'PDF') {
-          body.innerHTML = `<iframe src="${url}" class="w-full h-[72vh] rounded-2xl border bg-white" style="border-color: var(--border-subtle);" title="Xem trước PDF"></iframe>`;
-        } else if (mime.startsWith('text/') || doc.format === 'TXT') {
-          const text = await blob.text();
-          body.innerHTML = `<pre class="whitespace-pre-wrap text-sm p-4 rounded-2xl border leading-relaxed" style="background-color: var(--bg-card); border-color: var(--border-subtle);">${Renderer.escapeHtml(text)}</pre>`;
-        } else {
-          body.innerHTML = `
-            <div class="p-8 rounded-2xl border text-center space-y-3" style="background-color: var(--bg-card); border-color: var(--border-subtle);">
-              <div class="text-4xl">📄</div>
-              <div class="font-semibold text-base">${Renderer.escapeHtml(doc.fileName || doc.title)}</div>
-              <div class="text-xs" style="color: var(--text-muted);">Định dạng <strong>${Renderer.escapeHtml(doc.format)}</strong> (${Renderer.escapeHtml(doc.sizeText)}) không xem trực tiếp trên trình duyệt. Hãy bấm <strong>Tải xuống</strong> để mở bằng ứng dụng tương ứng.</div>
-            </div>`;
-        }
+      if (['png', 'jpg', 'jpeg', 'gif', 'webp'].includes(ext)) {
+        body.innerHTML = `<div class="flex justify-center"><img src="${Renderer.escapeHtml(url)}" alt="${Renderer.escapeHtml(doc.title)}" class="max-w-full max-h-[72vh] rounded-2xl border shadow" style="border-color: var(--border-subtle);" /></div>`;
+      } else if (ext === 'pdf') {
+        body.innerHTML = `<iframe src="${Renderer.escapeHtml(url)}" class="w-full h-[74vh] rounded-2xl border bg-white" style="border-color: var(--border-subtle);" title="Xem trước PDF"></iframe>`;
+      } else if (['doc', 'docx', 'ppt', 'pptx', 'xls', 'xlsx'].includes(ext)) {
+        const gviewUrl = `https://docs.google.com/gview?url=${encodeURIComponent(url)}&embedded=true`;
+        body.innerHTML = `
+          <div class="space-y-3">
+            <iframe src="${gviewUrl}" class="w-full h-[68vh] rounded-2xl border bg-white" style="border-color: var(--border-subtle);" title="Xem trước tài liệu"></iframe>
+            <div class="text-center text-xs" style="color: var(--text-muted);">Nếu trình xem trước tải chậm, bạn có thể bấm nút <strong>⬇️ Tải xuống</strong> ở góc trên để mở trực tiếp trên máy.</div>
+          </div>`;
+      } else {
+        body.innerHTML = `
+          <div class="p-8 rounded-2xl border text-center space-y-3" style="background-color: var(--bg-card); border-color: var(--border-subtle);">
+            <div class="text-4xl">📄</div>
+            <div class="font-semibold text-base">${Renderer.escapeHtml(doc.fileName || doc.title)}</div>
+            <div class="text-xs" style="color: var(--text-muted);">Định dạng <strong>${Renderer.escapeHtml(doc.format)}</strong> (${Renderer.escapeHtml(doc.sizeText)}) — Hãy bấm <strong>⬇️ Tải xuống</strong> ở góc trên để mở tài liệu.</div>
+          </div>`;
       }
     } else {
       solveBtn.classList.remove('hidden');
@@ -1983,15 +2019,7 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     document.getElementById('docPreviewModal').classList.replace('hidden', 'flex');
   },
 
-  cleanupPreviewUrl() {
-    if (this.state.activePreviewObjectUrl) {
-      URL.revokeObjectURL(this.state.activePreviewObjectUrl);
-      this.state.activePreviewObjectUrl = null;
-    }
-  },
-
   closePreviewModal() {
-    this.cleanupPreviewUrl();
     this.state.activePreviewDocId = null;
     document.getElementById('docPreviewModal').classList.replace('flex', 'hidden');
   },
@@ -2017,23 +2045,24 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     const doc = this.getAllDocs().find(d => d.id === docId);
     if (!doc) return;
 
-    if (doc.isUserUploaded) {
-      const blob = await DocBlobDB.get(doc.id);
-      if (!blob) {
-        App.showToast('Không tìm thấy dữ liệu file để tải xuống.');
-        return;
+    if (doc.isCommunityDoc) {
+      App.showToast(`⬇️ Đang tải "${doc.title}"...`);
+      try {
+        const res = await fetch(doc.fileUrl);
+        if (!res.ok) throw new Error('FETCH_FAIL');
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = doc.fileName || `${doc.title}.${(doc.format || 'file').toLowerCase()}`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+      } catch {
+        window.open(doc.fileUrl, '_blank', 'noopener');
       }
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = doc.fileName || `${doc.title}.${(doc.format || 'bin').toLowerCase()}`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-      App.showToast(`⬇️ Đang tải xuống "${doc.title}"`);
       return;
     }
 
-    // Tài liệu mẫu: xuất file .doc chuẩn HTML-Word UTF-8 mở đẹp bằng Microsoft Word / Google Docs
     const htmlContent = `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>${Renderer.escapeHtml(doc.title)}</title><style>body{font-family:Arial,sans-serif;line-height:1.65;color:#111;max-width:780px;margin:24px auto;}h1,h2,h3{color:#1d4ed8;}blockquote{border-left:3px solid #dc2626;padding-left:12px;color:#333;}</style></head><body><h1>${Renderer.escapeHtml(doc.title)}</h1><p><strong>Khối:</strong> ${Renderer.escapeHtml(this.getLevelLabel(doc.level))} | <strong>Môn:</strong> ${Renderer.escapeHtml(doc.subject)} | <strong>Nguồn:</strong> Kho tài liệu HN Maths</p><hr/>${marked.parse(doc.content || '', { breaks: true, gfm: true })}</body></html>`;
     const blob = new Blob(['\ufeff' + htmlContent], { type: 'application/msword;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -2048,7 +2077,7 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
 };
 
 /* ============================================================
-   5. CLIENT-SIDE IMAGE PIPELINE (OPTIMIZED SPEED + OCR SHARPNESS)
+   5. CLIENT-SIDE IMAGE PIPELINE
    ============================================================ */
 const ImagePipeline = {
   process(file, filterMode = 'smart_ocr') {
@@ -2280,12 +2309,12 @@ const Renderer = {
         ],
         throwOnError: false
       });
-    } catch { /* ignore malformed LaTeX */ }
+    } catch {}
   }
 };
 
 /* ============================================================
-   8. AI ENGINE (FAST-PATH ROUTING + SILENT SELF-VERIFICATION)
+   8. AI ENGINE
    ============================================================ */
 const GeminiEngine = {
   buildSystemInstruction(mode, hasImage, complexity) {
@@ -2359,9 +2388,7 @@ CHẾ ĐỘ VẼ HÌNH & GIẢI KỸ LƯỠNG:
     const name = Memory.userName().replace(/["\n\r]/g, ' ').slice(0, 30);
     const kb = Memory.load().slice(-25);
     let out = '';
-    if (name) {
-      out += `\nTHÔNG TIN NGƯỜI DÙNG: Tên là "${name}".`;
-    }
+    if (name) out += `\nTHÔNG TIN NGƯỜI DÙNG: Tên là "${name}".`;
     if (kb.length) {
       out += `\nKIẾN THỨC NGƯỜI DÙNG ĐÃ DẠY:\n` +
         kb.map((k, i) => `${i + 1}. ${k.text}`).join('\n') +
@@ -2470,7 +2497,6 @@ const App = {
     if (!Memory.hasAskedName()) setTimeout(() => this.openNameModal(), 450);
   },
 
-  /* --- Theme --- */
   initTheme() {
     const saved = localStorage.getItem(Config.STORAGE_KEYS.THEME);
     const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
@@ -2490,7 +2516,6 @@ const App = {
     document.getElementById('themeBadge').textContent = isDark ? 'Tối' : 'Sáng';
   },
 
-  /* --- Animated 4K Mascot & Auto Greeting on Click --- */
   getMascotHtml() {
     return `<img src="${Config.MASCOT_URL}" onerror="this.onerror=null;this.src='${Config.MASCOT_FALLBACK_SVG}'" alt="HN Maths AI" class="mascot-photo" loading="eager" decoding="async" />`;
   },
@@ -2533,7 +2558,6 @@ const App = {
     }
   },
 
-  /* --- Modes --- */
   setMode(mode) {
     State.currentMode = mode;
     ['auto', 'direct', 'mcq', 'hint', 'draw'].forEach(m => {
@@ -2554,7 +2578,6 @@ const App = {
     this.sendMessage();
   },
 
-  /* --- Image Pipeline Integration --- */
   setupDragAndDrop() {
     const dz = document.getElementById('dropZone');
     ['dragenter', 'dragover'].forEach(evt => dz.addEventListener(evt, e => { e.preventDefault(); dz.classList.add('drop-active'); }));
@@ -2581,9 +2604,7 @@ const App = {
   handleImageFileSelect(event, fromCamera = false) {
     const file = event.target.files?.[0];
     if (file) {
-      if (fromCamera && State.currentMode === 'auto') {
-        this.setMode('mcq');
-      }
+      if (fromCamera && State.currentMode === 'auto') this.setMode('mcq');
       this.processMathImageFile(file);
     }
     event.target.value = '';
@@ -2609,7 +2630,6 @@ const App = {
     document.getElementById('imagePreviewThumb').src = '';
   },
 
-  /* --- Chat Actions --- */
   createNewChat() {
     if (State.isGenerating) this.stopGeneration();
     State.activeChatId = null;
@@ -2739,7 +2759,6 @@ const App = {
     }
   },
 
-  /* --- UI Rendering --- */
   renderSidebarHistory() {
     const list = document.getElementById('historyList');
     if (!State.chats.length) {
@@ -2863,7 +2882,6 @@ const App = {
     this.sendMessage('Giải chi tiết từng bước các câu trắc nghiệm vừa rồi giúp mình.');
   },
 
-  /* --- SVG Modal & Download --- */
   openSvgModal(svgId) {
     const svg = State.svgStore[svgId];
     if (!svg) return;
@@ -2891,7 +2909,6 @@ const App = {
     this.showToast('Đã tải xuống hình vẽ SVG!');
   },
 
-  /* --- User Name & Knowledge --- */
   updateUserUI() {
     const name = Memory.userName();
     document.getElementById('userNameLabel').textContent = name ? name : 'Nhập tên của bạn';
@@ -2987,7 +3004,6 @@ const App = {
     this.updateUserUI();
   },
 
-  /* --- Contact Menu: CHỈ HIỂN THỊ ZALO --- */
   toggleContactMenu() {
     const menu = document.getElementById('contactMenu');
     if (!menu.classList.contains('hidden')) { menu.classList.replace('flex', 'hidden'); return; }
@@ -3014,7 +3030,6 @@ const App = {
     c.scrollTo({ top: where === 'top' ? 0 : c.scrollHeight, behavior: 'smooth' });
   },
 
-  /* --- Utilities --- */
   async copyMessageText(msgIdx) {
     const text = State.chats.find(c => c.id === State.activeChatId)?.messages?.[msgIdx]?.text;
     if (!text) return;
