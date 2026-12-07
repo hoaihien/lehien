@@ -1,13 +1,6 @@
 export async function onRequestPost(context) {
   const { request, env } = context;
 
-  const corsHeaders = {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Content-Type': 'application/json'
-  };
-
   try {
     const apiKey = env.GEMINI_API_KEY;
     if (!apiKey) {
@@ -15,69 +8,50 @@ export async function onRequestPost(context) {
         JSON.stringify({
           error: {
             code: 'SERVER_MISSING_API_KEY',
-            message: 'Chưa cấu hình biến GEMINI_API_KEY trên Cloudflare Pages.'
+            message: 'Thiếu biến môi trường GEMINI_API_KEY trên Cloudflare Pages.'
           }
         }),
-        { status: 500, headers: corsHeaders }
+        { status: 500, headers: { 'Content-Type': 'application/json' } }
       );
     }
 
     const body = await request.json();
     const model = body.model || 'gemma-4-31b-it';
-    const payload = {
+
+    const googlePayload = {
       contents: body.contents || [],
-      systemInstruction: body.systemInstruction,
       generationConfig: body.generationConfig || {}
     };
 
-    const base = (env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/+$/, '');
-    const url = `${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+    // Hỗ trợ systemInstruction nếu model hỗ trợ
+    if (body.systemInstruction) {
+      googlePayload.systemInstruction = body.systemInstruction;
+    }
 
-    const upstream = await fetch(url, {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+    const googleRes = await fetch(endpoint, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey,
-        ...(env.CF_AIG_TOKEN ? { 'cf-aig-authorization': `Bearer ${env.CF_AIG_TOKEN}` } : {})
+        'Content-Type': 'application/json'
+        // Không chuyển tiếp CF-IPCountry / CF-Connecting-IP để tránh bị gắn nhãn vùng không hỗ trợ
       },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(googlePayload)
     });
 
-    const data = await upstream.text();
-    return new Response(data, {
-      status: upstream.status,
-      headers: corsHeaders
+    const data = await googleRes.json();
+    return new Response(JSON.stringify(data), {
+      status: googleRes.status,
+      headers: { 'Content-Type': 'application/json' }
     });
   } catch (err) {
     return new Response(
       JSON.stringify({
-        error: { message: err?.message || 'Lỗi máy chủ Cloudflare Function.' }
+        error: {
+          message: err?.message || 'Lỗi máy chủ Cloudflare Function.'
+        }
       }),
-      { status: 500, headers: corsHeaders }
+      { status: 500, headers: { 'Content-Type': 'application/json' } }
     );
   }
-}
-
-export async function onRequestOptions() {
-  return new Response(null, {
-    status: 204,
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type'
-    }
-  });
-}
-
-export async function onRequestGet({ env }) {
-  return new Response(
-    JSON.stringify({
-      ok: true,
-      message: 'Hàm /gemini đang chạy.',
-      hasApiKey: Boolean(env.GEMINI_API_KEY),
-      hasBaseUrl: Boolean(env.GEMINI_BASE_URL),
-      hasAigToken: Boolean(env.CF_AIG_TOKEN)
-    }),
-    { headers: { 'Content-Type': 'application/json; charset=utf-8' } }
-  );
 }
