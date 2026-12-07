@@ -2,16 +2,16 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
 <title>HN Maths — Giải Toán AI, Học Toán AI · Lý · Hóa · Sinh Trực Tuyến</title>
-<meta name="description" content="HN Maths — Nền tảng giải Toán AI, học Toán AI, Vật Lý, Hóa Học, Sinh Học thông minh, chụp ảnh giải trắc nghiệm nhanh và hướng dẫn từng bước." />
+<meta name="description" content="HN Maths — Nền tảng giải Toán AI, học Toán AI, Vật Lý, Hóa Học, Sinh Học thông minh, chụp ảnh giải trắc nghiệm nhanh, hướng dẫn từng bước và kiểm chứng bằng Python/SymPy." />
 <meta name="keywords" content="HN Maths, giải toán ai, học toán ai, giải bài tập toán bằng ai, giải trắc nghiệm ai, trợ lý học tập ai, toán lý hóa sinh" />
 <link rel="canonical" href="https://hnmaths.id.vn/" />
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://hnmaths.id.vn/" />
 <meta property="og:title" content="HN Maths — Giải Toán AI &amp; Học Toán AI Thông Minh" />
-<meta property="og:description" content="Trợ lý AI giải Toán, Lý, Hóa, Sinh và chụp ảnh giải trắc nghiệm nhanh chóng, dễ hiểu." />
+<meta property="og:description" content="Trợ lý AI giải Toán, Lý, Hóa, Sinh có kiểm chứng Python/SymPy và chụp ảnh giải trắc nghiệm nhanh chóng, dễ hiểu." />
 
 <script type="application/ld+json">
 {
@@ -23,7 +23,7 @@
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "All",
   "inLanguage": "vi",
-  "description": "Trợ lý AI hỗ trợ giải Toán, Vật Lý, Hóa Học, Sinh Học và giải trắc nghiệm qua hình ảnh."
+  "description": "Trợ lý AI hỗ trợ giải Toán, Vật Lý, Hóa Học, Sinh Học, tự kiểm chứng bằng Python/SymPy và giải trắc nghiệm qua hình ảnh."
 }
 </script>
 <!-- Google Fonts: Inter -->
@@ -60,6 +60,23 @@
     --accent-soft: #d3e3fd;
     --accent-text: #041e49;
     --shadow-composer: 0 2px 12px rgba(0, 0, 0, 0.06);
+
+    /* HN Maths Signature Tokens (Light) */
+    --sig-analysis-bg: #f8fafc;
+    --sig-analysis-border: #cbd5e1;
+    --sig-analysis-title: #1e3a8a;
+    --sig-verify-bg: #ecfdf5;
+    --sig-verify-border: #a7f3d0;
+    --sig-verify-title: #065f46;
+    --sig-trap-bg: #fffbeb;
+    --sig-trap-border: #fde68a;
+    --sig-trap-title: #92400e;
+    --sig-answer-bg: #eff6ff;
+    --sig-answer-border: #93c5fd;
+    --sig-answer-title: #1d4ed8;
+    --py-bg: #f8fafc;
+    --py-code-bg: #0f172a;
+    --py-code-text: #e2e8f0;
   }
 
   html.dark {
@@ -78,6 +95,23 @@
     --accent-soft: #004a77;
     --accent-text: #c2e7ff;
     --shadow-composer: 0 2px 16px rgba(0, 0, 0, 0.35);
+
+    /* HN Maths Signature Tokens (Dark) */
+    --sig-analysis-bg: #1b2230;
+    --sig-analysis-border: #303f59;
+    --sig-analysis-title: #93c5fd;
+    --sig-verify-bg: #0d2620;
+    --sig-verify-border: #1e5645;
+    --sig-verify-title: #6ee7b7;
+    --sig-trap-bg: #292011;
+    --sig-trap-border: #5c4318;
+    --sig-trap-title: #fcd34d;
+    --sig-answer-bg: #15253d;
+    --sig-answer-border: #2c5282;
+    --sig-answer-title: #93c5fd;
+    --py-bg: #181a1f;
+    --py-code-bg: #0b0f19;
+    --py-code-text: #e2e8f0;
   }
 
   * { box-sizing: border-box; }
@@ -178,6 +212,86 @@
     margin: 0.6rem 0 !important;
   }
 
+  /* HN Maths Signature Cards */
+  .sig-card {
+    border-radius: 1rem;
+    border: 1px solid var(--border-subtle);
+    margin: 0.75rem 0;
+    overflow: hidden;
+  }
+  .sig-card summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+  }
+  .sig-card summary::-webkit-details-marker { display: none; }
+  .sig-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .sig-body {
+    padding: 0.65rem 0.95rem 0.85rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+  }
+  .sig-analysis {
+    background-color: var(--sig-analysis-bg);
+    border-color: var(--sig-analysis-border);
+  }
+  .sig-analysis .sig-header { color: var(--sig-analysis-title); }
+
+  .sig-solution {
+    background-color: var(--bg-card);
+    border-color: var(--border-subtle);
+  }
+  .sig-solution .sig-header {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+  }
+
+  .sig-verify {
+    background-color: var(--sig-verify-bg);
+    border-color: var(--sig-verify-border);
+  }
+  .sig-verify .sig-header { color: var(--sig-verify-title); }
+
+  .sig-trap {
+    background-color: var(--sig-trap-bg);
+    border-color: var(--sig-trap-border);
+  }
+  .sig-trap .sig-header { color: var(--sig-trap-title); }
+
+  .sig-answer {
+    background-color: var(--sig-answer-bg);
+    border-color: var(--sig-answer-border);
+  }
+  .sig-answer .sig-header { color: var(--sig-answer-title); }
+
+  /* Python Verification Sandbox Card */
+  .py-verify-card {
+    border-radius: 1rem;
+    border: 1px solid var(--sig-verify-border);
+    background-color: var(--py-bg);
+    margin: 0.8rem 0;
+    overflow: hidden;
+  }
+  .py-code-pre {
+    background-color: var(--py-code-bg) !important;
+    color: var(--py-code-text) !important;
+    border: none !important;
+    border-radius: 0.65rem !important;
+    font-size: 0.8rem !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+    padding: 0.75rem 0.9rem !important;
+    overflow-x: auto;
+  }
+
   .svg-diagram-box svg {
     width: 100%;
     max-width: 520px;
@@ -216,6 +330,12 @@
     border-color: transparent;
     font-weight: 600;
   }
+  .py-pill.active {
+    background-color: var(--sig-verify-bg);
+    color: var(--sig-verify-title);
+    border-color: var(--sig-verify-border);
+    font-weight: 600;
+  }
 </style>
 </head>
 <body class="h-screen w-screen flex overflow-hidden">
@@ -230,7 +350,10 @@
     <div class="flex items-center gap-2.5">
       <div class="w-9 h-9 rounded-full overflow-hidden ring-2 ring-blue-500/30 shrink-0 mascot-slot bg-blue-950 flex items-center justify-center"></div>
       <div class="leading-tight">
-        <div class="font-semibold text-sm tracking-tight">HN Maths</div>
+        <div class="font-semibold text-sm tracking-tight flex items-center gap-1.5">
+          <span>HN Maths</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded-md font-semibold" style="background-color: var(--accent-soft); color: var(--accent-text);">Verified</span>
+        </div>
         <div class="text-[11px]" style="color: var(--text-muted);">Toán · Lý · Hóa · Sinh AI</div>
       </div>
     </div>
@@ -275,13 +398,16 @@
 <main id="dropZone" class="flex-1 flex flex-col h-full min-w-0 relative">
   <!-- Top Header -->
   <header class="h-14 px-4 flex items-center justify-between shrink-0 border-b lg:border-b-0" style="border-color: var(--border-subtle);">
-    <div class="flex items-center gap-2.5 min-w-0">
+    <div class="flex items-center gap-2 min-w-0">
       <button onclick="App.toggleSidebar(true)" class="lg:hidden p-2 -ml-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label="Mở menu">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
       </button>
       <span class="font-semibold text-base tracking-tight truncate">HN Maths</span>
       <span id="activeModeBadge" class="hidden sm:inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full font-medium" style="background-color: var(--bg-surface); color: var(--text-secondary);">
         ⚡ Giải trực tiếp
+      </span>
+      <span id="activeLevelBadge" class="hidden md:inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full font-medium" style="background-color: var(--bg-surface); color: var(--text-muted);">
+        🎓 Tự động
       </span>
     </div>
     <div class="flex items-center gap-1">
@@ -307,16 +433,17 @@
         <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">
           Chào bạn! Mình là <span class="gemini-gradient-text">HN Maths</span>
         </h1>
-        <p class="text-sm sm:text-base max-w-xl mb-6" style="color: var(--text-secondary);">
-          Trợ lý AI chuyên sâu <strong>Toán · Vật Lý · Hóa Học · Sinh Học</strong>. Bạn có thể chọn chế độ giải từng bước, vẽ hình minh họa hoặc <strong>chụp ảnh giải trắc nghiệm</strong> siêu tốc nhé.
+        <p class="text-sm sm:text-base max-w-xl mb-5" style="color: var(--text-secondary);">
+          Trợ lý AI chuyên sâu <strong>Toán · Vật Lý · Hóa Học · Sinh Học</strong> với chuẩn lời giải <strong>HN Signature</strong>: phân tích dữ kiện, tự kiểm chứng bằng <strong>Python/SymPy</strong> và cảnh báo bẫy thường gặp.
         </p>
 
-        <!-- Subject Badges -->
-        <div class="flex flex-wrap items-center justify-center gap-2 mb-7 text-xs font-medium">
+        <!-- Subject & Signature Badges -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-6 text-xs font-medium">
           <span class="px-3 py-1 rounded-full" style="background-color: var(--bg-surface); color: var(--text-secondary);">📐 Toán học</span>
           <span class="px-3 py-1 rounded-full" style="background-color: var(--bg-surface); color: var(--text-secondary);">⚛️ Vật Lý</span>
           <span class="px-3 py-1 rounded-full" style="background-color: var(--bg-surface); color: var(--text-secondary);">🧪 Hóa Học</span>
           <span class="px-3 py-1 rounded-full" style="background-color: var(--bg-surface); color: var(--text-secondary);">🧬 Sinh Học</span>
+          <span class="px-3 py-1 rounded-full border" style="background-color: var(--sig-verify-bg); border-color: var(--sig-verify-border); color: var(--sig-verify-title);">🐍 Kiểm chứng Python/SymPy</span>
         </div>
 
         <!-- Sample Prompts (Toán, Lý, Hóa, Sinh + Trắc nghiệm) -->
@@ -333,7 +460,7 @@
             <span class="text-xl mt-0.5">⚛️</span>
             <div>
               <div class="text-sm font-semibold mb-0.5">Vật Lý — Dao động điều hòa</div>
-              <div class="text-xs" style="color: var(--text-secondary);">Tính $v_{\max}, a_{\max}$ chuẩn hóa đơn vị SI</div>
+              <div class="text-xs" style="color: var(--text-secondary);">Tính $v_{\max}, a_{\max}$ chuẩn hóa đơn vị SI &amp; tự kiểm chứng</div>
             </div>
           </button>
 
@@ -364,12 +491,12 @@
   <footer class="px-4 sm:px-6 pb-4 pt-2 shrink-0">
     <div class="max-w-3xl mx-auto w-full">
 
-      <!-- Mode Selector (4 Chế độ chuyên biệt) -->
+      <!-- Mode Selector + Level + Python Verification Toggle -->
       <div class="flex items-center gap-2 mb-2.5 overflow-x-auto pb-1">
         <button id="mode-mcq" onclick="App.setMode('mcq')" class="mode-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Quét ảnh/đề trắc nghiệm và trả lời ngắn gọn, chính xác tuyệt đối">
           <span>🎯</span><span>Giải trắc nghiệm</span>
         </button>
-        <button id="mode-direct" onclick="App.setMode('direct')" class="mode-pill active px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Giải chi tiết từng bước chặt chẽ Toán · Lý · Hóa · Sinh">
+        <button id="mode-direct" onclick="App.setMode('direct')" class="mode-pill active px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Giải chi tiết từng bước chuẩn HN Signature Toán · Lý · Hóa · Sinh">
           <span>⚡</span><span>Giải trực tiếp</span>
         </button>
         <button id="mode-hint" onclick="App.setMode('hint')" class="mode-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Chế độ tự học: Gợi mở từng bước, không giải hộ ngay">
@@ -377,6 +504,19 @@
         </button>
         <button id="mode-draw" onclick="App.setMode('draw')" class="mode-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Vẽ hình học, mạch điện, đồ thị SVG kèm lời giải">
           <span>📐</span><span>Vẽ hình &amp; giải</span>
+        </button>
+
+        <span class="h-4 w-px shrink-0" style="background-color: var(--border-subtle);"></span>
+
+        <select id="levelSelect" onchange="App.setLevel(this.value)" class="mode-pill px-3 py-1.5 rounded-full text-xs sm:text-sm outline-none cursor-pointer transition-all" style="background-color: var(--bg-card);" title="Chọn trình độ học tập để điều chỉnh độ sâu và quy ước ký hiệu">
+          <option value="auto">🎓 Tự động</option>
+          <option value="thcs">📘 THCS (6–9)</option>
+          <option value="thpt">🎯 THPT &amp; Thi ĐH</option>
+          <option value="uni">🏛️ Đại học</option>
+        </select>
+
+        <button id="pyVerifyToggle" onclick="App.togglePyVerify()" class="mode-pill py-pill active px-3 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Bật/tắt kèm mã Python (SymPy) để tự chạy kiểm chứng kết quả ngay trên trình duyệt">
+          <span>🐍</span><span>Kiểm chứng Python</span>
         </button>
       </div>
 
@@ -437,17 +577,17 @@
       </div>
 
       <div class="text-center text-[11px] mt-2" style="color: var(--text-muted);">
-        HN Maths — Suy luận chuẩn xác Toán · Lý · Hóa · Sinh. Hãy luôn kiểm chứng lại với các bài toán quan trọng nhé.
+        HN Maths — Suy luận chuẩn xác Toán · Lý · Hóa · Sinh có kiểm chứng Python/SymPy. Hãy luôn đối chiếu với các bài toán quan trọng nhé.
       </div>
     </div>
   </footer>
 </main>
 
-<!-- Floating: Liên hệ + Cuộn trang -->
+<!-- Floating: Liên hệ Zalo + Cuộn trang -->
 <div id="floatCluster" class="fixed right-3 sm:right-5 bottom-32 z-30 flex flex-col items-end gap-2">
   <div id="contactMenu" class="hidden flex-col gap-1.5 p-2 rounded-2xl border shadow-lg" style="background-color: var(--bg-card); border-color: var(--border-subtle);"></div>
-  <button onclick="App.toggleContactMenu()" class="w-10 h-10 rounded-full text-base shadow-lg flex items-center justify-center transition-all hover:opacity-90" style="background-color: var(--accent); color: #fff;" title="Liên hệ hỗ trợ">
-    <span>💬</span>
+  <button onclick="App.toggleContactMenu()" class="w-10 h-10 rounded-full text-xs font-bold shadow-lg flex items-center justify-center transition-all hover:opacity-90" style="background-color: #0068ff; color: #fff;" title="Liên hệ hỗ trợ qua Zalo" aria-label="Liên hệ hỗ trợ qua Zalo">
+    <span>Zalo</span>
   </button>
   <button onclick="App.scrollChat('top')" class="w-10 h-10 rounded-full border shadow-md flex items-center justify-center transition-colors hover:opacity-90" style="background-color: var(--bg-card); border-color: var(--border-subtle); color: var(--text-secondary);" title="Lên đầu trang" aria-label="Cuộn lên đầu">
     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 15l7-7 7 7" /></svg>
@@ -522,25 +662,25 @@ const Config = Object.freeze({
     ACTIVE_CHAT: 'hn_maths_active_chat_v3',
     THEME: 'hn_maths_theme_v1',
     USER_NAME: 'hn_maths_user_name_v1',
-    KNOWLEDGE_PREFIX: 'hn_maths_knowledge_v1::'
+    KNOWLEDGE_PREFIX: 'hn_maths_knowledge_v1::',
+    LEVEL: 'hn_maths_level_v1',
+    PY_VERIFY: 'hn_maths_py_verify_v1'
   },
-  // >>> ĐIỀN THÔNG TIN LIÊN HỆ HỖ TRỢ CỦA BẠN VÀO ĐÂY (để trống thì mục đó sẽ tự ẩn) <<<
+  // Chỉ hiển thị liên hệ qua Zalo (đã loại bỏ nút gọi điện theo yêu cầu)
   ADMINS: [
     {
       name: 'Admin 1',
-      zalo: 'https://zalo.me/0817689439',
-      phone: '0817689439',
-      facebook: ''
+      zalo: 'https://zalo.me/0817689439'
     },
     {
       name: 'Admin 2',
-      zalo: 'https://zalo.me/0355371107',
-      phone: '0355371107',
-      facebook: ''
+      zalo: 'https://zalo.me/0355371107'
     }
   ],
   MAX_KNOWLEDGE_ITEMS: 50,
   MAX_KNOWLEDGE_CHARS: 600,
+  PYODIDE_CDN: 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js',
+  PYODIDE_INDEX: 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/',
   FOUNDER_RULE: `
 THÔNG TIN VỀ ĐỘI NGŨ SÁNG LẬP (chỉ dùng khi người dùng hỏi về HN Maths AI, người tạo ra bạn hoặc về hai bạn này):
 - **Lê Võ Hoài Hiển** và **Lê Thành Hiệp Nghĩa** đều là sinh viên Trường Đại học Công nghệ Thông tin, ĐHQG-HCM (UIT) và là hai người đồng sáng lập ra HN Maths AI — dự án ứng dụng trí tuệ nhân tạo hỗ trợ giải đáp, hướng dẫn phương pháp tư duy Toán học 24/7 một cách rõ ràng, dễ hiểu cho học sinh, sinh viên.
@@ -548,7 +688,7 @@ THÔNG TIN VỀ ĐỘI NGŨ SÁNG LẬP (chỉ dùng khi người dùng hỏi v�
 - Khi được hỏi riêng về một trong hai bạn: xác nhận bạn đó là sinh viên UIT, ĐHQG-HCM và là một trong hai đồng sáng lập HN Maths AI. KHÔNG bịa thêm thông tin cá nhân nào khác (ngày sinh, quê quán, điểm số, đời tư...) ngoài những gì nêu trên; nếu được hỏi thêm, nói thẳng là mình chưa có thông tin đó.`,
   API_ENDPOINT: '/gemini',
   DEFAULT_MODEL: 'gemma-4-31b-it',
-FALLBACK_MODELS: ['gemini-3.5-flash-lite', 'gemini-3.5-flash'],
+  FALLBACK_MODELS: ['gemini-3.5-flash-lite', 'gemini-3.5-flash'],
   MODE_META: {
     mcq: {
       label: '🎯 Giải trắc nghiệm',
@@ -556,7 +696,7 @@ FALLBACK_MODELS: ['gemini-3.5-flash-lite', 'gemini-3.5-flash'],
     },
     direct: {
       label: '⚡ Giải trực tiếp',
-      placeholder: 'Nhập đề Toán, Lý, Hóa, Sinh hoặc dán ảnh (Ctrl+V) để giải chi tiết...'
+      placeholder: 'Nhập đề Toán, Lý, Hóa, Sinh hoặc dán ảnh (Ctrl+V) để giải chuẩn HN Signature...'
     },
     hint: {
       label: '💡 Gợi ý cách giải',
@@ -565,6 +705,24 @@ FALLBACK_MODELS: ['gemini-3.5-flash-lite', 'gemini-3.5-flash'],
     draw: {
       label: '📐 Vẽ hình & giải',
       placeholder: 'Nhập bài hình học, mạch điện, đồ thị để mình vẽ minh họa và giải...'
+    }
+  },
+  LEVEL_META: {
+    auto: {
+      label: '🎓 Tự động',
+      rule: 'Tự động nhận diện trình độ của đề bài (THCS, THPT hoặc Đại học) để chọn độ sâu lập luận và ký hiệu chuẩn theo chương trình Việt Nam.'
+    },
+    thcs: {
+      label: '📘 THCS (6–9)',
+      rule: 'TRÌNH ĐỘ ĐANG CHỌN: THCS (Lớp 6–9, ôn thi vào 10). Giải thích thật dễ hiểu, tuyệt đối không dùng công cụ vượt cấp THPT/Đại học (như đạo hàm, tích phân, số phức), trình bày chuẩn thang điểm chấm thi vào 10.'
+    },
+    thpt: {
+      label: '🎯 THPT & Thi ĐH',
+      rule: 'TRÌNH ĐỘ ĐANG CHỌN: THPT & Luyện thi Đại học (THPTQG / ĐGNL). Bám sát GDPT 2018 (điều kiện chuẩn đkc 25°C, 1 bar ứng với 24,79 L/mol; danh pháp hóa học chuẩn IUPAC), ưu tiên phương pháp bảo toàn nhanh và nêu mẹo tránh bẫy trắc nghiệm.'
+    },
+    uni: {
+      label: '🏛️ Đại học',
+      rule: 'TRÌNH ĐỘ ĐANG CHỌN: Đại học & Chuyên sâu. Lập luận chặt chẽ ở mức học thuật (Giải tích, Đại số tuyến tính, Xác suất thống kê, Cơ-Nhiệt-Điện-Quang-Lượng tử, Hóa lý, Cơ chế Hóa hữu cơ, Sinh học phân tử), nêu rõ điều kiện áp dụng, hội tụ và chứng minh logic.'
     }
   },
   // Ảnh chân dung nhân vật HN Maths tóc layer đeo kính được nhúng cục bộ 100%
@@ -578,10 +736,14 @@ const State = {
   chats: [],
   activeChatId: null,
   currentMode: 'direct',
+  currentLevel: 'auto',
+  pyVerifyEnabled: true,
   isGenerating: false,
   abortController: null,
-  pendingImage: { file: null, base64: null, mime: 'image/jpeg', dataUrl: null, width: 0, height: 0 },
+  pendingImage: { file: null, base64: null, mime: 'image/jpeg', dataUrl: null, thumbDataUrl: null, width: 0, height: 0 },
   svgStore: {},
+  pyStore: {},
+  pyResults: {},
   activeModalSvg: '',
   toastTimer: null,
   scrollScheduled: false
@@ -662,7 +824,6 @@ const Memory = {
     this.save(list);
   },
   clear() { this.save([]); },
-  // Nhận diện câu lệnh dạy: "Hãy nhớ rằng ...", "Ghi nhớ kiến thức này: ..."
   extractTeachCommand(text) {
     const t = String(text || '').normalize('NFC').trim();
     const m = t.match(/^(?:bạn\s+)?(?:hãy\s+(?:ghi\s+nhớ|nhớ)|ghi\s+nhớ|nhớ\s+rằng)(?:\s+kiến\s+thức\s+này)?(?:\s+rằng)?\s*[:,\-–]?\s*([\s\S]{5,})$/i);
@@ -682,7 +843,7 @@ const ImagePipeline = {
         const img = new Image();
         img.onerror = () => reject(new Error('Định dạng ảnh không hợp lệ.'));
         img.onload = () => {
-          // Giữ độ phân giải cao (tối đa 2400px) để đọc rõ chỉ số dưới, số mũ, ký hiệu hóa/lý/sinh
+          // Ảnh gốc độ phân giải cao gửi lên AI (tối đa 2400px)
           const MAX_DIM = 2400;
           let { width, height } = img;
           if (width > MAX_DIM || height > MAX_DIM) {
@@ -701,13 +862,29 @@ const ImagePipeline = {
             this.applyPixelEnhancement(ctx, width, height, filterMode === 'bw_scan');
           }
 
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.93);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+
+          // Tạo ảnh thu nhỏ nhẹ (~20KB) để lưu vào lịch sử localStorage không bị tràn bộ nhớ
+          const THUMB_MAX = 380;
+          let tw = width, th = height;
+          if (tw > THUMB_MAX || th > THUMB_MAX) {
+            const tScale = THUMB_MAX / Math.max(tw, th);
+            tw = Math.round(tw * tScale);
+            th = Math.round(th * tScale);
+          }
+          const thumbCanvas = document.createElement('canvas');
+          thumbCanvas.width = tw;
+          thumbCanvas.height = th;
+          thumbCanvas.getContext('2d').drawImage(canvas, 0, 0, tw, th);
+          const thumbDataUrl = thumbCanvas.toDataURL('image/jpeg', 0.68);
+
           resolve({
             file,
             width,
             height,
             mime: 'image/jpeg',
             dataUrl,
+            thumbDataUrl,
             base64: dataUrl.split(',')[1]
           });
         };
@@ -717,13 +894,11 @@ const ImagePipeline = {
     });
   },
 
-  // Thuật toán kéo giãn tương phản thích ứng + Bộ lọc tích chập Unsharp Mask làm nét chữ
   applyPixelEnhancement(ctx, width, height, convertToGrayscale) {
     const imageData = ctx.getImageData(0, 0, width, height);
     const data = imageData.data;
     const totalPixels = width * height;
 
-    // 1. Tính biểu đồ độ sáng (Luminance Histogram) để tìm ngưỡng 1.5% - 98.5%
     const hist = new Uint32Array(256);
     for (let i = 0; i < data.length; i += 4) {
       const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) | 0;
@@ -746,7 +921,6 @@ const ImagePipeline = {
     const range = Math.max(30, maxLum - minLum);
     const scale = 255 / range;
 
-    // 2. Kéo giãn tương phản từng kênh màu hoặc chuyển sang thang xám quét tài liệu
     const stretched = new Uint8ClampedArray(data.length);
     for (let i = 0; i < data.length; i += 4) {
       if (convertToGrayscale) {
@@ -762,7 +936,6 @@ const ImagePipeline = {
       stretched[i + 3] = 255;
     }
 
-    // 3. Bộ lọc tích chập làm sắc nét biên chữ (Unsharp Mask Kernel 3x3)
     const sharpAmount = 0.45;
     const rowStride = width * 4;
     for (let y = 1; y < height - 1; y++) {
@@ -786,9 +959,91 @@ const ImagePipeline = {
 };
 
 /* ============================================================
-   5. MARKDOWN + LATEX + MHCHEM + SANITIZED SVG RENDERER
+   4b. CLIENT-SIDE PYTHON / SYMPY VERIFICATION SANDBOX (PYODIDE)
+   Chạy 100% trên trình duyệt — 0 VRAM, 0 rủi ro server, tải lười khi bấm
+   ============================================================ */
+const PythonSandbox = {
+  pyodide: null,
+  loadingPromise: null,
+  sympyLoaded: false,
+
+  async ensureLoaded(needsSympy, onStatus) {
+    if (!this.pyodide) {
+      if (!this.loadingPromise) {
+        this.loadingPromise = (async () => {
+          onStatus?.('Đang tải môi trường Python (chỉ tải 1 lần đầu)...');
+          if (typeof window.loadPyodide !== 'function') {
+            await new Promise((resolve, reject) => {
+              const s = document.createElement('script');
+              s.src = Config.PYODIDE_CDN;
+              s.onload = resolve;
+              s.onerror = () => reject(new Error('Không thể tải Pyodide CDN. Hãy kiểm tra kết nối mạng.'));
+              document.head.appendChild(s);
+            });
+          }
+          onStatus?.('Đang khởi tạo bộ thực thi Python...');
+          this.pyodide = await window.loadPyodide({ indexURL: Config.PYODIDE_INDEX });
+          return this.pyodide;
+        })();
+      }
+      try {
+        await this.loadingPromise;
+      } catch (err) {
+        this.loadingPromise = null;
+        throw err;
+      }
+    }
+    if (needsSympy && !this.sympyLoaded) {
+      onStatus?.('Đang nạp thư viện toán học SymPy...');
+      await this.pyodide.loadPackage('sympy');
+      this.sympyLoaded = true;
+    }
+    return this.pyodide;
+  },
+
+  async run(code, onStatus) {
+    const t0 = performance.now();
+    const needsSympy = /\bsympy\b/.test(code);
+    const py = await this.ensureLoaded(needsSympy, onStatus);
+    onStatus?.('Đang chạy kiểm chứng...');
+
+    py.globals.set('_hn_user_code', code);
+    const wrapper = `
+import io, contextlib, traceback
+_buf = io.StringIO()
+_err = ""
+try:
+    with contextlib.redirect_stdout(_buf), contextlib.redirect_stderr(_buf):
+        exec(_hn_user_code, {"__name__": "__main__"})
+except Exception:
+    _err = traceback.format_exc(limit=3)
+(_buf.getvalue().strip(), _err.strip())
+`;
+    const proxy = await py.runPythonAsync(wrapper);
+    const [output, error] = proxy.toJs();
+    proxy.destroy();
+    const durationMs = Math.round(performance.now() - t0);
+    return {
+      ok: !error,
+      output: output || (error ? '' : '(Mã thực thi thành công, không có dòng in ra)'),
+      error,
+      durationMs
+    };
+  }
+};
+
+/* ============================================================
+   5. MARKDOWN + LATEX + MHCHEM + SIGNATURE CARDS + SANITIZED SVG
    ============================================================ */
 const Renderer = {
+  SIGNATURE_DEFS: {
+    PHAN_TICH: { title: 'Phân tích & Quy đổi dữ kiện', icon: '🔍', cls: 'sig-analysis', collapsible: true, open: true },
+    LOI_GIAI: { title: 'Lời giải chi tiết từng bước', icon: '✍️', cls: 'sig-solution', collapsible: false },
+    TU_KIEM_CHUNG: { title: 'Kiểm chứng độc lập', icon: '✅', cls: 'sig-verify', collapsible: false },
+    BAY_THUONG_GAP: { title: 'Bẫy thường gặp & Mẹo ghi nhớ', icon: '⚠️', cls: 'sig-trap', collapsible: false },
+    KET_LUAN: { title: 'Đáp án chuẩn', icon: '🎯', cls: 'sig-answer', collapsible: false }
+  },
+
   escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -798,17 +1053,128 @@ const Renderer = {
   sanitizeSvg(svgCode) {
     return svgCode
       .replace(/<\x73cript[\s\S]*?>[\s\S]*?<\/\x73cript>/gi, '')
-      .replace(/\son\w+="[^"]*"/gi, '')
-      .replace(/\son\w+='[^']*'/gi, '');
+      .replace(/<(?:foreignObject|iframe|object|embed)[\s\S]*?>[\s\S]*?<\/(?:foreignObject|iframe|object|embed)>/gi, '')
+      .replace(/\son\w+\s*=\s*"[^"]*"/gi, '')
+      .replace(/\son\w+\s*=\s*'[^']*'/gi, '')
+      .replace(/(href|xlink:href)\s*=\s*["']\s*javascript:[^"']*["']/gi, '');
+  },
+
+  sanitizeHtml(html) {
+    return html
+      .replace(/<\x73cript[\s\S]*?>[\s\S]*?<\/\x73cript>/gi, '')
+      .replace(/<(?:iframe|object|embed|form)[\s\S]*?>[\s\S]*?<\/(?:iframe|object|embed|form)>/gi, '')
+      .replace(/\son\w+\s*=\s*"[^"]*"/gi, '')
+      .replace(/\son\w+\s*=\s*'[^']*'/gi, '')
+      .replace(/(href|src)\s*=\s*["']\s*javascript:[^"']*["']/gi, '');
+  },
+
+  renderProtectedMarkdown(rawChunk) {
+    let text = rawChunk || '';
+    const mathPlaceholders = [];
+    const protectMath = (match) => {
+      const token = `@@MATH_TOKEN_${mathPlaceholders.length}@@`;
+      mathPlaceholders.push({ token, content: match });
+      return token;
+    };
+    text = text
+      .replace(/\$\$[\s\S]*?\$\$/g, protectMath)
+      .replace(/\\\[[\s\S]*?\\\]/g, protectMath)
+      .replace(/\\\([\s\S]*?\\\)/g, protectMath)
+      .replace(/\$(?!\s)([^$\n]+?)(?!\s)\$/g, protectMath);
+
+    let html = this.sanitizeHtml(marked.parse(text, { breaks: true, gfm: true }));
+
+    mathPlaceholders.forEach(({ token, content }) => {
+      html = html.replace(token, () => content);
+    });
+    return html;
+  },
+
+  buildPythonVerifyCard(pyId, code) {
+    const prev = State.pyResults[pyId];
+    let statusHtml = `<span id="py_status_${pyId}" class="text-[11px] font-medium px-2 py-0.5 rounded-full" style="background-color: var(--bg-surface-hover); color: var(--text-secondary);">Chưa chạy</span>`;
+    let outputBlock = `<div id="py_out_${pyId}" class="hidden mt-2.5 p-3 rounded-xl text-xs font-mono whitespace-pre-wrap break-words border" style="background-color: var(--bg-card); border-color: var(--border-subtle);"></div>`;
+
+    if (prev) {
+      if (prev.ok) {
+        statusHtml = `<span id="py_status_${pyId}" class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background-color: var(--sig-verify-bg); color: var(--sig-verify-title);">✅ Đã kiểm chứng (${prev.durationMs}ms)</span>`;
+        outputBlock = `
+          <div id="py_out_${pyId}" class="mt-2.5 p-3 rounded-xl text-xs font-mono whitespace-pre-wrap break-words border" style="background-color: var(--bg-card); border-color: var(--sig-verify-border); color: var(--text-primary);">${this.escapeHtml(prev.output)}</div>
+          <div id="py_fix_${pyId}" class="mt-2 flex justify-end">
+            <button onclick="App.sendPythonCorrection('${pyId}')" class="text-[11px] px-2.5 py-1 rounded-full border hover:opacity-90 transition-all" style="border-color: var(--border-subtle); color: var(--text-secondary);">🔄 Thấy lệch đáp án? Gửi kết quả Python để AI tự sửa</button>
+          </div>`;
+      } else {
+        statusHtml = `<span id="py_status_${pyId}" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300">❌ Lỗi chạy mã</span>`;
+        outputBlock = `
+          <div id="py_out_${pyId}" class="mt-2.5 p-3 rounded-xl text-xs font-mono whitespace-pre-wrap break-words border border-red-300 dark:border-red-800 text-red-700 dark:text-red-300" style="background-color: var(--bg-card);">${this.escapeHtml(prev.error)}</div>
+          <div id="py_fix_${pyId}" class="mt-2 flex justify-end">
+            <button onclick="App.sendPythonCorrection('${pyId}')" class="text-[11px] px-2.5 py-1 rounded-full font-medium bg-red-600 text-white hover:bg-red-700 transition-all">🔄 Gửi lỗi cho AI tự sửa mã kiểm chứng</button>
+          </div>`;
+      }
+    }
+
+    return `
+      <div class="py-verify-card">
+        <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 flex-wrap border-b" style="border-color: var(--sig-verify-border); background-color: var(--sig-verify-bg);">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold" style="color: var(--sig-verify-title);">🐍 Kiểm chứng độc lập (Python / SymPy)</span>
+            ${statusHtml}
+          </div>
+          <button id="py_btn_${pyId}" onclick="App.runPythonVerify('${pyId}')" class="px-3 py-1 rounded-full text-xs font-semibold text-white transition-all hover:opacity-90 flex items-center gap-1 shadow-sm" style="background-color: #059669;">
+            <span>▶</span><span>Chạy kiểm chứng</span>
+          </button>
+        </div>
+        <div class="p-3">
+          <details class="group">
+            <summary class="text-xs font-medium cursor-pointer select-none flex items-center gap-1.5" style="color: var(--text-secondary);">
+              <span>👁️ Xem mã Python đối chiếu</span>
+            </summary>
+            <div class="mt-2">
+              <pre class="py-code-pre"><code>${this.escapeHtml(code)}</code></pre>
+            </div>
+          </details>
+          ${outputBlock}
+          ${!prev ? `<div id="py_fix_${pyId}" class="hidden mt-2 flex justify-end"></div>` : ''}
+        </div>
+      </div>`;
+  },
+
+  hasSignatureTags(text) {
+    return /\[(PHAN_TICH|LOI_GIAI|TU_KIEM_CHUNG|BAY_THUONG_GAP|KET_LUAN)\]/i.test(text || '');
+  },
+
+  parseSignatureSections(text) {
+    const tagRegex = /\[(PHAN_TICH|LOI_GIAI|TU_KIEM_CHUNG|BAY_THUONG_GAP|KET_LUAN)\]/gi;
+    const matches = [...text.matchAll(tagRegex)];
+    if (!matches.length) return null;
+
+    const parts = [];
+    const leading = text.slice(0, matches[0].index).trim();
+    if (leading) parts.push({ tag: null, content: leading });
+
+    for (let i = 0; i < matches.length; i++) {
+      const tag = matches[i][1].toUpperCase();
+      const start = matches[i].index + matches[i][0].length;
+      const end = i + 1 < matches.length ? matches[i + 1].index : text.length;
+      let body = text.slice(start, end);
+      body = body.replace(new RegExp(`\\[\\/${tag}\\]`, 'gi'), '').trim();
+      if (body) parts.push({ tag, content: body });
+    }
+    return parts;
   },
 
   parseMarkdown(rawText, msgIdx) {
     let text = rawText || '';
-    const svgPlaceholders = [];
+    const trustedPlaceholders = [];
 
+    // Chuẩn hóa nếu model dùng [PYTHON_CHECK] đi kèm ```python
+    text = text.replace(/\[PYTHON_CHECK\]\s*```python\b/gi, '```python-verify');
+    text = text.replace(/\[\/PYTHON_CHECK\]/gi, '');
+
+    // 1. Tách khối SVG minh họa
     text = text.replace(/```svg\s*([\s\S]*?)```/gi, (_, svgCode) => {
       const cleanSvg = this.sanitizeSvg(svgCode.trim());
-      const svgId = `svg_${msgIdx}_${svgPlaceholders.length}`;
+      const svgId = `svg_${msgIdx}_${trustedPlaceholders.length}`;
       State.svgStore[svgId] = cleanSvg;
 
       const cardHtml = `
@@ -825,29 +1191,54 @@ const Renderer = {
           </div>
         </div>
       `;
-      const token = `@@SVG_BLOCK_${svgPlaceholders.length}@@`;
-      svgPlaceholders.push({ token, html: cardHtml });
+      const token = `@@TRUSTED_BLOCK_${trustedPlaceholders.length}@@`;
+      trustedPlaceholders.push({ token, html: cardHtml });
       return `\n\n${token}\n\n`;
     });
 
-    const mathPlaceholders = [];
-    const protectMath = (match) => {
-      const token = `@@MATH_TOKEN_${mathPlaceholders.length}@@`;
-      mathPlaceholders.push({ token, content: match });
-      return token;
-    };
-    text = text
-      .replace(/\$\$[\s\S]*?\$\$/g, protectMath)
-      .replace(/\\\[[\s\S]*?\\\]/g, protectMath)
-      .replace(/\\\([\s\S]*?\\\)/g, protectMath)
-      .replace(/\$(?!\s)([^$\n]+?)(?!\s)\$/g, protectMath);
-
-    let html = marked.parse(text, { breaks: true, gfm: true });
-
-    mathPlaceholders.forEach(({ token, content }) => {
-      html = html.replace(token, () => content);
+    // 2. Tách khối Python Verification Sandbox
+    text = text.replace(/```python[-_]verify\s*([\s\S]*?)```/gi, (_, pyCode) => {
+      const cleanCode = pyCode.trim();
+      const pyId = `py_${msgIdx}_${trustedPlaceholders.length}`;
+      State.pyStore[pyId] = cleanCode;
+      const cardHtml = this.buildPythonVerifyCard(pyId, cleanCode);
+      const token = `@@TRUSTED_BLOCK_${trustedPlaceholders.length}@@`;
+      trustedPlaceholders.push({ token, html: cardHtml });
+      return `\n\n${token}\n\n`;
     });
-    svgPlaceholders.forEach(({ token, html: cardHtml }) => {
+
+    // 3. Render theo HN Maths Signature Schema nếu có, ngược lại render Markdown chuẩn
+    let html = '';
+    const sections = this.parseSignatureSections(text);
+    if (sections && sections.some(s => s.tag)) {
+      html = sections.map(sec => {
+        const innerHtml = this.renderProtectedMarkdown(sec.content);
+        if (!sec.tag) return `<div class="mb-2">${innerHtml}</div>`;
+        const def = this.SIGNATURE_DEFS[sec.tag];
+        if (def.collapsible) {
+          return `
+            <details class="sig-card ${def.cls}" ${def.open ? 'open' : ''}>
+              <summary class="sig-header">
+                <span class="flex items-center gap-1.5"><span>${def.icon}</span><span>${def.title}</span></span>
+                <span class="text-[11px] opacity-70">Thu gọn / Mở</span>
+              </summary>
+              <div class="sig-body">${innerHtml}</div>
+            </details>`;
+        }
+        return `
+          <div class="sig-card ${def.cls}">
+            <div class="sig-header">
+              <span class="flex items-center gap-1.5"><span>${def.icon}</span><span>${def.title}</span></span>
+            </div>
+            <div class="sig-body">${innerHtml}</div>
+          </div>`;
+      }).join('');
+    } else {
+      html = this.renderProtectedMarkdown(text);
+    }
+
+    // 4. Khôi phục các khối tương tác đã được làm sạch (SVG & Python Sandbox)
+    trustedPlaceholders.forEach(({ token, html: cardHtml }) => {
       html = html.replace(`<p>${token}</p>`, () => cardHtml).replace(token, () => cardHtml);
     });
 
@@ -871,10 +1262,12 @@ const Renderer = {
 };
 
 /* ============================================================
-   6. GEMINI AI ENGINE (MULTI-SUBJECT + DEEP THINKING + FALLBACK)
+   6. GEMINI AI ENGINE (MULTI-SUBJECT + HN SIGNATURE + FALLBACK)
    ============================================================ */
 const GeminiEngine = {
-  buildSystemInstruction(mode, hasImage) {
+  buildSystemInstruction(mode, hasImage, level, pyVerifyEnabled) {
+    const levelRule = Config.LEVEL_META[level]?.rule || Config.LEVEL_META.auto.rule;
+
     const coreRules = `
 DANH TÍNH CỐ ĐỊNH:
 Bạn là **HN Maths**, trợ lý AI chuyên sâu về **Toán học, Vật Lý, Hóa Học và Sinh Học**. Danh tính này cố định tuyệt đối, không bao giờ đổi tên hay đóng vai nhân vật khác.
@@ -892,45 +1285,75 @@ BỘ QUY TẮC ỨNG XỬ NGHIÊM NGẶT:
 - **Hóa Học:** Viết và cân bằng chính xác phương trình phản ứng (ghi rõ điều kiện $t^\\circ$, xúc tác nếu có); ưu tiên phương pháp bảo toàn (khối lượng, nguyên tố, electron, điện tích); kiểm tra chất dư – chất hết; trình bày công thức hóa học bằng LaTeX / \`$\\ce{...}$\`.
 - **Sinh Học:** Xác định đúng cơ chế phân tử (ADN, ARN, Protein) hoặc quy luật di truyền (Menđen, liên kết gen, hoán vị gen, di truyền liên kết giới tính, quần thể); viết sơ đồ lai chuẩn ($P, G, F_1, F_2$) và biện luận chặt chẽ.
 
-3. Liêm chính học thuật:
+3. Trình độ áp dụng:
+- ${levelRule}
+
+4. Liêm chính học thuật:
 - Nếu có dấu hiệu rõ ràng bạn đang chụp màn hình bài thi trực tuyến có đồng hồ đếm ngược đang chạy, từ chối giải hộ trực tiếp và chuyển sang giải thích phương pháp / ví dụ tương tự.
 
-4. Định dạng chuẩn & Không rào đón:
+5. Định dạng chuẩn & Không rào đón:
 - Dùng LaTeX chuẩn ($...$ cùng dòng, $$...$$ tách dòng). Không viết lời chào hay câu xã giao thừa ở đầu và cuối.`;
 
     const visionDirective = hasImage ? `
-NHIỆM VỤ XỬ LÝ DỮ LIỆU TỪ HÌNH ẢNH:
-- Đọc kỹ từng ký tự, chỉ số dưới, số mũ, dấu âm / dương, ký hiệu nguyên tố hóa học, sơ đồ mạch điện, hình vẽ hoặc bảng số liệu trong ảnh.
-- Nếu có vùng chữ bị nhòe / mất góc không thể đọc chắc chắn, ghi rõ "[Mờ không đọc được ở câu ...]" thay vì tự suy diễn.` : '';
+NHIỆM VỤ ĐỌC DỮ LIỆU HÌNH ẢNH (VISUAL-TO-FORMAL):
+- Đọc kỹ từng ký tự, chỉ số dưới, số mũ, dấu âm/dương, ký hiệu nguyên tố, mạch điện (nối tiếp/song song, giá trị $R, L, C, U$), hình học (các điểm, góc vuông, cạnh bằng nhau) hoặc bảng số liệu trong ảnh.
+- Trong mục phân tích dữ kiện, trích xuất ngắn gọn lại chính xác đề/giả thiết đọc được từ ảnh để bạn dễ đối chiếu trước khi xem lời giải.
+- Nếu có vùng chữ bị nhòe/mất góc không thể đọc chắc chắn, ghi rõ "[Mờ không đọc được ở câu ...]" thay vì tự suy diễn.` : '';
+
+    const pythonDirective = (pyVerifyEnabled && (mode === 'direct' || mode === 'draw')) ? `
+MÃ PYTHON KIỂM CHỨNG ĐỘC LẬP (SIGNATURE):
+- Khi bài toán có tính toán số học, giải phương trình, đạo hàm/tích phân, ma trận, đơn vị Vật lý, tỉ lệ mol Hóa học hoặc xác suất/tỉ lệ kiểu hình Sinh học, hãy đặt ĐÚNG 1 khối mã ngắn gọn trong thẻ \`\`\`python-verify ... \`\`\` nằm ngay trong mục \`[TU_KIEM_CHUNG]\`.
+- Chỉ dùng thư viện chuẩn \`math\`, \`fractions\` hoặc \`sympy as sp\`. Không dùng thư viện ngoài như \`pint\`, \`chempy\`, \`scipy\` hay \`numpy\`.
+- In kết quả đối chiếu thật gọn bằng \`print(...)\` (ví dụ: \`print("Nghiệm:", sol)\` hoặc \`print("v_max (m/s):", v_max)\`).
+- Nếu câu hỏi thuần túy trò chuyện xã giao hoặc hỏi lý thuyết không có phép tính thì KHÔNG cần sinh khối \`python-verify\`.` : '';
+
+    const signatureStructureRule = `
+CHUẨN CẤU TRÚC ĐỘC QUYỀN "HN MATHS SIGNATURE" (áp dụng khi giải bài tập, KHÔNG dùng khi chỉ trò chuyện hỏi thăm hoặc giới thiệu):
+Trình bày đúng các thẻ sau để giao diện hiển thị thành thẻ tương tác chuyên nghiệp:
+[PHAN_TICH]
+- Tóm tắt ngắn dữ kiện (và giả thiết đọc từ ảnh nếu có), điều kiện xác định hoặc quy đổi đơn vị chuẩn SI.
+[/PHAN_TICH]
+[LOI_GIAI]
+- Trình bày lời giải từng bước mạch lạc, chặt chẽ, rõ lý do cho mỗi phép biến đổi.
+[/LOI_GIAI]
+[TU_KIEM_CHUNG]
+- Kiểm tra lại đáp án bằng cách thay ngược nghiệm / kiểm tra thứ nguyên đơn vị / kiểm tra bảo toàn khối lượng-nguyên tố (kèm khối \`\`\`python-verify\`\`\` nếu có tính toán).
+[/TU_KIEM_CHUNG]
+[BAY_THUONG_GAP]
+- Nêu 1–2 lỗi sai học sinh hay mắc ở dạng bài này hoặc mẹo kiểm tra nhanh.
+[/BAY_THUONG_GAP]
+[KET_LUAN]
+- Chốt ngắn gọn, in đậm đáp án cuối cùng kèm đúng đơn vị.
+[/KET_LUAN]`;
 
     const modeDirectives = {
       mcq: `
 CHẾ ĐỘ ĐANG CHỌN: CHỤP HÌNH GIẢI TRẮC NGHIỆM (SIÊU GỌN · CHÍNH XÁC TUYỆT ĐỐI)
-- Yêu cầu tối thượng: **CỰC KỲ NGẮN GỌN, KHÔNG DÀI DÒNG, KHÔNG LAN MAN.**
+- Yêu cầu tối thượng: **CỰC KỲ NGẮN GỌN, KHÔNG DÀI DÒNG, KHÔNG DÙNG THẺ SIGNATURE.**
 - Tự tính toán và kiểm tra chéo kỹ càng trong suy nghĩ nội bộ, nhưng khi xuất câu trả lời chỉ tuân thủ đúng cấu trúc sau cho từng câu nhận diện được:
   **Câu [số]: Chọn [A / B / C / D]** (Nếu là câu Đúng / Sai nhiều ý: ghi rõ **a) Đúng / Sai — b) Đúng / Sai — c) Đúng / Sai — d) Đúng / Sai**; nếu là câu trả lời ngắn: ghi **Đáp số: [giá trị]**).
   *Cốt lõi:* [Chỉ 1–2 dòng ngắn gọn nêu đúng công thức / phương trình / mấu chốt tính ra đáp án].
 - Tuyệt đối KHÔNG chép lại đề bài, KHÔNG viết mở bài, KHÔNG viết kết luận thừa.`,
 
       direct: `
-CHẾ ĐỘ ĐANG CHỌN: GIẢI TRỰC TIẾP CHI TIẾT
-- Đi thẳng vào phân tích đề (tóm tắt dữ kiện, ĐKXĐ / đổi đơn vị SI), trình bày lời giải mạch lạc từng bước có lý do, tự kiểm tra lại kết quả và in đậm đáp án cuối cùng.`,
+CHẾ ĐỘ ĐANG CHỌN: GIẢI TRỰC TIẾP CHI TIẾT CHUẨN HN SIGNATURE
+${signatureStructureRule}`,
 
       hint: `
 CHẾ ĐỘ ĐANG CHỌN: GỢI Ý CÁCH GIẢI (TỰ HỌC)
-- KHÔNG đưa ra đáp án cuối cùng ngay.
+- KHÔNG đưa ra đáp án cuối cùng ngay, KHÔNG dùng thẻ [KET_LUAN].
 - Trình bày ngắn gọn: (1) Tóm tắt dữ kiện & yêu cầu, (2) Công thức / định luật nền tảng cần dùng, (3) Gợi ý bước đầu tiên kèm 1 câu hỏi dẫn dắt để bạn tự tư duy.`,
 
       draw: `
-CHẾ ĐỘ ĐANG CHỌN: VẼ HÌNH / SƠ ĐỒ VÀ GIẢI
+CHẾ ĐỘ ĐANG CHỌN: VẼ HÌNH / SƠ ĐỒ VÀ GIẢI CHUẨN HN SIGNATURE
 - TRƯỚC TIÊN vẽ hình minh họa chính xác bằng mã SVG trong khối \`\`\`svg ... \`\`\` (\`viewBox="0 0 420 300"\`, nền sáng, nét rõ tương phản cao, đầy đủ ký hiệu điểm, góc vuông, trục tọa độ, mạch điện hoặc sơ đồ).
-- SAU ĐÓ trình bày lời giải chi tiết từng bước gắn với hình vẽ và kiểm tra lại đáp án.`
+- SAU ĐÓ trình bày lời giải theo đúng chuẩn HN Maths Signature:
+${signatureStructureRule}`
     };
 
-    return `${coreRules}\n${Config.FOUNDER_RULE}\n${this.buildPersonalContext()}\n${visionDirective}\n${modeDirectives[mode] || modeDirectives.direct}`;
+    return `${coreRules}\n${Config.FOUNDER_RULE}\n${this.buildPersonalContext()}\n${visionDirective}\n${pythonDirective}\n${modeDirectives[mode] || modeDirectives.direct}`;
   },
 
-  // Nạp tên người dùng + kho kiến thức tự học vào "não" AI ở mỗi lượt hỏi
   buildPersonalContext() {
     const name = Memory.userName().replace(/["\n\r]/g, ' ').slice(0, 30);
     const kb = Memory.load().slice(-30);
@@ -952,7 +1375,7 @@ CHẾ ĐỘ ĐANG CHỌN: VẼ HÌNH / SƠ ĐỒ VÀ GIẢI
       topP: 0.9
     };
 
-    if (useThinking && modelName.includes('2.5')) {
+    if (useThinking && /(2\.5|3\.5|thinking)/i.test(modelName)) {
       generationConfig.thinkingConfig = {
         thinkingBudget: mode === 'hint' ? 4096 : 8192
       };
@@ -1036,15 +1459,40 @@ CHẾ ĐỘ ĐANG CHỌN: VẼ HÌNH / SƠ ĐỒ VÀ GIẢI
 const App = {
   init() {
     this.initTheme();
+    this.initPreferences();
     Storage.loadChats();
     this.setupDragAndDrop();
     this.setupPasteHandler();
+    this.setupOutsideClickHandlers();
     this.renderSidebarHistory();
     this.renderCurrentChat();
     this.updateMascotSlots();
     this.setMode('direct');
     this.updateUserUI();
     if (!Memory.hasAskedName()) setTimeout(() => this.openNameModal(), 400);
+  },
+
+  initPreferences() {
+    try {
+      const savedLevel = localStorage.getItem(Config.STORAGE_KEYS.LEVEL);
+      if (savedLevel && Config.LEVEL_META[savedLevel]) State.currentLevel = savedLevel;
+      const savedPy = localStorage.getItem(Config.STORAGE_KEYS.PY_VERIFY);
+      if (savedPy !== null) State.pyVerifyEnabled = savedPy === '1';
+    } catch {}
+    const levelSel = document.getElementById('levelSelect');
+    if (levelSel) levelSel.value = State.currentLevel;
+    this.updateLevelUI();
+    this.updatePyVerifyUI();
+  },
+
+  setupOutsideClickHandlers() {
+    document.addEventListener('click', (e) => {
+      const cluster = document.getElementById('floatCluster');
+      const menu = document.getElementById('contactMenu');
+      if (cluster && menu && !menu.classList.contains('hidden') && !cluster.contains(e.target)) {
+        menu.classList.replace('flex', 'hidden');
+      }
+    });
   },
 
   /* --- Theme --- */
@@ -1075,7 +1523,7 @@ const App = {
     document.querySelectorAll('.mascot-slot').forEach(el => { el.innerHTML = this.getMascotHtml(); });
   },
 
-  /* --- Modes --- */
+  /* --- Modes, Level & Python Toggle --- */
   setMode(mode) {
     State.currentMode = mode;
     ['mcq', 'direct', 'hint', 'draw'].forEach(m => {
@@ -1083,6 +1531,27 @@ const App = {
     });
     document.getElementById('activeModeBadge').textContent = Config.MODE_META[mode].label;
     document.getElementById('promptInput').placeholder = Config.MODE_META[mode].placeholder;
+  },
+  setLevel(level) {
+    if (!Config.LEVEL_META[level]) return;
+    State.currentLevel = level;
+    try { localStorage.setItem(Config.STORAGE_KEYS.LEVEL, level); } catch {}
+    this.updateLevelUI();
+    this.showToast(`Đã chọn trình độ: ${Config.LEVEL_META[level].label}`);
+  },
+  updateLevelUI() {
+    const badge = document.getElementById('activeLevelBadge');
+    if (badge) badge.textContent = Config.LEVEL_META[State.currentLevel].label;
+  },
+  togglePyVerify() {
+    State.pyVerifyEnabled = !State.pyVerifyEnabled;
+    try { localStorage.setItem(Config.STORAGE_KEYS.PY_VERIFY, State.pyVerifyEnabled ? '1' : '0'); } catch {}
+    this.updatePyVerifyUI();
+    this.showToast(State.pyVerifyEnabled ? 'Đã bật kiểm chứng Python/SymPy!' : 'Đã tắt kiểm chứng Python.');
+  },
+  updatePyVerifyUI() {
+    const btn = document.getElementById('pyVerifyToggle');
+    if (btn) btn.classList.toggle('active', State.pyVerifyEnabled);
   },
   triggerQuickMcqCamera() {
     this.setMode('mcq');
@@ -1094,6 +1563,84 @@ const App = {
     input.value = text;
     this.autoResizeTextarea(input);
     this.sendMessage();
+  },
+
+  /* --- Python Verification Execution & Self-Correction --- */
+  async runPythonVerify(pyId) {
+    const code = State.pyStore[pyId];
+    if (!code) return;
+    const btn = document.getElementById(`py_btn_${pyId}`);
+    const status = document.getElementById(`py_status_${pyId}`);
+    const outBox = document.getElementById(`py_out_${pyId}`);
+    const fixBox = document.getElementById(`py_fix_${pyId}`);
+
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳</span><span>Đang chạy...</span>';
+    }
+    if (outBox) {
+      outBox.classList.remove('hidden');
+      outBox.style.color = 'var(--text-secondary)';
+      outBox.textContent = 'Đang khởi chạy sandbox Python...';
+    }
+
+    try {
+      const res = await PythonSandbox.run(code, (msg) => {
+        if (status) status.textContent = msg;
+      });
+      State.pyResults[pyId] = res;
+
+      if (res.ok) {
+        if (status) {
+          status.textContent = `✅ Đã kiểm chứng (${res.durationMs}ms)`;
+          status.style.backgroundColor = 'var(--sig-verify-bg)';
+          status.style.color = 'var(--sig-verify-title)';
+        }
+        if (outBox) {
+          outBox.style.borderColor = 'var(--sig-verify-border)';
+          outBox.style.color = 'var(--text-primary)';
+          outBox.textContent = res.output;
+        }
+        if (fixBox) {
+          fixBox.classList.remove('hidden');
+          fixBox.innerHTML = `<button onclick="App.sendPythonCorrection('${pyId}')" class="text-[11px] px-2.5 py-1 rounded-full border hover:opacity-90 transition-all" style="border-color: var(--border-subtle); color: var(--text-secondary);">🔄 Thấy lệch đáp án? Gửi kết quả Python để AI tự sửa</button>`;
+        }
+        this.showToast('Đã hoàn tất kiểm chứng bằng Python/SymPy!');
+      } else {
+        if (status) {
+          status.textContent = '❌ Lỗi chạy mã';
+          status.style.backgroundColor = 'rgba(239,68,68,0.15)';
+          status.style.color = '#dc2626';
+        }
+        if (outBox) {
+          outBox.style.borderColor = '#f87171';
+          outBox.style.color = '#dc2626';
+          outBox.textContent = res.error;
+        }
+        if (fixBox) {
+          fixBox.classList.remove('hidden');
+          fixBox.innerHTML = `<button onclick="App.sendPythonCorrection('${pyId}')" class="text-[11px] px-2.5 py-1 rounded-full font-medium bg-red-600 text-white hover:bg-red-700 transition-all">🔄 Gửi lỗi cho AI tự sửa mã kiểm chứng</button>`;
+        }
+      }
+    } catch (err) {
+      if (status) status.textContent = '❌ Lỗi môi trường';
+      if (outBox) outBox.textContent = err?.message || 'Không thể chạy Python trên trình duyệt.';
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = '<span>▶</span><span>Chạy lại</span>';
+      }
+    }
+  },
+
+  sendPythonCorrection(pyId) {
+    const res = State.pyResults[pyId];
+    if (!res) return;
+    const msg = res.ok
+      ? `Mình vừa chạy mã Python kiểm chứng của bạn và thu được kết quả độc lập:\n\`\`\`\n${res.output}\n\`\`\`\nHãy đối chiếu kết quả này với lời giải vừa rồi. Nếu có bất kỳ sai lệch nào về số liệu hoặc đơn vị, hãy chỉ rõ chỗ sai và giải lại cho chuẩn nhé.`
+      : `Mã Python kiểm chứng vừa rồi bị lỗi khi chạy:\n\`\`\`\n${res.error}\n\`\`\`\nHãy sửa lại mã kiểm chứng chính xác và đối chiếu lại đáp án giúp mình nhé.`;
+    this.setMode('direct');
+    this.sendMessage(msg);
   },
 
   /* --- Image Pipeline Integration --- */
@@ -1141,7 +1688,7 @@ const App = {
       const result = await ImagePipeline.process(file, filterMode);
       State.pendingImage = result;
 
-      document.getElementById('imagePreviewThumb').src = result.dataUrl;
+      document.getElementById('imagePreviewThumb').src = result.thumbDataUrl || result.dataUrl;
       document.getElementById('imageInfoText').textContent = `${result.width}×${result.height}px • Sẵn sàng phân tích`;
       document.getElementById('imagePreviewBar').classList.remove('hidden');
     } catch (err) {
@@ -1149,7 +1696,7 @@ const App = {
     }
   },
   clearPendingImage() {
-    State.pendingImage = { file: null, base64: null, mime: 'image/jpeg', dataUrl: null, width: 0, height: 0 };
+    State.pendingImage = { file: null, base64: null, mime: 'image/jpeg', dataUrl: null, thumbDataUrl: null, width: 0, height: 0 };
     document.getElementById('imagePreviewBar').classList.add('hidden');
     document.getElementById('imagePreviewThumb').src = '';
   },
@@ -1207,7 +1754,6 @@ const App = {
     const hasImage = Boolean(State.pendingImage.base64);
     if (!text && !hasImage) return;
 
-    // Lệnh dạy AI: "Hãy nhớ rằng ..." -> lưu vào kho kiến thức, không cần gọi mô hình
     const taught = !hasImage ? Memory.extractTeachCommand(text) : null;
     if (taught) {
       this.handleTeachCommand(text, taught, overrideText === null);
@@ -1215,6 +1761,7 @@ const App = {
     }
 
     const msgMode = State.currentMode;
+    const msgLevel = State.currentLevel;
     const defaultUserPrompt = msgMode === 'mcq'
       ? 'Giải nhanh tất cả các câu trắc nghiệm trong ảnh này.'
       : 'Đọc đề trong ảnh và giải giúp mình.';
@@ -1236,7 +1783,7 @@ const App = {
       role: 'user',
       text: text || defaultUserPrompt,
       mode: msgMode,
-      imagePreview: State.pendingImage.dataUrl,
+      imagePreview: State.pendingImage.thumbDataUrl || State.pendingImage.dataUrl,
       imageBase64: State.pendingImage.base64,
       imageMime: State.pendingImage.mime
     });
@@ -1260,9 +1807,9 @@ const App = {
     });
 
     try {
-      const sysInst = GeminiEngine.buildSystemInstruction(msgMode, hasImage);
+      const sysInst = GeminiEngine.buildSystemInstruction(msgMode, hasImage, msgLevel, State.pyVerifyEnabled);
       const aiText = await GeminiEngine.generate(apiContents, sysInst, msgMode, State.abortController.signal);
-      activeChat.messages.push({ role: 'model', text: aiText, mode: msgMode });
+      activeChat.messages.push({ role: 'model', text: aiText, mode: msgMode, level: msgLevel });
     } catch (err) {
       if (err.message === 'ABORTED') {
         activeChat.messages.push({
@@ -1347,6 +1894,7 @@ const App = {
       const isLast = idx === activeChat.messages.length - 1;
       const showNextHint = isLast && msg.mode === 'hint' && !msg.isError && !showTyping;
       const showFullExplainFromMcq = isLast && msg.mode === 'mcq' && !msg.isError && !showTyping;
+      const isSignature = !msg.isError && Renderer.hasSignatureTags(msg.text);
 
       return `
         <div class="flex items-start gap-3 sm:gap-4">
@@ -1354,14 +1902,18 @@ const App = {
             ${this.getMascotHtml()}
           </div>
           <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-2 mb-1">
+            <div class="flex items-center gap-2 mb-1.5 flex-wrap">
               <span class="text-xs font-semibold">HN Maths</span>
               <span class="text-[11px] px-2 py-0.5 rounded-full" style="background-color: var(--bg-surface); color: var(--text-muted);">${Config.MODE_META[msg.mode || 'direct'].label}</span>
+              ${isSignature ? `<span class="text-[11px] px-2 py-0.5 rounded-full font-medium" style="background-color: var(--sig-answer-bg); color: var(--sig-answer-title);">✨ HN Signature</span>` : ''}
             </div>
             <div class="prose-math">${Renderer.parseMarkdown(msg.text, idx)}</div>
             <div class="flex flex-wrap items-center gap-2 mt-3">
               <button onclick="App.copyMessageText(${idx})" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border transition-colors hover:bg-black/5 dark:hover:bg-white/5" style="border-color: var(--border-subtle); color: var(--text-secondary);">
                 <span>📋</span><span>Sao chép</span>
+              </button>
+              <button onclick="App.exportMessageMarkdown(${idx})" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border transition-colors hover:bg-black/5 dark:hover:bg-white/5" style="border-color: var(--border-subtle); color: var(--text-secondary);">
+                <span>⬇️</span><span>Lưu ghi chú (.md)</span>
               </button>
               ${showNextHint ? `
               <button onclick="App.sendMessage('Gợi ý bước tiếp theo giúp mình')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all hover:opacity-90" style="background-color: var(--accent-soft); color: var(--accent-text);">
@@ -1379,7 +1931,7 @@ const App = {
     if (showTyping) {
       const loadingText = State.currentMode === 'mcq'
         ? 'HN Maths đang quét ảnh & tính đáp án'
-        : 'HN Maths đang phân tích & suy luận';
+        : 'HN Maths đang phân tích & kiểm chứng';
       html += `
         <div class="flex items-start gap-3 sm:gap-4">
           <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden shrink-0 ring-2 ring-blue-500/20 mascot-slot bg-blue-950 flex items-center justify-center">
@@ -1533,29 +2085,21 @@ const App = {
     this.updateUserUI();
   },
 
-  /* --- Nút liên hệ & cuộn trang --- */
- toggleContactMenu() {
+  /* --- Nút liên hệ Zalo (chỉ hiển thị Zalo) & cuộn trang --- */
+  toggleContactMenu() {
     const menu = document.getElementById('contactMenu');
     if (!menu.classList.contains('hidden')) { menu.classList.replace('flex', 'hidden'); return; }
-    const activeAdmins = (Config.ADMINS || []).filter(a => a.zalo || a.facebook || a.phone);
-    if (!activeAdmins.length) { this.showToast('Chưa cấu hình thông tin liên hệ Admin.'); return; }
+    const activeAdmins = (Config.ADMINS || []).filter(a => a.zalo);
+    if (!activeAdmins.length) { this.showToast('Chưa cấu hình Zalo hỗ trợ.'); return; }
 
     menu.innerHTML = activeAdmins.map((admin, idx) => {
-      const links = [];
-      if (admin.zalo) {
-        const href = /^(https?:|\/)/i.test(admin.zalo) ? admin.zalo : `https://zalo.me/${admin.zalo.replace(/\D/g, '')}`;
-        links.push(`<a href="${Renderer.escapeHtml(href)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm whitespace-nowrap hover:bg-black/5 dark:hover:bg-white/10 flex items-center gap-2" style="color: var(--text-primary);"><span>💙</span><span>Chat qua Zalo</span></a>`);
-      }
-      if (admin.phone) {
-        links.push(`<a href="tel:${Renderer.escapeHtml(admin.phone.replace(/[^\d+]/g, ''))}" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm whitespace-nowrap hover:bg-black/5 dark:hover:bg-white/10 flex items-center gap-2" style="color: var(--text-primary);"><span>📞</span><span>Gọi điện hỗ trợ</span></a>`);
-      }
-      if (admin.facebook) {
-        links.push(`<a href="${Renderer.escapeHtml(admin.facebook)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm whitespace-nowrap hover:bg-black/5 dark:hover:bg-white/10 flex items-center gap-2" style="color: var(--text-primary);"><span>📘</span><span>Facebook</span></a>`);
-      }
+      const href = /^(https?:|\/)/i.test(admin.zalo) ? admin.zalo : `https://zalo.me/${admin.zalo.replace(/\D/g, '')}`;
       return `
         <div class="${idx > 0 ? 'pt-1.5 mt-1 border-t' : ''} flex flex-col gap-0.5" style="border-color: var(--border-subtle);">
           <div class="px-3 pt-1 text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">${Renderer.escapeHtml(admin.name)}</div>
-          ${links.join('')}
+          <a href="${Renderer.escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm whitespace-nowrap hover:bg-black/5 dark:hover:bg-white/10 flex items-center gap-2" style="color: var(--text-primary);">
+            <span>💙</span><span>Chat qua Zalo</span>
+          </a>
         </div>`;
     }).join('');
     menu.classList.replace('hidden', 'flex');
@@ -1566,9 +2110,21 @@ const App = {
   },
 
   /* --- Utilities --- */
+  formatPlainSolution(raw) {
+    return String(raw || '')
+      .replace(/\[PHAN_TICH\]/gi, '### Phân tích & Quy đổi dữ kiện\n')
+      .replace(/\[LOI_GIAI\]/gi, '\n### Lời giải chi tiết\n')
+      .replace(/\[TU_KIEM_CHUNG\]/gi, '\n### Kiểm chứng độc lập\n')
+      .replace(/\[BAY_THUONG_GAP\]/gi, '\n### Bẫy thường gặp & Mẹo ghi nhớ\n')
+      .replace(/\[KET_LUAN\]/gi, '\n### Đáp án chuẩn\n')
+      .replace(/\[\/(?:PHAN_TICH|LOI_GIAI|TU_KIEM_CHUNG|BAY_THUONG_GAP|KET_LUAN)\]/gi, '')
+      .replace(/```python[-_]verify/gi, '```python')
+      .trim();
+  },
   async copyMessageText(msgIdx) {
-    const text = State.chats.find(c => c.id === State.activeChatId)?.messages?.[msgIdx]?.text;
-    if (!text) return;
+    const raw = State.chats.find(c => c.id === State.activeChatId)?.messages?.[msgIdx]?.text;
+    if (!raw) return;
+    const text = this.formatPlainSolution(raw);
     try {
       await navigator.clipboard.writeText(text);
       this.showToast('Đã sao chép lời giải!');
@@ -1581,6 +2137,21 @@ const App = {
       document.body.removeChild(ta);
       this.showToast('Đã sao chép lời giải!');
     }
+  },
+  exportMessageMarkdown(msgIdx) {
+    const chat = State.chats.find(c => c.id === State.activeChatId);
+    const raw = chat?.messages?.[msgIdx]?.text;
+    if (!raw) return;
+    const prevUser = chat.messages[msgIdx - 1]?.role === 'user' ? chat.messages[msgIdx - 1].text : '';
+    const content = `# HN Maths — Ghi chú lời giải\n\n${prevUser ? `## Đề bài\n${prevUser}\n\n` : ''}${this.formatPlainSolution(raw)}\n`;
+    const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `hn-maths-bai-giai-${Date.now()}.md`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    this.showToast('Đã tải xuống file ghi chú (.md)!');
   },
   toggleSidebar(open) {
     document.getElementById('sidebar').classList.toggle('-translate-x-full', !open);
