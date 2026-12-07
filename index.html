@@ -1514,20 +1514,32 @@ const App = {
   },
 
   /* --- Nút liên hệ & cuộn trang --- */
-  toggleContactMenu() {
-  const menu = document.getElementById('contactMenu');
-  if (!menu.classList.contains('hidden')) { menu.classList.replace('flex', 'hidden'); return; }
-  const c = Config.CONTACT;
-  const items = [];
-  if (c.zalo) items.push(['💙 Chat qua Zalo', /^(https?:|\/)/i.test(c.zalo) ? c.zalo : `https://zalo.me/${c.zalo.replace(/\D/g, '')}`]);
-  if (c.facebook) items.push(['📘 Facebook', c.facebook]);
-  if (c.phone) items.push(['📞 Gọi điện hỗ trợ', `tel:${c.phone.replace(/[^\d+]/g, '')}`]);
-  if (!items.length) { this.showToast('Chưa cấu hình thông tin liên hệ (xem Config.CONTACT).'); return; }
-  menu.innerHTML = items.map(([label, href]) =>
-    `<a href="${Renderer.escapeHtml(href)}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl text-sm whitespace-nowrap hover:bg-black/5 dark:hover:bg-white/10" style="color: var(--text-primary);">${Renderer.escapeHtml(label)}</a>`
-  ).join('');
-  menu.classList.replace('hidden', 'flex');
-},
+ toggleContactMenu() {
+    const menu = document.getElementById('contactMenu');
+    if (!menu.classList.contains('hidden')) { menu.classList.replace('flex', 'hidden'); return; }
+    const activeAdmins = (Config.ADMINS || []).filter(a => a.zalo || a.facebook || a.phone);
+    if (!activeAdmins.length) { this.showToast('Chưa cấu hình thông tin liên hệ Admin.'); return; }
+
+    menu.innerHTML = activeAdmins.map((admin, idx) => {
+      const links = [];
+      if (admin.zalo) {
+        const href = /^(https?:|\/)/i.test(admin.zalo) ? admin.zalo : `https://zalo.me/${admin.zalo.replace(/\D/g, '')}`;
+        links.push(`<a href="${Renderer.escapeHtml(href)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm whitespace-nowrap hover:bg-black/5 dark:hover:bg-white/10 flex items-center gap-2" style="color: var(--text-primary);"><span>💙</span><span>Chat qua Zalo</span></a>`);
+      }
+      if (admin.phone) {
+        links.push(`<a href="tel:${Renderer.escapeHtml(admin.phone.replace(/[^\d+]/g, ''))}" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm whitespace-nowrap hover:bg-black/5 dark:hover:bg-white/10 flex items-center gap-2" style="color: var(--text-primary);"><span>📞</span><span>Gọi điện hỗ trợ</span></a>`);
+      }
+      if (admin.facebook) {
+        links.push(`<a href="${Renderer.escapeHtml(admin.facebook)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm whitespace-nowrap hover:bg-black/5 dark:hover:bg-white/10 flex items-center gap-2" style="color: var(--text-primary);"><span>📘</span><span>Facebook</span></a>`);
+      }
+      return `
+        <div class="${idx > 0 ? 'pt-1.5 mt-1 border-t' : ''} flex flex-col gap-0.5" style="border-color: var(--border-subtle);">
+          <div class="px-3 pt-1 text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">${Renderer.escapeHtml(admin.name)}</div>
+          ${links.join('')}
+        </div>`;
+    }).join('');
+    menu.classList.replace('hidden', 'flex');
+  },
   scrollChat(where) {
     const c = document.getElementById('chatContainer');
     c.scrollTo({ top: where === 'top' ? 0 : c.scrollHeight, behavior: 'smooth' });
