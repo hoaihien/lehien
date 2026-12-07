@@ -505,11 +505,20 @@ const Config = Object.freeze({
     KNOWLEDGE_PREFIX: 'hn_maths_knowledge_v1::'
   },
   // >>> ĐIỀN THÔNG TIN LIÊN HỆ HỖ TRỢ CỦA BẠN VÀO ĐÂY (để trống thì mục đó sẽ tự ẩn) <<<
-    CONTACT: {
-    zalo: '/zalo?a=1',   // số thật nằm trong biến ZALO_ADMIN_1 trên Cloudflare
-    facebook: '',
-    phone: ''
-  },
+  ADMINS: [
+    {
+      name: 'Admin 1',
+      zalo: 'https://zalo.me/0817689439',
+      phone: '0817689439',
+      facebook: ''
+    },
+    {
+      name: 'Admin 2',
+      zalo: 'https://zalo.me/0355371107',
+      phone: '0355371107',
+      facebook: ''
+    }
+  ],
   MAX_KNOWLEDGE_ITEMS: 50,
   MAX_KNOWLEDGE_CHARS: 600,
   FOUNDER_RULE: `
