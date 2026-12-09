@@ -16,7 +16,7 @@
 <meta property="og:title" content="HN Maths — Giải Toán AI &amp; Học Toán AI Thông Minh" />
 <meta property="og:description" content="Trợ lý AI giải Toán, Lý, Hóa, Sinh kỹ lưỡng từng bước và chụp ảnh giải trắc nghiệm nhanh chóng, do Lê Thành Hiệp Nghĩa và Lê Võ Hoài Hiển đồng sáng lập." />
 
-<!-- Structured Data JSON-LD: Chỉ phục vụ Google Search nhận diện 2 nhà sáng lập, KHÔNG hiển thị trên giao diện trang chủ -->
+<!-- Structured Data JSON-LD -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -93,8 +93,11 @@
 <!-- Tailwind CSS v3 CDN -->
 <script src="https://cdn.tailwindcss.com"></script>
 
-<!-- Supabase JS SDK v2 (Lưu trữ & chia sẻ tài liệu dùng chung) -->
+<!-- Supabase JS SDK v2 -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- DOMPurify (Chống XSS triệt để cho SVG & HTML) -->
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.7/dist/purify.min.js"></script>
 
 <!-- KaTeX + mhchem (Toán, Lý, Hóa, Sinh Rendering) -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -102,17 +105,20 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 
+<!-- Function-Plot (Vẽ đồ thị hàm số chuẩn xác, hỗ trợ Zoom/Pan) -->
+<script src="https://cdn.jsdelivr.net/npm/function-plot@1.24.0/dist/function-plot.min.js"></script>
+
 <!-- Marked.js (Markdown Rendering) -->
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 
 <style>
   :root {
     --bg-main: #f5f9ff;
-    --bg-sidebar: rgba(240, 246, 255, 0.9);
-    --bg-surface: rgba(255, 255, 255, 0.86);
+    --bg-sidebar: rgba(240, 246, 255, 0.92);
+    --bg-surface: rgba(255, 255, 255, 0.88);
     --bg-surface-hover: rgba(226, 238, 253, 0.95);
     --bg-user-bubble: #e3efff;
-    --bg-card: rgba(255, 255, 255, 0.94);
+    --bg-card: rgba(255, 255, 255, 0.95);
     --bg-svg-canvas: #ffffff;
     --text-primary: #1a2230;
     --text-secondary: #435066;
@@ -127,11 +133,11 @@
 
   html.dark {
     --bg-main: #0b1322;
-    --bg-sidebar: rgba(14, 24, 42, 0.88);
-    --bg-surface: rgba(21, 34, 58, 0.82);
-    --bg-surface-hover: rgba(33, 52, 86, 0.92);
+    --bg-sidebar: rgba(14, 24, 42, 0.9);
+    --bg-surface: rgba(21, 34, 58, 0.84);
+    --bg-surface-hover: rgba(33, 52, 86, 0.94);
     --bg-user-bubble: rgba(31, 56, 94, 0.92);
-    --bg-card: rgba(18, 30, 52, 0.94);
+    --bg-card: rgba(18, 30, 52, 0.95);
     --bg-svg-canvas: #ffffff;
     --text-primary: #edf3ff;
     --text-secondary: #c2d1e8;
@@ -152,12 +158,14 @@
     color: var(--text-primary);
     transition: background-color 0.25s ease, color 0.25s ease;
     margin: 0;
+    height: 100dvh;
+    min-height: 100dvh;
     overflow: hidden;
     position: relative;
   }
 
-  /* Festive Christmas Background Layer */
-  .christmas-bg {
+  /* Seasonal Background Layer */
+  .seasonal-bg {
     position: fixed;
     inset: 0;
     z-index: 0;
@@ -170,7 +178,7 @@
       linear-gradient(180deg, #eef6ff 0%, #f8fbff 48%, #f1f7f4 100%);
   }
 
-  html.dark .christmas-bg {
+  html.dark .seasonal-bg {
     background:
       radial-gradient(circle at 15% 15%, rgba(239, 68, 68, 0.17) 0%, transparent 34%),
       radial-gradient(circle at 85% 18%, rgba(34, 197, 94, 0.14) 0%, transparent 35%),
@@ -241,6 +249,9 @@
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 999px; }
   ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
   .gemini-gradient-text {
     background: linear-gradient(90deg, #dc2626 0%, #16a34a 52%, #2563eb 100%);
@@ -324,7 +335,7 @@
   }
 
   .prose-math {
-    line-height: 1.7;
+    line-height: 1.72;
     font-size: 0.95rem;
     color: var(--text-primary);
     word-break: break-word;
@@ -395,6 +406,12 @@
     margin: 0 auto;
   }
 
+  .function-plot-box svg {
+    display: block;
+    margin: 0 auto;
+    font-family: 'Inter', sans-serif;
+  }
+
   @keyframes bounceDot {
     0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
     40% { transform: scale(1); opacity: 1; }
@@ -427,6 +444,25 @@
     font-weight: 600;
   }
 
+  .symbol-chip {
+    background-color: var(--bg-main);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.5rem;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+  .symbol-chip:hover {
+    background-color: var(--accent-soft);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+
   .doc-dropzone {
     border: 2px dashed var(--border-subtle);
     background-color: var(--bg-surface);
@@ -436,14 +472,27 @@
     border-color: var(--accent);
     background-color: var(--accent-soft);
   }
+
+  /* Streaming Cursor */
+  .streaming-cursor::after {
+    content: '▍';
+    display: inline-block;
+    margin-left: 2px;
+    color: var(--accent);
+    animation: cursorBlink 0.85s steps(2) infinite;
+  }
+  @keyframes cursorBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
 </style>
 </head>
-<body class="h-screen w-screen flex overflow-hidden">
+<body class="w-screen flex overflow-hidden">
 
-<!-- Christmas Background, Pines, Fairy Lights & Snowfall Canvas -->
-<div class="christmas-bg" aria-hidden="true"></div>
-<div class="christmas-pines" aria-hidden="true"></div>
-<div class="christmas-lights" aria-hidden="true">
+<!-- Seasonal Background & Decorations -->
+<div class="seasonal-bg" aria-hidden="true"></div>
+<div id="seasonalPines" class="christmas-pines" aria-hidden="true"></div>
+<div id="seasonalLights" class="christmas-lights" aria-hidden="true">
   <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
   <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
   <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
@@ -464,7 +513,7 @@
       <div class="leading-tight">
         <div class="font-semibold text-sm tracking-tight flex items-center gap-1">
           <span>HN Maths</span>
-          <span class="text-xs" title="Phiên bản Giáng sinh">🎄</span>
+          <span id="brandSeasonalIcon" class="text-xs" title="Phiên bản Giáng sinh">🎄</span>
         </div>
         <div class="text-[11px]" style="color: var(--text-muted);">Toán · Lý · Hóa · Sinh AI</div>
       </div>
@@ -481,7 +530,6 @@
       <span>Cuộc trò chuyện mới</span>
     </button>
 
-    <!-- 1. Kho tài liệu đề thi -->
     <button onclick="DocLibrary.openLibrary()" class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-sm font-medium border transition-all hover:shadow-sm" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);" title="Kho tài liệu đề thi dùng chung THCS, THPT, Đại học và ĐGNL">
       <span class="flex items-center gap-2.5 min-w-0">
         <span class="text-base shrink-0">📚</span>
@@ -490,7 +538,6 @@
       <span id="sidebarDocLockBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 bg-amber-500/15 text-amber-600 dark:text-amber-300">🔒 Khóa</span>
     </button>
 
-    <!-- 2. Gửi tài liệu -->
     <button onclick="DocLibrary.openUploadModal()" class="w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium border transition-all hover:opacity-90" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);" title="Gửi ít nhất 1 file tài liệu liên quan để mở khóa xem & tải kho đề thi">
       <span class="flex items-center gap-2.5 min-w-0">
         <span class="text-base shrink-0">📤</span>
@@ -501,7 +548,10 @@
   </div>
 
   <!-- History -->
-  <div class="px-4 pt-2 pb-1 text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Lịch sử học tập</div>
+  <div class="px-4 pt-2 pb-1 flex items-center justify-between">
+    <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Lịch sử học tập</span>
+    <span id="storageEngineBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-300" title="Lưu trọn vẹn cả ảnh đề bài bằng IndexedDB">💾 Lưu ảnh</span>
+  </div>
   <div id="historyList" class="flex-1 overflow-y-auto px-2 space-y-1"></div>
 
   <!-- Footer Controls -->
@@ -556,7 +606,6 @@
 
       <!-- Welcome Screen -->
       <div id="welcomeScreen" class="py-5 sm:py-8 flex flex-col items-center text-center">
-        <!-- Interactive Animated 4K Mascot -->
         <div class="relative mb-5">
           <div id="mascotGreetingBubble" class="bubble-hidden absolute -top-16 left-1/2 w-64 sm:w-72 px-3.5 py-2.5 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium text-center z-20 backdrop-blur-md" style="background-color: var(--bg-card); border-color: var(--accent); color: var(--text-primary);">
             <span id="mascotGreetingText">Xin chào! Mình là HN Maths 🎄</span>
@@ -573,7 +622,7 @@
           Chào bạn! Mình là <span class="gemini-gradient-text">HN Maths</span>
         </h1>
         <p class="text-sm sm:text-base max-w-xl mb-6" style="color: var(--text-secondary);">
-          Trợ lý AI chuyên sâu <strong>Toán · Vật Lý · Hóa Học · Sinh Học</strong>. Tự động tối ưu tốc độ cho câu hỏi ngắn, phân tích kỹ lưỡng từng bước cho bài tập sâu và chụp ảnh giải trắc nghiệm chính xác.
+          Trợ lý AI chuyên sâu <strong>Toán · Vật Lý · Hóa Học · Sinh Học</strong>. Phản hồi siêu tốc theo thời gian thực, hỗ trợ khoanh vùng ảnh đề bài và vẽ đồ thị tương tác chính xác.
         </p>
 
         <!-- Subject Badges -->
@@ -589,16 +638,16 @@
           <button onclick="App.triggerQuickMcqCamera()" class="p-4 rounded-2xl border transition-all hover:shadow-md flex items-start gap-3 backdrop-blur-sm" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
             <span class="text-xl mt-0.5">🎯</span>
             <div>
-              <div class="text-sm font-semibold mb-0.5">Chụp hình giải trắc nghiệm</div>
-              <div class="text-xs" style="color: var(--text-secondary);">Quét ảnh đề Toán, Lý, Hóa, Sinh và chốt đáp án nhanh, chuẩn xác</div>
+              <div class="text-sm font-semibold mb-0.5">Chụp &amp; cắt ảnh giải trắc nghiệm</div>
+              <div class="text-xs" style="color: var(--text-secondary);">Quét ảnh đề Toán, Lý, Hóa, Sinh, khoanh vùng câu hỏi và chốt đáp án</div>
             </div>
           </button>
 
-          <button onclick="App.useSamplePrompt('auto', 'Một vật dao động điều hòa với phương trình $x = 4\\cos(2\\pi t + \\frac{\\pi}{3})$ (cm). Tính vận tốc cực đại và gia tốc cực đại của vật theo đơn vị chuẩn SI.')" class="p-4 rounded-2xl border transition-all hover:shadow-md flex items-start gap-3 backdrop-blur-sm" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-            <span class="text-xl mt-0.5">⚛️</span>
+          <button onclick="App.useSamplePrompt('draw', 'Khảo sát và vẽ đồ thị hàm số $y = x^3 - 3x^2 + 2$, tìm tọa độ các điểm cực trị và giao điểm với trục hoành.')" class="p-4 rounded-2xl border transition-all hover:shadow-md flex items-start gap-3 backdrop-blur-sm" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+            <span class="text-xl mt-0.5">📈</span>
             <div>
-              <div class="text-sm font-semibold mb-0.5">Vật Lý — Dao động điều hòa</div>
-              <div class="text-xs" style="color: var(--text-secondary);">Phân tích và tính $v_{\max}, a_{\max}$ chuẩn đơn vị SI</div>
+              <div class="text-sm font-semibold mb-0.5">Toán Học — Vẽ đồ thị &amp; Cực trị</div>
+              <div class="text-xs" style="color: var(--text-secondary);">Vẽ đồ thị tương tác $y = x^3 - 3x^2 + 2$ và giải chi tiết</div>
             </div>
           </button>
 
@@ -626,11 +675,11 @@
   </section>
 
   <!-- Bottom Composer -->
-  <footer class="px-4 sm:px-6 pb-4 pt-2 shrink-0">
+  <footer class="px-4 sm:px-6 pb-3 pt-1.5 shrink-0">
     <div class="max-w-3xl mx-auto w-full">
 
       <!-- Mode Selector -->
-      <div class="flex items-center gap-2 mb-2.5 overflow-x-auto pb-1">
+      <div class="flex items-center gap-2 mb-2 overflow-x-auto no-scrollbar pb-0.5">
         <button id="mode-auto" onclick="App.setMode('auto')" class="mode-pill active px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Tự động phân tích độ phức tạp: trả lời nhanh câu đơn giản, giải kỹ lưỡng bài chuyên sâu">
           <span>🤖</span><span>Tự động</span>
         </button>
@@ -643,14 +692,14 @@
         <button id="mode-hint" onclick="App.setMode('hint')" class="mode-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Chế độ tự học: Gợi mở từng bước, không giải hộ ngay">
           <span>💡</span><span>Gợi ý cách giải</span>
         </button>
-        <button id="mode-draw" onclick="App.setMode('draw')" class="mode-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Vẽ hình học, mạch điện, đồ thị SVG kèm lời giải kỹ lưỡng">
+        <button id="mode-draw" onclick="App.setMode('draw')" class="mode-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Vẽ hình học, mạch điện, đồ thị tương tác kèm lời giải kỹ lưỡng">
           <span>📐</span><span>Vẽ hình &amp; giải</span>
         </button>
       </div>
 
       <!-- Input Box -->
       <div class="rounded-3xl border p-2.5 transition-all backdrop-blur-md" style="background-color: var(--bg-surface); border-color: var(--border-subtle); box-shadow: var(--shadow-composer);">
-        <!-- Pending Image Preview -->
+        <!-- Pending Image Preview + Cropper Button -->
         <div id="imagePreviewBar" class="hidden px-2 pb-2.5 mb-2 border-b flex items-center justify-between gap-3 flex-wrap" style="border-color: var(--border-subtle);">
           <div class="flex items-center gap-3">
             <div class="relative">
@@ -663,13 +712,32 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" onclick="CropperModal.open()" class="text-xs px-2.5 py-1.5 rounded-xl border font-medium flex items-center gap-1 hover:opacity-90 transition-all" style="background-color: var(--accent-soft); border-color: var(--accent); color: var(--accent-text);" title="Khoanh vùng đúng câu hỏi cần giải">
+              <span>✂️</span><span>Cắt vùng đề</span>
+            </button>
             <select id="cvFilterSelect" onchange="App.reprocessPendingImage()" class="text-xs px-2.5 py-1.5 rounded-xl border outline-none cursor-pointer" style="background-color: var(--bg-card); border-color: var(--border-subtle); color: var(--text-secondary);" title="Thuật toán xử lý ảnh đọc chữ toán/khoa học">
               <option value="smart_ocr">✨ Siêu nét chữ &amp; công thức</option>
               <option value="bw_scan">📄 Quét tài liệu tương phản cao</option>
               <option value="original">🖼️ Giữ màu ảnh gốc</option>
             </select>
           </div>
+        </div>
+
+        <!-- Quick Math/Chem Symbol Bar -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-1.5 border-b" style="border-color: var(--border-subtle);">
+          <span class="text-[10px] font-semibold uppercase tracking-wider shrink-0 px-1" style="color: var(--text-muted);">Ký hiệu:</span>
+          <button type="button" onclick="App.insertSymbol('\\frac{}{}', 6)" class="symbol-chip" title="Phân số">a/b</button>
+          <button type="button" onclick="App.insertSymbol('\\sqrt{}', 6)" class="symbol-chip" title="Căn bậc hai">√x</button>
+          <button type="button" onclick="App.insertSymbol('^{2}', 4)" class="symbol-chip" title="Bình phương">x²</button>
+          <button type="button" onclick="App.insertSymbol('_{}', 2)" class="symbol-chip" title="Chỉ số dưới">xₙ</button>
+          <button type="button" onclick="App.insertSymbol('\\int_{}^{}', 6)" class="symbol-chip" title="Tích phân">∫</button>
+          <button type="button" onclick="App.insertSymbol('\\lim_{x \\to }', 11)" class="symbol-chip" title="Giới hạn">lim</button>
+          <button type="button" onclick="App.insertSymbol('\\vec{}', 5)" class="symbol-chip" title="Vectơ">v⃗</button>
+          <button type="button" onclick="App.insertSymbol('\\pi', 3)" class="symbol-chip" title="Số Pi">π</button>
+          <button type="button" onclick="App.insertSymbol('\\Delta', 6)" class="symbol-chip" title="Delta">Δ</button>
+          <button type="button" onclick="App.insertSymbol('\\ce{ -> }', 4)" class="symbol-chip" title="Phản ứng hóa học">⚗️ →</button>
+          <button type="button" onclick="App.insertSymbol('\\rightleftharpoons', 19)" class="symbol-chip" title="Phản ứng thuận nghịch">⇌</button>
         </div>
 
         <!-- Input Row -->
@@ -702,15 +770,15 @@
         </div>
       </div>
 
-      <div class="text-center text-[11px] mt-2" style="color: var(--text-muted);">
-        HN Maths — Trợ lý AI Toán · Lý · Hóa · Sinh · Giáng sinh an lành 🎄
+      <div class="text-center text-[11px] mt-1.5" style="color: var(--text-muted);">
+        HN Maths — Trợ lý AI Toán · Lý · Hóa · Sinh · Streaming &amp; Đồ thị tương tác
       </div>
     </div>
   </footer>
 </main>
 
-<!-- Floating: Liên hệ (Chỉ hiển thị Zalo) + Cuộn trang -->
-<div id="floatCluster" class="fixed right-3 sm:right-5 bottom-32 z-30 flex flex-col items-end gap-2">
+<!-- Floating: Liên hệ Zalo + Cuộn trang -->
+<div id="floatCluster" class="fixed right-3 sm:right-5 bottom-36 z-30 flex flex-col items-end gap-2">
   <div id="contactMenu" class="hidden flex-col gap-1.5 p-2 rounded-2xl border shadow-lg backdrop-blur-md" style="background-color: var(--bg-card); border-color: var(--border-subtle);"></div>
   <button onclick="App.toggleContactMenu()" class="w-10 h-10 rounded-full text-base shadow-lg flex items-center justify-center transition-all hover:opacity-90" style="background-color: #0068ff; color: #fff;" title="Liên hệ hỗ trợ qua Zalo">
     <span>💬</span>
@@ -724,11 +792,35 @@
 </div>
 
 <!-- =========================================================
-     MODAL 1: KHO TÀI LIỆU ĐỀ THI DÙNG CHUNG (THCS / THPT / ĐH / ĐGNL)
+     MODAL CẮT VÙNG ẢNH ĐỀ BÀI (IMAGE CROPPER)
+     ========================================================= -->
+<div id="imageCropperModal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/75 p-3 sm:p-5 backdrop-blur-sm" onclick="CropperModal.close()">
+  <div class="w-full max-w-3xl max-h-[92vh] rounded-3xl shadow-2xl border flex flex-col overflow-hidden" style="background-color: var(--bg-card); border-color: var(--border-subtle);" onclick="event.stopPropagation()">
+    <div class="px-5 py-3.5 border-b flex items-center justify-between gap-2" style="border-color: var(--border-subtle);">
+      <div>
+        <div class="font-bold text-sm sm:text-base flex items-center gap-2"><span>✂️</span><span>Khoanh vùng câu hỏi cần giải</span></div>
+        <div class="text-xs mt-0.5" style="color: var(--text-muted);">Kéo chuột hoặc vuốt ngón tay trên ảnh để chọn đúng 1 câu giúp AI đọc chính xác 100%.</div>
+      </div>
+      <button onclick="CropperModal.close()" class="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label="Đóng">✕</button>
+    </div>
+    <div class="flex-1 overflow-auto p-4 flex items-center justify-center bg-slate-950/90 select-none">
+      <canvas id="cropperCanvas" class="max-w-full max-h-[65vh] rounded-xl cursor-crosshair touch-none shadow-lg"></canvas>
+    </div>
+    <div class="px-5 py-3.5 border-t flex items-center justify-between gap-2 flex-wrap" style="border-color: var(--border-subtle);">
+      <button type="button" onclick="CropperModal.resetSelection()" class="px-3.5 py-2 rounded-full text-xs sm:text-sm border hover:bg-black/5 dark:hover:bg-white/10" style="border-color: var(--border-subtle); color: var(--text-secondary);">Chọn toàn bộ ảnh</button>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="CropperModal.close()" class="px-4 py-2 rounded-full text-xs sm:text-sm hover:bg-black/5 dark:hover:bg-white/10" style="color: var(--text-secondary);">Hủy</button>
+        <button type="button" onclick="CropperModal.applyCrop()" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold shadow-sm hover:opacity-90" style="background-color: var(--accent); color: #fff;">✅ Áp dụng vùng cắt</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL 1: KHO TÀI LIỆU ĐỀ THI DÙNG CHUNG
      ========================================================= -->
 <div id="docLibraryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-3 sm:p-5 backdrop-blur-sm" onclick="DocLibrary.closeLibrary()">
   <div class="w-full max-w-5xl max-h-[92vh] rounded-3xl shadow-2xl border flex flex-col overflow-hidden" style="background-color: var(--bg-card); border-color: var(--border-subtle);" onclick="event.stopPropagation()">
-    <!-- Header -->
     <div class="px-5 py-4 border-b flex items-center justify-between gap-3 flex-wrap" style="border-color: var(--border-subtle);">
       <div class="min-w-0">
         <div class="font-bold text-base sm:text-lg flex items-center gap-2 flex-wrap">
@@ -747,10 +839,8 @@
       </div>
     </div>
 
-    <!-- Unlock Status Banner -->
     <div id="docUnlockBanner" class="px-5 py-3 border-b flex items-center justify-between gap-3 flex-wrap text-xs sm:text-sm" style="border-color: var(--border-subtle);"></div>
 
-    <!-- Filters: Level Tabs + Subject Pills + Search -->
     <div class="px-5 py-3.5 border-b space-y-3" style="border-color: var(--border-subtle); background-color: var(--bg-surface);">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div id="docLevelTabs" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
@@ -759,11 +849,9 @@
           <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs opacity-60">🔍</span>
         </div>
       </div>
-
       <div id="docSubjectPills" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
     </div>
 
-    <!-- Document Grid List -->
     <div id="docGridContainer" class="flex-1 overflow-y-auto p-4 sm:p-5">
       <div id="docListGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
     </div>
@@ -771,7 +859,7 @@
 </div>
 
 <!-- =========================================================
-     MODAL 2: GỬI TÀI LIỆU LÊN CLOUD (BẮT BUỘC ĐỂ MỞ KHÓA)
+     MODAL 2: GỬI TÀI LIỆU LÊN CLOUD
      ========================================================= -->
 <div id="docUploadModal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/65 p-3 sm:p-4 backdrop-blur-sm" onclick="DocLibrary.closeUploadModal()">
   <div class="w-full max-w-lg max-h-[92vh] rounded-3xl shadow-2xl border flex flex-col overflow-hidden" style="background-color: var(--bg-card); border-color: var(--border-subtle);" onclick="event.stopPropagation()">
@@ -784,7 +872,6 @@
     </div>
 
     <form id="docUploadForm" onsubmit="DocLibrary.handleUploadSubmit(event)" class="p-5 overflow-y-auto space-y-4">
-      <!-- File Dropzone -->
       <div>
         <label class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">File tài liệu / đề thi <span class="text-red-500">*</span></label>
         <input id="docFileInput" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.png,.jpg,.jpeg,.zip,.rar" class="hidden" onchange="DocLibrary.handleFilePicked(event)" />
@@ -795,7 +882,6 @@
         </div>
       </div>
 
-      <!-- Khối & Môn học -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label for="uploadLevelSelect" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Khối học <span class="text-red-500">*</span></label>
@@ -813,22 +899,18 @@
         </div>
       </div>
 
-      <!-- Tên tài liệu -->
       <div>
         <label for="uploadDocTitle" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Tên đề thi / tài liệu <span class="text-red-500">*</span></label>
         <input id="uploadDocTitle" type="text" maxlength="140" required placeholder="Ví dụ: Đề thi thử THPT Quốc Gia môn Toán 2026 — Sở GD..." class="w-full px-3.5 py-2.5 rounded-xl border outline-none text-sm" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);" />
       </div>
 
-      <!-- Mô tả ngắn -->
       <div>
         <label for="uploadDocDesc" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Mô tả ngắn (không bắt buộc)</label>
         <textarea id="uploadDocDesc" rows="2" maxlength="260" placeholder="Ví dụ: Có kèm đáp án chi tiết, đề chuẩn cấu trúc mới..." class="w-full px-3.5 py-2 rounded-xl border outline-none text-sm resize-none" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);"></textarea>
       </div>
 
-      <!-- Error Box -->
       <div id="docUploadError" class="hidden text-xs px-3.5 py-2.5 rounded-xl bg-red-500/10 text-red-600 dark:text-red-300 border border-red-500/30"></div>
 
-      <!-- Actions -->
       <div class="flex items-center justify-end gap-2 pt-2 border-t" style="border-color: var(--border-subtle);">
         <button type="button" onclick="DocLibrary.closeUploadModal()" class="px-4 py-2 rounded-full text-sm hover:bg-black/5 dark:hover:bg-white/10" style="color: var(--text-secondary);">Hủy</button>
         <button id="docUploadSubmitBtn" type="submit" class="px-5 py-2 rounded-full text-sm font-semibold transition-all hover:opacity-90 flex items-center gap-1.5 shadow-sm" style="background-color: var(--accent); color: #fff;">
@@ -923,6 +1005,7 @@
    1. CONFIGURATION & SUPABASE CLOUD KEYS
    ============================================================ */
 const Config = Object.freeze({
+  SEASONAL_THEME: 'christmas', // 'christmas' | 'default'
   SUPABASE_URL: 'https://aoddfhlatssprotzjvob.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_nMwrMk-09QAEjosGDOQvKg_eiMj_MMP',
   SUPABASE_BUCKET: 'exam-docs',
@@ -989,6 +1072,7 @@ const State = {
   abortController: null,
   pendingImage: { file: null, base64: null, mime: 'image/jpeg', dataUrl: null, width: 0, height: 0 },
   svgStore: {},
+  plotStore: {},
   activeModalSvg: '',
   toastTimer: null,
   greetTimer: null,
@@ -997,7 +1081,7 @@ const State = {
 };
 
 /* ============================================================
-   3. CHRISTMAS SNOWFALL ENGINE
+   3. SEASONAL SNOWFALL ENGINE
    ============================================================ */
 const SnowEffect = {
   canvas: null,
@@ -1008,7 +1092,18 @@ const SnowEffect = {
 
   init() {
     this.canvas = document.getElementById('snowCanvas');
-    if (!this.canvas) return;
+    const isChristmas = Config.SEASONAL_THEME === 'christmas';
+    document.getElementById('seasonalPines')?.classList.toggle('hidden', !isChristmas);
+    document.getElementById('seasonalLights')?.classList.toggle('hidden', !isChristmas);
+    document.getElementById('snowToggleBtn')?.classList.toggle('hidden', !isChristmas);
+    const brandIcon = document.getElementById('brandSeasonalIcon');
+    if (brandIcon) brandIcon.classList.toggle('hidden', !isChristmas);
+
+    if (!isChristmas || !this.canvas) {
+      this.enabled = false;
+      return;
+    }
+
     this.ctx = this.canvas.getContext('2d');
     const saved = localStorage.getItem(Config.STORAGE_KEYS.SNOW);
     this.enabled = saved === null ? true : saved === '1';
@@ -1087,35 +1182,95 @@ const SnowEffect = {
 };
 
 /* ============================================================
-   4. LOCAL STORAGE & USER MEMORY
+   4. INDEXEDDB + LOCALSTORAGE PERSISTENCE (LƯU TRỌN ẢNH & CHAT)
    ============================================================ */
+const ChatDB = {
+  DB_NAME: 'hn_maths_db_v1',
+  STORE_NAME: 'kv_store',
+  dbPromise: null,
+
+  open() {
+    if (this.dbPromise) return this.dbPromise;
+    this.dbPromise = new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error('NO_IDB'));
+      const req = indexedDB.open(this.DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(this.STORE_NAME)) {
+          db.createObjectStore(this.STORE_NAME);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    return this.dbPromise;
+  },
+
+  async get(key) {
+    const db = await this.open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(this.STORE_NAME, 'readonly');
+      const req = tx.objectStore(this.STORE_NAME).get(key);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  },
+
+  async set(key, val) {
+    const db = await this.open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(this.STORE_NAME, 'readwrite');
+      const req = tx.objectStore(this.STORE_NAME).put(val, key);
+      req.onsuccess = () => resolve(true);
+      req.onerror = () => reject(req.error);
+    });
+  }
+};
+
 const Storage = {
-  loadChats() {
+  async loadChats() {
     try {
-      const raw = localStorage.getItem(Config.STORAGE_KEYS.CHATS);
-      State.chats = raw ? JSON.parse(raw) : [];
+      const idbChats = await ChatDB.get(Config.STORAGE_KEYS.CHATS);
+      if (Array.isArray(idbChats) && idbChats.length) {
+        State.chats = idbChats;
+      } else {
+        const raw = localStorage.getItem(Config.STORAGE_KEYS.CHATS);
+        State.chats = raw ? JSON.parse(raw) : [];
+        if (State.chats.length) await ChatDB.set(Config.STORAGE_KEYS.CHATS, State.chats);
+      }
       State.activeChatId = localStorage.getItem(Config.STORAGE_KEYS.ACTIVE_CHAT);
       if (!State.chats.some(c => c.id === State.activeChatId)) {
         State.activeChatId = State.chats[0]?.id || null;
       }
     } catch {
-      State.chats = [];
-      State.activeChatId = null;
+      try {
+        const raw = localStorage.getItem(Config.STORAGE_KEYS.CHATS);
+        State.chats = raw ? JSON.parse(raw) : [];
+      } catch {
+        State.chats = [];
+      }
+      State.activeChatId = State.chats[0]?.id || null;
+      const badge = document.getElementById('storageEngineBadge');
+      if (badge) badge.classList.add('hidden');
     }
   },
-  saveChats() {
+
+  async saveChats() {
+    if (State.activeChatId) {
+      try { localStorage.setItem(Config.STORAGE_KEYS.ACTIVE_CHAT, State.activeChatId); } catch {}
+    }
     try {
-      const sanitized = State.chats.map(chat => ({
-        ...chat,
-        messages: chat.messages.map(({ imageBase64, ...rest }) => rest)
-      }));
-      localStorage.setItem(Config.STORAGE_KEYS.CHATS, JSON.stringify(sanitized));
-      if (State.activeChatId) localStorage.setItem(Config.STORAGE_KEYS.ACTIVE_CHAT, State.activeChatId);
+      // IndexedDB lưu được cả imagePreview lẫn imageBase64 mà không bị giới hạn 5MB
+      await ChatDB.set(Config.STORAGE_KEYS.CHATS, State.chats);
     } catch {
-      if (State.chats.length > 4) {
-        State.chats.pop();
-        this.saveChats();
-      }
+      // Fallback sang localStorage nếu trình duyệt chặn IndexedDB
+      try {
+        const sanitized = State.chats.map(chat => ({
+          ...chat,
+          messages: chat.messages.map(({ imageBase64, imagePreview, ...rest }) => rest)
+        }));
+        localStorage.setItem(Config.STORAGE_KEYS.CHATS, JSON.stringify(sanitized));
+      } catch {}
     }
   }
 };
@@ -1166,7 +1321,7 @@ const Memory = {
 };
 
 /* ============================================================
-   4.5. SHARED DOCUMENT LIBRARY (SUPABASE CLOUD + UNLOCK GATE)
+   4.5. SHARED DOCUMENT LIBRARY (SUPABASE CLOUD + AUTH UNLOCK)
    ============================================================ */
 const DocLibrary = {
   LEVELS: [
@@ -1180,7 +1335,7 @@ const DocLibrary = {
   SUBJECTS_BY_LEVEL: {
     THCS: ['Toán học', 'Vật Lý', 'Hóa Học', 'Sinh Học', 'Tiếng Anh', 'Ngữ Văn'],
     THPT: ['Toán học', 'Vật Lý', 'Hóa Học', 'Sinh Học', 'Tiếng Anh', 'Ngữ Văn'],
-    DH: ['Giải tích', 'Đại số tuyến tính', 'Vật lý đại cương', 'Hóa đại cương', 'Xác suất thống kê', 'Tin học đại cương','Triết học','Pháp luật đại cương'],
+    DH: ['Giải tích', 'Đại số tuyến tính', 'Vật lý đại cương', 'Hóa đại cương', 'Xác suất thống kê', 'Tin học đại cương'],
     DGNL: ['Tư duy Toán học', 'Khoa học Tự nhiên', 'Ngôn ngữ (Việt - Anh)', 'Đề thi thử tổng hợp']
   },
 
@@ -1212,48 +1367,6 @@ const DocLibrary = {
 4. **Câu 4 (3,0 điểm):** Cho tam giác $ABC$ nhọn ($AB < AC$) nội tiếp đường tròn $(O)$. Hai đường cao $BE, CF$ cắt nhau tại $H$.
    - a) Chứng minh tứ giác $BFEC$ nội tiếp.
    - b) Chứng minh $AE \\cdot AC = AF \\cdot AB$.`
-    },
-    {
-      id: 'sys_thcs_ly_01',
-      level: 'THCS',
-      subject: 'Vật Lý',
-      title: 'Bộ đề ôn thi học kỳ II Vật Lý 9 — Điện học & Quang hình',
-      desc: 'Tổng hợp bài tập mạch điện hỗn hợp, công suất tiêu thụ và thấu kính hội tụ.',
-      format: 'DOC',
-      sizeText: '310 KB',
-      year: '2026',
-      content: `### ĐỀ ÔN TẬP VẬT LÝ THCS — ĐIỆN HỌC & QUANG HỌC
-1. **Bài 1 (Điện học):** Cho mạch điện gồm $R_1 = 6\\,\\Omega$ mắc nối tiếp với đoạn mạch song song gồm $R_2 = 12\\,\\Omega$ và $R_3 = 4\\,\\Omega$. Đặt hiệu điện thế $U = 18\\text{ V}$ vào hai đầu mạch.
-   - a) Tính điện trở tương đương toàn mạch.
-   - b) Tính cường độ dòng điện qua từng điện trở và công suất tỏa nhiệt trên $R_2$.
-2. **Bài 2 (Quang học):** Đặt vật sáng $AB$ cao $2\\text{ cm}$ vuông góc với trục chính của thấu kính hội tụ có tiêu cự $f = 12\\text{ cm}$, cách thấu kính $d = 18\\text{ cm}$. Xác định vị trí, tính chất và chiều cao ảnh $A'B'$.`
-    },
-    {
-      id: 'sys_thcs_hoa_01',
-      level: 'THCS',
-      subject: 'Hóa Học',
-      title: 'Chuyên đề Hóa Học 9: Chuỗi phản ứng vô cơ & nhận biết chất',
-      desc: '25 sơ đồ chuyển hóa kinh điển của kim loại, oxit, axit, bazơ và muối.',
-      format: 'DOC',
-      sizeText: '285 KB',
-      year: '2026',
-      content: `### CHUYÊN ĐỀ HÓA HỌC THCS — VÔ CƠ & TÍNH TOÁN
-1. **Viết phương trình hóa học hoàn thành dãy chuyển hóa:**
-   $$\\ce{Fe -> FeCl3 -> Fe(OH)3 -> Fe2O3 -> Fe -> FeSO4}$$
-2. **Bài toán tính toán:** Hòa tan hoàn toàn $10,8\\text{ g}$ hỗn hợp gồm $\\ce{Mg}$ và $\\ce{MgO}$ trong dung dịch $\\ce{HCl}$ dư thu được $4,958\\text{ L}$ khí $\\ce{H2}$ (ở đkc $25^\\circ\\text{C}, 1\\text{ bar}$). Tính thành phần phần trăm khối lượng mỗi chất trong hỗn hợp ban đầu.`
-    },
-    {
-      id: 'sys_thcs_sinh_01',
-      level: 'THCS',
-      subject: 'Sinh Học',
-      title: 'Đề kiểm tra Sinh Học 9 — Di truyền Menđen & ADN',
-      desc: 'Bài tập lai một cặp tính trạng, nhân đôi ADN và tính số nuclêôtit.',
-      format: 'DOC',
-      sizeText: '240 KB',
-      year: '2026',
-      content: `### ĐỀ ÔN TẬP SINH HỌC THCS — ADN & QUY LUẬT MENĐEN
-1. **Câu 1:** Một đoạn gen có chiều dài $5100\\,\\text{\\AA}$ và có số nuclêôtit loại $A$ chiếm $20\\%$ tổng số nuclêôtit của gen. Tính tổng số nuclêôtit, số lượng từng loại $A, T, G, X$ và số liên kết hiđrô của gen.
-2. **Câu 2:** Ở cà chua, tính trạng quả đỏ ($A$) trội hoàn toàn so với quả vàng ($a$). Cho cây quả đỏ thuần chủng lai với cây quả vàng. Xác định tỉ lệ kiểu gen và kiểu hình ở $F_1$ và $F_2$.`
     },
     {
       id: 'sys_thpt_toan_01',
@@ -1289,8 +1402,7 @@ const DocLibrary = {
       year: '2026',
       content: `### ĐỀ ÔN THI THPT — MÔN VẬT LÝ (CHƯƠNG TRÌNH MỚI)
 1. **Câu 1 (Vật lý nhiệt):** Cung cấp nhiệt lượng $420\\text{ kJ}$ cho $2\\text{ kg}$ nước ở $20^\\circ\\text{C}$. Biết nhiệt dung riêng của nước $c = 4200\\text{ J/(kg.K)}$. Tính nhiệt độ cuối cùng của nước.
-2. **Câu 2 (Khí lý tưởng):** Một lượng khí lý tưởng có thể tích $10\\text{ L}$ ở áp suất $1\\text{ atm}$ và nhiệt độ $27^\\circ\\text{C}$. Nén đẳng nhiệt khí xuống còn $4\\text{ L}$. Tính áp suất sau khi nén.
-3. **Câu 3 (Hạt nhân):** Chu kỳ bán rã của chất phóng xạ $^{14}_6\\text{C}$ là $5730$ năm. Sau $11460$ năm, phần trăm số hạt nhân ban đầu còn lại là bao nhiêu?`
+2. **Câu 2 (Khí lý tưởng):** Một lượng khí lý tưởng có thể tích $10\\text{ L}$ ở áp suất $1\\text{ atm}$ và nhiệt độ $27^\\circ\\text{C}$. Nén đẳng nhiệt khí xuống còn $4\\text{ L}$. Tính áp suất sau khi nén.`
     },
     {
       id: 'sys_thpt_hoa_01',
@@ -1303,22 +1415,7 @@ const DocLibrary = {
       year: '2026',
       content: `### ĐỀ LUYỆN THI THPT — MÔN HÓA HỌC
 1. **Câu 1 (Ester - Lipid):** Đun nóng $8,8\\text{ g}$ ethyl acetate ($\\ce{CH3COOC2H5}$) với $200\\text{ mL}$ dung dịch $\\ce{NaOH}$ $1\\text{ M}$. Sau khi phản ứng hoàn toàn, cô cạn dung dịch thu được bao nhiêu gam chất rắn khan?
-2. **Câu 2 (Pin điện hóa):** Cho thế điện cực chuẩn $E^\\circ_{\\ce{Zn^{2+}/Zn}} = -0,76\\text{ V}$ và $E^\\circ_{\\ce{Cu^{2+}/Cu}} = +0,34\\text{ V}$.
-   - a) Viết quá trình xảy ra ở cực âm (anode) và cực dương (cathode) của pin Galvani $\\ce{Zn - Cu}$.
-   - b) Tính suất điện động chuẩn $E^\\circ_{\\text{pin}}$.`
-    },
-    {
-      id: 'sys_thpt_sinh_01',
-      level: 'THPT',
-      subject: 'Sinh Học',
-      title: 'Đề ôn tập THPT Sinh Học — Di truyền quần thể, Liên kết gen & Tiến hóa',
-      desc: 'Bao gồm dạng bài tập phả hệ, tần số alen Hardy–Weinberg và hoán vị gen.',
-      format: 'DOC',
-      sizeText: '360 KB',
-      year: '2026',
-      content: `### ĐỀ ÔN TẬP THPT — MÔN SINH HỌC
-1. **Câu 1 (Di truyền quần thể):** Một quần thể đang cân bằng di truyền có tỉ lệ cá thể mang kiểu hình lặn $aa$ chiếm $16\\%$. Tính tần số alen $A, a$ và tỉ lệ cá thể dị hợp $Aa$ trong quần thể.
-2. **Câu 2 (Hoán vị gen):** Phép lai $P: \\frac{AB}{ab} \\times \\frac{ab}{ab}$ với tần số hoán vị gen $f = 20\\%$ ở giới cái. Xác định tỉ lệ các loại kiểu hình ở đời con $F_1$.`
+2. **Câu 2 (Pin điện hóa):** Cho thế điện cực chuẩn $E^\\circ_{\\ce{Zn^{2+}/Zn}} = -0,76\\text{ V}$ và $E^\\circ_{\\ce{Cu^{2+}/Cu}} = +0,34\\text{ V}$. Tính suất điện động chuẩn $E^\\circ_{\\text{pin}}$.`
     },
     {
       id: 'sys_dh_gt_01',
@@ -1333,84 +1430,7 @@ const DocLibrary = {
 1. **Câu 1 (2,0 điểm):** Tính giới hạn:
    $$L = \\lim_{x \\to 0} \\frac{e^{x^2} - \\cos x - \\frac{3}{2}x^2}{x^4}$$
 2. **Câu 2 (2,5 điểm):** Khảo sát sự hội tụ của tích phân suy rộng:
-   $$I = \\int_1^{+\\infty} \\frac{\\ln x}{x^2}\\,dx$$
-3. **Câu 3 (2,5 điểm):** Giải phương trình vi phân tuyến tính cấp 1:
-   $$y' + \\frac{2}{x}y = x^2 \\quad (x > 0)$$
-4. **Câu 4 (3,0 điểm):** Tìm miền hội tụ của chuỗi lũy thừa $\\sum_{n=1}^{\\infty} \\frac{(x-1)^n}{n \\cdot 3^n}$.`
-    },
-    {
-      id: 'sys_dh_dstt_01',
-      level: 'DH',
-      subject: 'Đại số tuyến tính',
-      title: 'Đề thi Đại số Tuyến tính — Không gian vector, Ánh xạ tuyến tính & Chéo hóa',
-      desc: 'Bài tập trọng tâm định thức, hạng ma trận, trị riêng và vectơ riêng.',
-      format: 'DOC',
-      sizeText: '480 KB',
-      year: '2026',
-      content: `### ĐỀ THI ĐẠI HỌC — ĐẠI SỐ TUYẾN TÍNH
-1. **Câu 1:** Tìm $m$ để hệ phương trình sau có vô số nghiệm:
-   $$\\begin{cases} x + 2y - z = 1 \\\\ 2x + 5y + z = 3 \\\\ x + 3y + m z = 2 \\end{cases}$$
-2. **Câu 2:** Cho ma trận $A = \\begin{pmatrix} 4 & 1 \\\\ 2 & 3 \\end{pmatrix}$. Tìm các giá trị riêng, vectơ riêng và ma trận khả nghịch $P$ làm chéo hóa $A$.`
-    },
-    {
-      id: 'sys_dh_xstk_01',
-      level: 'DH',
-      subject: 'Xác suất thống kê',
-      title: 'Tổng hợp đề thi Xác suất Thống kê — Công thức Bayes, Phân phối chuẩn & Kiểm định',
-      desc: 'Các bài toán thực hành ứng dụng cho sinh viên khối Kỹ thuật & Kinh tế.',
-      format: 'DOC',
-      sizeText: '395 KB',
-      year: '2026',
-      content: `### ĐỀ THI ĐẠI HỌC — XÁC SUẤT THỐNG KÊ
-1. **Câu 1 (Công thức Bayes):** Có hai dây chuyền sản xuất chip bán dẫn. Dây chuyền I sản xuất $60\\%$ sản lượng với tỉ lệ phế phẩm $2\\%$. Dây chuyền II sản xuất $40\\%$ sản lượng với tỉ lệ phế phẩm $3\\%$. Lấy ngẫu nhiên 1 sản phẩm thấy là phế phẩm. Tính xác suất sản phẩm đó do dây chuyền I sản xuất.
-2. **Câu 2 (Ước lượng):** Đo chiều cao mẫu $n = 100$ sinh viên thu được trung bình mẫu $\\bar{x} = 168\\text{ cm}$, độ lệch chuẩn mẫu hiệu chỉnh $s = 5\\text{ cm}$. Hãy ước lượng chiều cao trung bình của toàn bộ sinh viên với độ tin cậy $95\\%$.`
-    },
-    {
-      id: 'sys_dh_vl_01',
-      level: 'DH',
-      subject: 'Vật lý đại cương',
-      title: 'Đề thi Vật lý Đại cương A1 — Cơ học vật rắn & Nhiệt động lực học',
-      desc: 'Mômen quán tính, định luật bảo toàn mômen động lượng và chu trình Carnot.',
-      format: 'DOC',
-      sizeText: '440 KB',
-      year: '2026',
-      content: `### ĐỀ THI ĐẠI HỌC — VẬT LÝ ĐẠI CƯƠNG A1
-1. **Câu 1 (Cơ học vật rắn):** Một đĩa tròn đồng chất khối lượng $M = 4\\text{ kg}$, bán kính $R = 0,2\\text{ m}$ quay quanh trục đối xứng qua tâm dưới tác dụng của mômen lực không đổi $\\tau = 0,8\\text{ N}\\cdot\\text{m}$. Tính gia tốc góc và vận tốc góc sau $5\\text{ s}$ kể từ lúc đứng yên.
-2. **Câu 2 (Nhiệt động lực học):** Một máy nhiệt lý tưởng hoạt động theo chu trình Carnot giữa hai nguồn nhiệt $T_1 = 600\\text{ K}$ và $T_2 = 300\\text{ K}$. Tính hiệu suất của động cơ và công sinh ra nếu nhận nhiệt lượng $Q_1 = 10\\text{ kJ}$.`
-    },
-    {
-      id: 'sys_dgnl_toan_01',
-      level: 'DGNL',
-      subject: 'Tư duy Toán học',
-      title: 'Đề luyện ĐGNL ĐHQG-HCM — Phần Tư duy Toán học, Logic & Phân tích số liệu',
-      desc: '30 câu hỏi trắc nghiệm chuyên sâu logic suy luận, biểu đồ số liệu và xác suất nhanh.',
-      format: 'DOC',
-      sizeText: '530 KB',
-      year: '2026',
-      content: `### ĐỀ LUYỆN ĐÁNH GIÁ NĂNG LỰC — TƯ DUY TOÁN HỌC & LOGIC
-1. **Câu 1 (Logic suy luận):** Có 5 bạn An, Bình, Cúc, Dũng, Em ngồi thành một hàng ngang. Biết:
-   - An ngồi cạnh Bình nhưng không ngồi ở hai đầu.
-   - Dũng ngồi ngay bên phải Cúc.
-   - Em ngồi ở vị trí ngoài cùng bên phải.
-   Hỏi ai ngồi chính giữa hàng?
-2. **Câu 2 (Phân tích số liệu):** Doanh thu một cửa hàng năm 2024 là $2,4$ tỷ đồng, năm 2025 tăng $25\\%$ so với năm 2024, năm 2026 giảm $10\\%$ so với năm 2025. Tính doanh thu năm 2026.
-3. **Câu 3 (Tổ hợp):** Có bao nhiêu số tự nhiên có 4 chữ số đôi một khác nhau lập từ tập $\\{1, 2, 3, 4, 5, 6\\}$ và chia hết cho $5$?`
-    },
-    {
-      id: 'sys_dgnl_khtn_01',
-      level: 'DGNL',
-      subject: 'Khoa học Tự nhiên',
-      title: 'Bộ câu hỏi đọc hiểu Khoa học Tự nhiên ĐGNL (Vật Lý · Hóa Học · Sinh Học)',
-      desc: 'Dạng bài tập gắn liền tình huống thực nghiệm và đồ thị khoa học chuẩn cấu trúc ĐHQG.',
-      format: 'DOC',
-      sizeText: '490 KB',
-      year: '2026',
-      content: `### ĐỀ LUYỆN ĐGNL — TƯ DUY KHOA HỌC TỰ NHIÊN
-**Đọc ngữ cảnh sau và trả lời các câu hỏi:**
-Trong phòng thí nghiệm, người ta đun nóng dung dịch $\\ce{H2O2}$ với xúc tác $\\ce{MnO2}$ theo phương trình:
-$$\\ce{2H2O2 ->[MnO2] 2H2O + O2 ^}$$
-1. **Câu 1:** Vai trò của $\\ce{MnO2}$ trong thí nghiệm trên là gì? Khối lượng của $\\ce{MnO2}$ sau phản ứng thay đổi như thế nào?
-2. **Câu 2:** Nếu phân hủy hoàn toàn $17\\text{ g}$ $\\ce{H2O2}$ nguyên chất thì thể tích khí $\\ce{O2}$ thu được ở đkc ($24,79\\text{ L/mol}$) là bao nhiêu?`
+   $$I = \\int_1^{+\\infty} \\frac{\\ln x}{x^2}\\,dx$$`
     },
     {
       id: 'sys_dgnl_th_01',
@@ -1424,15 +1444,13 @@ $$\\ce{2H2O2 ->[MnO2] 2H2O + O2 ^}$$
       content: `### ĐỀ THI THỬ ĐÁNH GIÁ NĂNG LỰC ĐHQG-HCM (CẤU TRÚC 120 CÂU — 150 PHÚT)
 - **Phần 1 (Câu 1–60):** Sử dụng ngôn ngữ (Tiếng Việt 30 câu · Tiếng Anh 30 câu).
 - **Phần 2 (Câu 61–90):** Toán học (30 câu đại số, giải tích, xác suất, hình học không gian).
-- **Phần 3 (Câu 91–120):** Tư duy khoa học (Logic, Phân tích số liệu & Suy luận khoa học Lý–Hóa–Sinh–Sử–Địa).
-
-**Bài tập trích đoạn mẫu (Câu 72):**
-Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ số hạng đầu tiên của cấp số cộng này bằng bao nhiêu?
-- A. $820$   B. $800$   C. $790$   D. $860$`
+- **Phần 3 (Câu 91–120):** Tư duy khoa học (Logic, Phân tích số liệu & Suy luận khoa học Lý–Hóa–Sinh–Sử–Địa).`
     }
   ],
 
   supabase: null,
+  anonUserId: null,
+  serverVerifiedUploads: 0,
 
   state: {
     activeLevel: 'ALL',
@@ -1444,12 +1462,13 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     activePreviewDocId: null
   },
 
-  init() {
+  async init() {
     this.initSupabase();
     this.syncUploadSubjects();
     this.setupUploadDropzone();
     this.updateUnlockBadges();
     if (this.isConfigured()) {
+      await this.ensureAnonymousSession();
       this.fetchRemoteDocs(false);
     }
   },
@@ -1475,19 +1494,40 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     }
   },
 
-  getMyUploadCount() {
+  async ensureAnonymousSession() {
+    if (!this.supabase?.auth) return;
     try {
-      return Math.max(0, parseInt(localStorage.getItem(Config.STORAGE_KEYS.MY_UPLOAD_COUNT) || '0', 10) || 0);
+      const { data: sessionData } = await this.supabase.auth.getSession();
+      if (sessionData?.session?.user?.id) {
+        this.anonUserId = sessionData.session.user.id;
+      } else {
+        const { data } = await this.supabase.auth.signInAnonymously();
+        if (data?.user?.id) this.anonUserId = data.user.id;
+      }
+      if (this.anonUserId) {
+        const { count } = await this.supabase
+          .from('documents')
+          .select('id', { count: 'exact', head: true })
+          .eq('uploader_uid', this.anonUserId);
+        if (typeof count === 'number') {
+          this.serverVerifiedUploads = count;
+          this.updateUnlockBadges();
+        }
+      }
     } catch {
-      return 0;
+      // Fallback sang bộ đếm cục bộ nếu dự án Supabase chưa bật Anonymous Auth
     }
+  },
+
+  getMyUploadCount() {
+    const localCount = Math.max(0, parseInt(localStorage.getItem(Config.STORAGE_KEYS.MY_UPLOAD_COUNT) || '0', 10) || 0);
+    return Math.max(this.serverVerifiedUploads, localCount);
   },
 
   incrementMyUploadCount() {
     const next = this.getMyUploadCount() + 1;
-    try {
-      localStorage.setItem(Config.STORAGE_KEYS.MY_UPLOAD_COUNT, String(next));
-    } catch {}
+    this.serverVerifiedUploads = Math.max(this.serverVerifiedUploads + 1, next);
+    try { localStorage.setItem(Config.STORAGE_KEYS.MY_UPLOAD_COUNT, String(next)); } catch {}
     this.updateUnlockBadges();
   },
 
@@ -1544,9 +1584,7 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     }
 
     const uploadBadge = document.getElementById('sidebarUploadCountBadge');
-    if (uploadBadge) {
-      uploadBadge.textContent = `${count} file`;
-    }
+    if (uploadBadge) uploadBadge.textContent = `${count} file`;
 
     const syncBadge = document.getElementById('cloudSyncStatus');
     if (syncBadge) {
@@ -1569,12 +1607,12 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     this.updateUnlockBadges();
 
     try {
-     const { data, error } = await this.supabase
-  .from('documents')
-  .select('*')
-  .eq('status', 'approved')
-  .order('created_at', { ascending: false })
-  .limit(200);
+      const { data, error } = await this.supabase
+        .from('documents')
+        .select('*')
+        .eq('status', 'approved')
+        .order('created_at', { ascending: false })
+        .limit(200);
       if (error) throw error;
 
       this.state.remoteDocs = (data || []).map(row => ({
@@ -1605,7 +1643,6 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     }
   },
 
-  /* --- Open / Close Library Modal --- */
   openLibrary(level = null) {
     if (level) {
       this.state.activeLevel = level;
@@ -1648,7 +1685,7 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
       banner.innerHTML = `
         <div class="flex items-center gap-2 text-red-700 dark:text-red-300 font-medium">
           <span>⚙️</span>
-          <span>Bạn chưa dán <strong>SUPABASE_URL</strong> và <strong>SUPABASE_ANON_KEY</strong> vào file <code>index.html</code>. Hãy dán 2 mã để kích hoạt chia sẻ tài liệu dùng chung.</span>
+          <span>Bạn chưa gắn <strong>SUPABASE_URL</strong> và <strong>SUPABASE_ANON_KEY</strong>.</span>
         </div>`;
     } else if (unlocked) {
       banner.style.backgroundColor = 'rgba(16, 185, 129, 0.1)';
@@ -1703,10 +1740,7 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     const q = this.state.searchQuery;
 
     if (this.state.isLoadingRemote && !this.state.remoteDocs.length) {
-      grid.innerHTML = `
-        <div class="col-span-full py-12 text-center text-xs sm:text-sm" style="color: var(--text-muted);">
-          ⏳ Đang đồng bộ tài liệu từ cộng đồng HN Maths...
-        </div>`;
+      grid.innerHTML = `<div class="col-span-full py-12 text-center text-xs sm:text-sm" style="color: var(--text-muted);">⏳ Đang đồng bộ tài liệu từ cộng đồng HN Maths...</div>`;
       return;
     }
 
@@ -1770,7 +1804,6 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     }).join('');
   },
 
-  /* --- Upload Flow (Upload to Supabase Storage + Insert Metadata) --- */
   openUploadModal() {
     this.resetUploadForm();
     if (this.state.activeLevel && this.state.activeLevel !== 'ALL') {
@@ -1874,7 +1907,7 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     event.preventDefault();
 
     if (!this.supabase) {
-      this.showUploadError('Chưa cấu hình SUPABASE_URL và SUPABASE_ANON_KEY trong file index.html.');
+      this.showUploadError('Chưa cấu hình SUPABASE_URL và SUPABASE_ANON_KEY.');
       return;
     }
 
@@ -1904,7 +1937,6 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
       const safeSlug = this.slugifyFilename(file.name);
       const storagePath = `${level}/${Date.now()}_${Math.random().toString(36).slice(2, 7)}_${safeSlug}`;
 
-      // 1. Upload file thực tế lên Supabase Storage
       const { error: uploadErr } = await this.supabase.storage
         .from(Config.SUPABASE_BUCKET)
         .upload(storagePath, file, {
@@ -1915,7 +1947,6 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
 
       if (uploadErr) throw new Error(`Lỗi tải file lên Storage: ${uploadErr.message}`);
 
-      // 2. Lấy đường dẫn công khai (Public URL)
       const { data: pubData } = this.supabase.storage
         .from(Config.SUPABASE_BUCKET)
         .getPublicUrl(storagePath);
@@ -1923,23 +1954,22 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
       const fileUrl = pubData?.publicUrl;
       if (!fileUrl) throw new Error('Không lấy được đường dẫn tải file.');
 
-      // 3. Lưu thông tin bài đăng vào bảng documents để mọi người cùng thấy
       const uploaderName = Memory.userName() || 'Thành viên HN Maths';
-      const { error: dbErr } = await this.supabase
-        .from('documents')
-        .insert([{
-          level,
-          subject,
-          title,
-          description: desc || `Tài liệu môn ${subject} (${this.getLevelLabel(level)}) do ${uploaderName} chia sẻ.`,
-          format: ext,
-          file_name: file.name,
-          file_url: fileUrl,
-          size_text: this.formatBytes(file.size),
-          uploader: uploaderName,
-          status:'pending'
-        }]);
+      const rowPayload = {
+        level,
+        subject,
+        title,
+        description: desc || `Tài liệu môn ${subject} (${this.getLevelLabel(level)}) do ${uploaderName} chia sẻ.`,
+        format: ext,
+        file_name: file.name,
+        file_url: fileUrl,
+        size_text: this.formatBytes(file.size),
+        uploader: uploaderName,
+        status: 'pending'
+      };
+      if (this.anonUserId) rowPayload.uploader_uid = this.anonUserId;
 
+      const { error: dbErr } = await this.supabase.from('documents').insert([rowPayload]);
       if (dbErr) throw new Error(`Lỗi lưu thông tin tài liệu: ${dbErr.message}`);
 
       const wasLocked = !this.isUnlocked();
@@ -1952,9 +1982,9 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
       this.openLibrary();
 
       App.showToast(
-     wasLocked
-       ? '🎉 Đã gửi tài liệu (đang chờ Admin duyệt) & mở khóa Xem/Tải cho bạn!'
-       : '✅ Đã gửi tài liệu! Đề thi sẽ hiển thị công khai sau khi Admin duyệt.'
+        wasLocked
+          ? '🎉 Đã gửi tài liệu (đang chờ Admin duyệt) & mở khóa Xem/Tải cho bạn!'
+          : '✅ Đã gửi tài liệu! Đề thi sẽ hiển thị công khai sau khi Admin duyệt.'
       );
     } catch (err) {
       this.showUploadError(err.message || 'Gửi tài liệu thất bại, vui lòng thử lại.');
@@ -1964,7 +1994,6 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     }
   },
 
-  /* --- Gate Check + View & Download --- */
   requireUnlocked() {
     if (this.isUnlocked()) return true;
     App.showToast('🔒 Bạn cần gửi ít nhất 1 file tài liệu liên quan để mở khóa Xem & Tải!');
@@ -2026,9 +2055,7 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
   },
 
   downloadActivePreview() {
-    if (this.state.activePreviewDocId) {
-      this.downloadDoc(this.state.activePreviewDocId);
-    }
+    if (this.state.activePreviewDocId) this.downloadDoc(this.state.activePreviewDocId);
   },
 
   sendPreviewDocToAI() {
@@ -2037,8 +2064,7 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
     this.closePreviewModal();
     this.closeLibrary();
     App.setMode('direct');
-    const prompt = `Giải chi tiết từng bước đề thi sau giúp mình:\n\n${doc.content}`;
-    App.sendMessage(prompt);
+    App.sendMessage(`Giải chi tiết từng bước đề thi sau giúp mình:\n\n${doc.content}`);
   },
 
   async downloadDoc(docId) {
@@ -2078,19 +2104,92 @@ Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Tổng $20$ s
 };
 
 /* ============================================================
-   5. CLIENT-SIDE IMAGE PIPELINE
+   5. CLIENT-SIDE IMAGE PIPELINE (WEB WORKER + MAIN FALLBACK)
    ============================================================ */
 const ImagePipeline = {
-  process(file, filterMode = 'smart_ocr') {
+  worker: null,
+
+  getWorker() {
+    if (this.worker) return this.worker;
+    try {
+      const workerCode = `
+        self.onmessage = function(e) {
+          const { buffer, width, height, convertToGrayscale } = e.data;
+          const data = new Uint8ClampedArray(buffer);
+          const totalPixels = width * height;
+          const hist = new Uint32Array(256);
+          for (let i = 0; i < data.length; i += 4) {
+            const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) | 0;
+            hist[lum]++;
+          }
+          const lowCut = totalPixels * 0.015;
+          const highCut = totalPixels * 0.985;
+          let cum = 0, minLum = 0, maxLum = 255;
+          for (let i = 0; i < 256; i++) { cum += hist[i]; if (cum >= lowCut) { minLum = i; break; } }
+          cum = 0;
+          for (let i = 0; i < 256; i++) { cum += hist[i]; if (cum >= highCut) { maxLum = i; break; } }
+
+          const range = Math.max(30, maxLum - minLum);
+          const scale = 255 / range;
+          const stretched = new Uint8ClampedArray(data.length);
+
+          for (let i = 0; i < data.length; i += 4) {
+            if (convertToGrayscale) {
+              const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+              let v = (lum - minLum) * scale;
+              v = v > 175 ? Math.min(255, v * 1.06) : Math.max(0, v * 0.92);
+              stretched[i] = stretched[i + 1] = stretched[i + 2] = v;
+            } else {
+              stretched[i] = (data[i] - minLum) * scale;
+              stretched[i + 1] = (data[i + 1] - minLum) * scale;
+              stretched[i + 2] = (data[i + 2] - minLum) * scale;
+            }
+            stretched[i + 3] = 255;
+          }
+
+          const sharpAmount = 0.42;
+          const rowStride = width * 4;
+          for (let y = 1; y < height - 1; y++) {
+            for (let x = 1; x < width - 1; x++) {
+              const idx = y * rowStride + x * 4;
+              for (let c = 0; c < 3; c++) {
+                const center = stretched[idx + c];
+                const neighbors =
+                  stretched[idx - rowStride + c] +
+                  stretched[idx + rowStride + c] +
+                  stretched[idx - 4 + c] +
+                  stretched[idx + 4 + c];
+                data[idx + c] = center + sharpAmount * (4 * center - neighbors);
+              }
+            }
+          }
+          self.postMessage({ buffer: data.buffer }, [data.buffer]);
+        };
+      `;
+      const blob = new Blob([workerCode], { type: 'application/javascript' });
+      this.worker = new Worker(URL.createObjectURL(blob));
+      return this.worker;
+    } catch {
+      return null;
+    }
+  },
+
+  process(file, filterMode = 'smart_ocr', cropRect = null) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onerror = () => reject(new Error('Không thể đọc tệp ảnh.'));
       reader.onload = (e) => {
         const img = new Image();
         img.onerror = () => reject(new Error('Định dạng ảnh không hợp lệ.'));
-        img.onload = () => {
+        img.onload = async () => {
+          const sx = cropRect ? cropRect.x : 0;
+          const sy = cropRect ? cropRect.y : 0;
+          const sw = cropRect ? cropRect.w : img.width;
+          const sh = cropRect ? cropRect.h : img.height;
+
           const MAX_DIM = 1600;
-          let { width, height } = img;
+          let width = sw;
+          let height = sh;
           if (width > MAX_DIM || height > MAX_DIM) {
             const scale = MAX_DIM / Math.max(width, height);
             width = Math.round(width * scale);
@@ -2101,13 +2200,13 @@ const ImagePipeline = {
           canvas.width = width;
           canvas.height = height;
           const ctx = canvas.getContext('2d', { willReadFrequently: true });
-          ctx.drawImage(img, 0, 0, width, height);
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, width, height);
 
           if (filterMode === 'smart_ocr' || filterMode === 'bw_scan') {
-            this.applyPixelEnhancement(ctx, width, height, filterMode === 'bw_scan');
+            await this.enhanceAsync(ctx, width, height, filterMode === 'bw_scan');
           }
 
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
           resolve({
             file,
             width,
@@ -2123,29 +2222,45 @@ const ImagePipeline = {
     });
   },
 
-  applyPixelEnhancement(ctx, width, height, convertToGrayscale) {
+  enhanceAsync(ctx, width, height, convertToGrayscale) {
+    const imageData = ctx.getImageData(0, 0, width, height);
+    const worker = this.getWorker();
+
+    if (worker) {
+      return new Promise((resolve) => {
+        const buf = imageData.data.buffer.slice(0);
+        worker.onmessage = (ev) => {
+          const outData = new ImageData(new Uint8ClampedArray(ev.data.buffer), width, height);
+          ctx.putImageData(outData, 0, 0);
+          resolve();
+        };
+        worker.onerror = () => {
+          this.applyPixelEnhancementSync(ctx, width, height, convertToGrayscale);
+          resolve();
+        };
+        worker.postMessage({ buffer: buf, width, height, convertToGrayscale }, [buf]);
+      });
+    }
+
+    this.applyPixelEnhancementSync(ctx, width, height, convertToGrayscale);
+    return Promise.resolve();
+  },
+
+  applyPixelEnhancementSync(ctx, width, height, convertToGrayscale) {
     const imageData = ctx.getImageData(0, 0, width, height);
     const data = imageData.data;
     const totalPixels = width * height;
-
     const hist = new Uint32Array(256);
     for (let i = 0; i < data.length; i += 4) {
       const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) | 0;
       hist[lum]++;
     }
-
     const lowCut = totalPixels * 0.015;
     const highCut = totalPixels * 0.985;
     let cum = 0, minLum = 0, maxLum = 255;
-    for (let i = 0; i < 256; i++) {
-      cum += hist[i];
-      if (cum >= lowCut) { minLum = i; break; }
-    }
+    for (let i = 0; i < 256; i++) { cum += hist[i]; if (cum >= lowCut) { minLum = i; break; } }
     cum = 0;
-    for (let i = 0; i < 256; i++) {
-      cum += hist[i];
-      if (cum >= highCut) { maxLum = i; break; }
-    }
+    for (let i = 0; i < 256; i++) { cum += hist[i]; if (cum >= highCut) { maxLum = i; break; } }
 
     const range = Math.max(30, maxLum - minLum);
     const scale = 255 / range;
@@ -2182,6 +2297,152 @@ const ImagePipeline = {
       }
     }
     ctx.putImageData(imageData, 0, 0);
+  }
+};
+
+/* ============================================================
+   5.5. INTERACTIVE IMAGE CROPPER MODAL
+   ============================================================ */
+const CropperModal = {
+  img: null,
+  canvas: null,
+  ctx: null,
+  scale: 1,
+  isDragging: false,
+  startX: 0,
+  startY: 0,
+  rect: null, // { x, y, w, h } in canvas coordinates
+
+  open() {
+    const file = State.pendingImage?.file;
+    if (!file) return;
+
+    this.canvas = document.getElementById('cropperCanvas');
+    this.ctx = this.canvas.getContext('2d');
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const image = new Image();
+      image.onload = () => {
+        this.img = image;
+        const maxW = Math.min(window.innerWidth - 64, 720);
+        const maxH = Math.min(window.innerHeight * 0.62, 540);
+        this.scale = Math.min(1, maxW / image.width, maxH / image.height);
+        this.canvas.width = Math.round(image.width * this.scale);
+        this.canvas.height = Math.round(image.height * this.scale);
+        this.rect = { x: 0, y: 0, w: this.canvas.width, h: this.canvas.height };
+        this.bindEvents();
+        this.draw();
+        document.getElementById('imageCropperModal').classList.replace('hidden', 'flex');
+      };
+      image.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  },
+
+  close() {
+    document.getElementById('imageCropperModal').classList.replace('flex', 'hidden');
+  },
+
+  resetSelection() {
+    if (!this.canvas) return;
+    this.rect = { x: 0, y: 0, w: this.canvas.width, h: this.canvas.height };
+    this.draw();
+  },
+
+  getPointerPos(ev) {
+    const bounds = this.canvas.getBoundingClientRect();
+    const clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+    const clientY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+    return {
+      x: Math.max(0, Math.min(this.canvas.width, (clientX - bounds.left) * (this.canvas.width / bounds.width))),
+      y: Math.max(0, Math.min(this.canvas.height, (clientY - bounds.top) * (this.canvas.height / bounds.height)))
+    };
+  },
+
+  bindEvents() {
+    if (this.canvas.dataset.bound === '1') return;
+    this.canvas.dataset.bound = '1';
+
+    const onDown = (e) => {
+      e.preventDefault();
+      const pos = this.getPointerPos(e);
+      this.isDragging = true;
+      this.startX = pos.x;
+      this.startY = pos.y;
+      this.rect = { x: pos.x, y: pos.y, w: 0, h: 0 };
+      this.draw();
+    };
+
+    const onMove = (e) => {
+      if (!this.isDragging) return;
+      e.preventDefault();
+      const pos = this.getPointerPos(e);
+      this.rect = {
+        x: Math.min(this.startX, pos.x),
+        y: Math.min(this.startY, pos.y),
+        w: Math.abs(pos.x - this.startX),
+        h: Math.abs(pos.y - this.startY)
+      };
+      this.draw();
+    };
+
+    const onUp = () => {
+      this.isDragging = false;
+      if (!this.rect || this.rect.w < 12 || this.rect.h < 12) {
+        this.resetSelection();
+      }
+    };
+
+    this.canvas.addEventListener('mousedown', onDown);
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+
+    this.canvas.addEventListener('touchstart', onDown, { passive: false });
+    this.canvas.addEventListener('touchmove', onMove, { passive: false });
+    window.addEventListener('touchend', onUp);
+  },
+
+  draw() {
+    if (!this.ctx || !this.img) return;
+    const { ctx, canvas, img, rect } = this;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+    if (rect && rect.w > 0 && rect.h > 0) {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.52)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.drawImage(
+        img,
+        rect.x / this.scale,
+        rect.y / this.scale,
+        rect.w / this.scale,
+        rect.h / this.scale,
+        rect.x,
+        rect.y,
+        rect.w,
+        rect.h
+      );
+
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(rect.x, rect.y, rect.w, rect.h);
+    }
+  },
+
+  async applyCrop() {
+    const file = State.pendingImage?.file;
+    if (!file || !this.rect) return;
+    const cropOrig = {
+      x: Math.round(this.rect.x / this.scale),
+      y: Math.round(this.rect.y / this.scale),
+      w: Math.max(20, Math.round(this.rect.w / this.scale)),
+      h: Math.max(20, Math.round(this.rect.h / this.scale))
+    };
+    this.close();
+    await App.processMathImageFile(file, cropOrig);
+    App.showToast('✂️ Đã cắt vùng đề bài!');
   }
 };
 
@@ -2230,7 +2491,7 @@ const SilentVerifier = {
 };
 
 /* ============================================================
-   7. MARKDOWN + LATEX + MHCHEM + SANITIZED SVG RENDERER
+   7. MARKDOWN + LATEX + DOMPURIFY SVG + FUNCTION-PLOT RENDERER
    ============================================================ */
 const Renderer = {
   escapeHtml(str) {
@@ -2240,19 +2501,45 @@ const Renderer = {
   },
 
   sanitizeSvg(svgCode) {
+    if (window.DOMPurify?.sanitize) {
+      return window.DOMPurify.sanitize(svgCode, {
+        USE_PROFILES: { svg: true, svgFilters: true },
+        FORBID_TAGS: ['foreignObject', 'script', 'iframe', 'object', 'embed']
+      });
+    }
     return svgCode
       .replace(/<\x73cript[\s\S]*?>[\s\S]*?<\/\x73cript>/gi, '')
+      .replace(/<foreignObject[\s\S]*?>[\s\S]*?<\/foreignObject>/gi, '')
       .replace(/\son\w+="[^"]*"/gi, '')
       .replace(/\son\w+='[^']*'/gi, '');
   },
 
   parseMarkdown(rawText, msgIdx) {
     let text = SilentVerifier.cleanFinalOutput(rawText || '');
-    const svgPlaceholders = [];
+    const customBlocks = [];
 
+    // 1. Khối vẽ đồ thị hàm số chuẩn toán học (function-plot JSON)
+    text = text.replace(/```plot\s*([\s\S]*?)```/gi, (_, jsonRaw) => {
+      const plotId = `plot_${msgIdx}_${customBlocks.length}`;
+      State.plotStore[plotId] = jsonRaw.trim();
+      const cardHtml = `
+        <div class="my-4 rounded-2xl border overflow-hidden shadow-sm" style="border-color: var(--border-subtle); background-color: var(--bg-card);">
+          <div class="px-4 py-2.5 border-b flex items-center justify-between gap-2" style="border-color: var(--border-subtle); background-color: var(--bg-surface);">
+            <span class="text-xs font-semibold flex items-center gap-1.5"><span>📈</span> Đồ thị hàm số tương tác (Cuộn chuột để Zoom · Kéo để dịch chuyển)</span>
+            <button onclick="App.resetPlot('${plotId}')" class="px-2.5 py-1 rounded-full text-xs font-medium border transition-colors hover:bg-black/5 dark:hover:bg-white/10" style="border-color: var(--border-subtle);">🔄 Đặt lại góc nhìn</button>
+          </div>
+          <div id="${plotId}" data-plot-id="${plotId}" class="p-3 function-plot-box flex items-center justify-center overflow-x-auto" style="background-color: #ffffff; color: #111827;"></div>
+        </div>
+      `;
+      const token = `@@CUSTOM_BLOCK_${customBlocks.length}@@`;
+      customBlocks.push({ token, html: cardHtml });
+      return `\n\n${token}\n\n`;
+    });
+
+    // 2. Khối hình vẽ minh họa SVG (đã lọc qua DOMPurify)
     text = text.replace(/```svg\s*([\s\S]*?)```/gi, (_, svgCode) => {
       const cleanSvg = this.sanitizeSvg(svgCode.trim());
-      const svgId = `svg_${msgIdx}_${svgPlaceholders.length}`;
+      const svgId = `svg_${msgIdx}_${customBlocks.length}`;
       State.svgStore[svgId] = cleanSvg;
 
       const cardHtml = `
@@ -2269,11 +2556,12 @@ const Renderer = {
           </div>
         </div>
       `;
-      const token = `@@SVG_BLOCK_${svgPlaceholders.length}@@`;
-      svgPlaceholders.push({ token, html: cardHtml });
+      const token = `@@CUSTOM_BLOCK_${customBlocks.length}@@`;
+      customBlocks.push({ token, html: cardHtml });
       return `\n\n${token}\n\n`;
     });
 
+    // 3. Bảo vệ biểu thức toán LaTeX trước khi Marked parse
     const mathPlaceholders = [];
     const protectMath = (match) => {
       const token = `@@MATH_TOKEN_${mathPlaceholders.length}@@`;
@@ -2291,15 +2579,46 @@ const Renderer = {
     mathPlaceholders.forEach(({ token, content }) => {
       html = html.replace(token, () => content);
     });
-    svgPlaceholders.forEach(({ token, html: cardHtml }) => {
+    customBlocks.forEach(({ token, html: cardHtml }) => {
       html = html.replace(`<p>${token}</p>`, () => cardHtml).replace(token, () => cardHtml);
     });
 
     return html;
   },
 
+  renderPlots(container) {
+    if (typeof window.functionPlot !== 'function' || !container) return;
+    container.querySelectorAll('[data-plot-id]').forEach(el => {
+      const plotId = el.getAttribute('data-plot-id');
+      const rawJson = State.plotStore[plotId];
+      if (!rawJson) return;
+      try {
+        const cfg = JSON.parse(rawJson);
+        const fns = Array.isArray(cfg.data)
+          ? cfg.data
+          : [{ fn: String(cfg.fn || 'x^2'), color: '#dc2626', graphType: 'polyline' }];
+        const width = Math.min(520, Math.max(280, el.clientWidth - 24));
+        el.innerHTML = '';
+        window.functionPlot({
+          target: `#${plotId}`,
+          width,
+          height: Math.round(width * 0.68),
+          grid: true,
+          xAxis: { domain: Array.isArray(cfg.xDomain) ? cfg.xDomain : [-6, 6] },
+          yAxis: { domain: Array.isArray(cfg.yDomain) ? cfg.yDomain : [-6, 6] },
+          data: fns,
+          annotations: Array.isArray(cfg.annotations) ? cfg.annotations : []
+        });
+      } catch {
+        el.innerHTML = `<div class="text-xs text-red-600 p-3">Không thể hiển thị đồ thị cho biểu thức này.</div>`;
+      }
+    });
+  },
+
   renderMath(element) {
-    if (typeof renderMathInElement !== 'function' || !element) return;
+    if (!element) return;
+    this.renderPlots(element);
+    if (typeof renderMathInElement !== 'function') return;
     try {
       renderMathInElement(element, {
         delimiters: [
@@ -2315,14 +2634,14 @@ const Renderer = {
 };
 
 /* ============================================================
-   8. AI ENGINE
+   8. AI ENGINE (HỖ TRỢ REAL-TIME STREAMING + AUTO FALLBACK)
    ============================================================ */
 const GeminiEngine = {
   buildSystemInstruction(mode, hasImage, complexity) {
     if (complexity === 'low' && !hasImage && mode !== 'mcq' && mode !== 'hint') {
       return `Bạn là **HN Maths**, trợ lý AI chuyên Toán, Vật Lý, Hóa Học, Sinh Học. Luôn xưng "mình", gọi "bạn".
 - Kiểm tra ngầm thật kỹ phép tính, công thức và đơn vị trong suy nghĩ nội bộ (TUYỆT ĐỐI không in bước nháp hay mục kiểm chứng ra câu trả lời).
-- Chỉ xuất câu trả lời trực tiếp cuối cùng: giải thích rõ ràng, mạch lạc, đúng bản chất từng bước ngắn gọn không sai sót, không chỉ ném ra đáp án cụt lủn.
+- Chỉ xuất câu trả lời trực tiếp cuối cùng: giải thích rõ ràng, mạch lạc, đúng bản chất từng bước ngắn gọn không sai sót.
 - Dùng LaTeX ($...$, $$...$$, $\\ce{...}$). Không rào đón thừa.
 ${Config.FOUNDER_RULE}
 ${this.buildPersonalContext()}`;
@@ -2335,7 +2654,7 @@ Bạn là **HN Maths**, trợ lý AI chuyên sâu về **Toán học, Vật Lý,
 QUY TẮC CHÍNH XÁC & KIỂM CHỨNG NGẦM (BẮT BUỘC):
 1. Tự kiểm chứng chạy ngầm hoàn toàn:
 - Trước khi viết ra, tự rà soát thật kỹ toàn bộ điều kiện xác định, phép biến đổi đại số, quy đổi đơn vị SI, cân bằng phản ứng, bảo toàn và tính hợp lý của kết quả trong suy nghĩ nội bộ.
-- TUYỆT ĐỐI KHÔNG hiển thị bước nháp, không ghi tiêu đề "Kiểm chứng", không in mã Python hay thẻ meta như [PHAN_TICH], [PYTHON_CHECK]. Chỉ hiển thị duy nhất câu trả lời trực tiếp cuối cùng hoàn chỉnh và sạch đẹp.
+- TUYỆT ĐỐI KHÔNG hiển thị bước nháp, không ghi tiêu đề "Kiểm chứng", không in mã Python hay thẻ meta. Chỉ hiển thị duy nhất câu trả lời trực tiếp cuối cùng hoàn chỉnh và sạch đẹp.
 2. Trung thực tuyệt đối:
 - Không bịa công thức hay kết quả; nếu ảnh mờ hoặc thiếu dữ kiện thì nói rõ chỗ thiếu.
 - Khi người dùng đưa sẵn đáp án và hỏi "Đúng không?", tự giải độc lập từng bước trước rồi mới kết luận.
@@ -2351,18 +2670,25 @@ QUY TẮC CHÍNH XÁC & KIỂM CHỨNG NGẦM (BẮT BUỘC):
 ĐỌC ẢNH ĐỀ BÀI:
 - Đọc chính xác từng ký tự, chỉ số dưới, số mũ, dấu, công thức hóa học, sơ đồ mạch điện hoặc hình học. Chỗ mờ ghi rõ "[Mờ không đọc được]".` : '';
 
+    const plotGuideline = `
+QUY TẮC VẼ ĐỒ THỊ HÀM SỐ & HÌNH HỌC:
+- Nếu bài toán yêu cầu vẽ đồ thị hàm số $y = f(x)$ (ví dụ bậc 2, bậc 3, trùng phương, phân thức, lượng giác), hãy xuất khối JSON chuẩn sau để hệ thống vẽ đồ thị tương tác chính xác:
+  \`\`\`plot
+  {"fn": "x^3 - 3*x^2 + 2", "xDomain": [-2, 4], "yDomain": [-4, 4]}
+  \`\`\`
+  (Cú pháp biểu thức JavaScript toán học: \`x^2\`, \`sin(x)\`, \`cos(x)\`, \`sqrt(x)\`, \`exp(x)\`, \`log(x)\`, phép nhân phải ghi rõ dấu \`*\` như \`3*x^2\`).
+- Nếu bài toán là hình học phẳng, sơ đồ mạch điện hoặc sơ đồ lai sinh học, hãy vẽ bằng khối \`\`\`svg ... \`\`\` (\`viewBox="0 0 420 300"\`, nền sáng, nét rõ, đầy đủ nhãn).`;
+
     const modeDirectives = {
       auto: `
 CHẾ ĐỘ TỰ ĐỘNG (MẶC ĐỊNH):
 - Giải bài một cách **kỹ lưỡng, chặt chẽ từng bước** để không xảy ra sai sót.
-- KHÔNG chỉ đưa ra đáp án cụt lủn (chỉ xuất kiểu chốt đáp án ngắn gọn khi người dùng chuyển sang chế độ Trắc nghiệm).
-- Nếu đề bài là câu hỏi ngắn/cơ bản: trình bày gọn, đi thẳng vào phương pháp và các bước tính rõ ràng để người dùng hiểu ngay mà không dài dòng.
-- Nếu đề bài yêu cầu vẽ hình/đồ thị: có thể kèm thêm khối \`\`\`svg ... \`\`\` trực quan.`,
+- KHÔNG chỉ đưa ra đáp án cụt lủn.
+- Nếu đề bài yêu cầu vẽ đồ thị hoặc hình học, áp dụng quy tắc vẽ minh họa bên dưới.`,
 
       direct: `
 CHẾ ĐỘ GIẢI KỸ LƯỠNG TỪNG BƯỚC:
-- Phân tích đầy đủ dữ kiện, điều kiện xác định / quy đổi đơn vị SI, lập luận và biến đổi chi tiết từng bước rõ ràng, không nhảy bước, không để sai sót.
-- Tập trung hoàn toàn vào lời giải tường minh từng bước, tuyệt đối không chỉ đưa ra đáp án ngắn gọn.`,
+- Phân tích đầy đủ dữ kiện, điều kiện xác định / quy đổi đơn vị SI, lập luận và biến đổi chi tiết từng bước rõ ràng, không nhảy bước, không để sai sót.`,
 
       mcq: `
 CHẾ ĐỘ TRẮC NGHIỆM (CHỈ CHẾ ĐỘ NÀY MỚI CHỐT ĐÁP ÁN NHANH):
@@ -2378,11 +2704,11 @@ CHẾ ĐỘ GỢI Ý CÁCH GIẢI (TỰ HỌC):
 
       draw: `
 CHẾ ĐỘ VẼ HÌNH & GIẢI KỸ LƯỠNG:
-- TRƯỚC TIÊN vẽ hình minh họa chuẩn bằng SVG trong khối \`\`\`svg ... \`\`\` (\`viewBox="0 0 420 300"\`, nền sáng, nét rõ, đầy đủ nhãn điểm/góc vuông/trục/mạch điện).
-- SAU ĐÓ trình bày lời giải chi tiết từng bước gắn chặt với hình vẽ, không để sai sót.`
+- TRƯỚC TIÊN vẽ đồ thị (bằng \`\`\`plot ... \`\`\`) hoặc hình minh họa (bằng \`\`\`svg ... \`\`\`) thật chuẩn xác.
+- SAU ĐÓ trình bày lời giải chi tiết từng bước gắn chặt với hình vẽ.`
     };
 
-    return `${coreRules}\n${Config.FOUNDER_RULE}\n${this.buildPersonalContext()}\n${visionDirective}\n${modeDirectives[mode] || modeDirectives.auto}`;
+    return `${coreRules}\n${Config.FOUNDER_RULE}\n${this.buildPersonalContext()}\n${visionDirective}\n${plotGuideline}\n${modeDirectives[mode] || modeDirectives.auto}`;
   },
 
   buildPersonalContext() {
@@ -2398,7 +2724,15 @@ CHẾ ĐỘ VẼ HÌNH & GIẢI KỸ LƯỠNG:
     return out;
   },
 
-  async callModel(modelName, contents, systemInstruction, mode, complexity, signal, allowThinking = true) {
+  extractTextFromCandidate(data) {
+    const parts = data?.candidates?.[0]?.content?.parts || [];
+    return parts
+      .filter(p => !p.thought && typeof p.text === 'string')
+      .map(p => p.text)
+      .join('');
+  },
+
+  async callModelStream(modelName, contents, systemInstruction, mode, complexity, signal, onChunk, allowThinking = true) {
     const generationConfig = {
       temperature: mode === 'mcq' ? 0.1 : (mode === 'hint' ? 0.35 : 0.18),
       topP: 0.9
@@ -2412,6 +2746,7 @@ CHẾ ĐỘ VẼ HÌNH & GIẢI KỸ LƯỠNG:
 
     const payload = {
       model: modelName,
+      stream: true,
       contents,
       systemInstruction: { parts: [{ text: systemInstruction }] },
       generationConfig
@@ -2433,20 +2768,53 @@ CHẾ ĐỘ VẼ HÌNH & GIẢI KỸ LƯỠNG:
       throw err;
     }
 
-    const data = await res.json();
-    const parts = data?.candidates?.[0]?.content?.parts || [];
-    const rawAnswer = parts
-      .filter(p => !p.thought && typeof p.text === 'string')
-      .map(p => p.text)
-      .join('\n')
-      .trim();
+    const contentType = res.headers.get('content-type') || '';
 
+    // Nếu backend trả về SSE Stream (text/event-stream) -> Đọc từng chunk mượt mà
+    if (contentType.includes('text/event-stream') && res.body) {
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder('utf-8');
+      let buffer = '';
+      let accumulated = '';
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop() || '';
+
+        for (const line of lines) {
+          const trimmed = line.trim();
+          if (!trimmed.startsWith('data:')) continue;
+          const jsonStr = trimmed.slice(5).trim();
+          if (!jsonStr || jsonStr === '[DONE]') continue;
+          try {
+            const parsed = JSON.parse(jsonStr);
+            const delta = this.extractTextFromCandidate(parsed);
+            if (delta) {
+              accumulated += delta;
+              if (onChunk) onChunk(SilentVerifier.cleanFinalOutput(accumulated));
+            }
+          } catch {}
+        }
+      }
+
+      const finalClean = SilentVerifier.cleanFinalOutput(accumulated);
+      if (!finalClean) throw new Error('EMPTY_RESPONSE');
+      return finalClean;
+    }
+
+    // Fallback: Nếu backend trả về JSON thông thường -> Hiển thị ngay + hiệu ứng gõ mượt
+    const data = await res.json();
+    const rawAnswer = this.extractTextFromCandidate(data).trim();
     const cleanedAnswer = SilentVerifier.cleanFinalOutput(rawAnswer);
     if (!cleanedAnswer) throw new Error('EMPTY_RESPONSE');
+    if (onChunk) onChunk(cleanedAnswer);
     return cleanedAnswer;
   },
 
-  async generate(contents, systemInstruction, mode, complexity, signal) {
+  async generate(contents, systemInstruction, mode, complexity, signal, onChunk) {
     const candidateModels = complexity === 'low'
       ? [Config.FAST_MODEL, 'gemini-3.5-flash', Config.DEFAULT_MODEL]
       : [Config.DEFAULT_MODEL, ...Config.FALLBACK_MODELS];
@@ -2457,14 +2825,14 @@ CHẾ ĐỘ VẼ HÌNH & GIẢI KỸ LƯỠNG:
     for (const model of uniqueModels) {
       if (signal?.aborted) throw new Error('ABORTED');
       try {
-        return await this.callModel(model, contents, systemInstruction, mode, complexity, signal, true);
+        return await this.callModelStream(model, contents, systemInstruction, mode, complexity, signal, onChunk, true);
       } catch (err) {
         if (err.name === 'AbortError' || err.message === 'ABORTED') throw new Error('ABORTED');
         if (err.code === 'SERVER_MISSING_API_KEY') throw err;
 
         if (err.status === 400) {
           try {
-            return await this.callModel(model, contents, systemInstruction, mode, complexity, signal, false);
+            return await this.callModelStream(model, contents, systemInstruction, mode, complexity, signal, onChunk, false);
           } catch (retryErr) {
             lastError = retryErr;
             continue;
@@ -2483,10 +2851,12 @@ CHẾ ĐỘ VẼ HÌNH & GIẢI KỸ LƯỠNG:
    9. MAIN APPLICATION CONTROLLER
    ============================================================ */
 const App = {
-  init() {
+  streamRenderPending: false,
+
+  async init() {
     this.initTheme();
     SnowEffect.init();
-    Storage.loadChats();
+    await Storage.loadChats();
     DocLibrary.init();
     this.setupDragAndDrop();
     this.setupPasteHandler();
@@ -2535,8 +2905,8 @@ const App = {
     const who = userName ? ` ${userName}` : ' bạn';
     const greetings = [
       `Xin chào${who}! Mình là HN Maths — hôm nay mình cùng giải Toán · Lý · Hóa · Sinh nhé! 👋✨`,
-      `Chào${who}! Giáng sinh an lành 🎄 Có bài nào khó cứ gửi ảnh hoặc gõ xuống đây cho mình nha!`,
-      `Hé lô${who}! Sẵn sàng phân tích siêu tốc và giải kỹ từng bước cùng bạn rồi đây! 🚀`
+      `Chào${who}! Có bài nào khó cứ chụp ảnh, khoanh vùng câu hỏi rồi gửi cho mình nha! ✂️📸`,
+      `Hé lô${who}! Sẵn sàng phân tích siêu tốc và vẽ đồ thị tương tác cùng bạn rồi đây! 🚀📈`
     ];
     const msg = greetings[State.greetIndex % greetings.length];
     State.greetIndex++;
@@ -2557,6 +2927,20 @@ const App = {
     } else {
       this.showToast(msg);
     }
+  },
+
+  insertSymbol(snippet, cursorOffset) {
+    const input = document.getElementById('promptInput');
+    if (!input) return;
+    const start = input.selectionStart ?? input.value.length;
+    const end = input.selectionEnd ?? input.value.length;
+    const before = input.value.slice(0, start);
+    const after = input.value.slice(end);
+    input.value = before + snippet + after;
+    const nextPos = start + (typeof cursorOffset === 'number' ? cursorOffset : snippet.length);
+    input.focus();
+    input.setSelectionRange(nextPos, nextPos);
+    this.autoResizeTextarea(input);
   },
 
   setMode(mode) {
@@ -2613,10 +2997,10 @@ const App = {
   reprocessPendingImage() {
     if (State.pendingImage.file) this.processMathImageFile(State.pendingImage.file);
   },
-  async processMathImageFile(file) {
+  async processMathImageFile(file, cropRect = null) {
     try {
       const filterMode = document.getElementById('cvFilterSelect')?.value || 'smart_ocr';
-      const result = await ImagePipeline.process(file, filterMode);
+      const result = await ImagePipeline.process(file, filterMode, cropRect);
       State.pendingImage = result;
       document.getElementById('imagePreviewThumb').src = result.dataUrl;
       document.getElementById('imageInfoText').textContent = `${result.width}×${result.height}px • Sẵn sàng phân tích`;
@@ -2673,6 +3057,22 @@ const App = {
     if (State.isGenerating) this.stopGeneration();
     else this.sendMessage();
   },
+
+  scheduleStreamRender(msgIndex) {
+    if (this.streamRenderPending) return;
+    this.streamRenderPending = true;
+    requestAnimationFrame(() => {
+      this.streamRenderPending = false;
+      const activeChat = State.chats.find(c => c.id === State.activeChatId);
+      const msg = activeChat?.messages?.[msgIndex];
+      const targetEl = document.getElementById(`streamMsgContent_${msgIndex}`);
+      if (msg && targetEl) {
+        targetEl.innerHTML = Renderer.parseMarkdown(msg.text, msgIndex);
+        this.scheduleScrollToBottom();
+      }
+    });
+  },
+
   async sendMessage(overrideText = null) {
     if (State.isGenerating) return;
     const input = document.getElementById('promptInput');
@@ -2732,18 +3132,47 @@ const App = {
       return { role: m.role === 'user' ? 'user' : 'model', parts };
     });
 
+    let streamMsgIndex = -1;
+
     try {
       const sysInst = GeminiEngine.buildSystemInstruction(msgMode, hasImage, complexity);
-      const aiText = await GeminiEngine.generate(apiContents, sysInst, msgMode, complexity, State.abortController.signal);
-      activeChat.messages.push({ role: 'model', text: aiText, mode: msgMode });
+      const aiText = await GeminiEngine.generate(
+        apiContents,
+        sysInst,
+        msgMode,
+        complexity,
+        State.abortController.signal,
+        (partialText) => {
+          if (streamMsgIndex === -1) {
+            activeChat.messages.push({ role: 'model', text: partialText, mode: msgMode, isStreaming: true });
+            streamMsgIndex = activeChat.messages.length - 1;
+            this.renderCurrentChat(false);
+          } else {
+            activeChat.messages[streamMsgIndex].text = partialText;
+            this.scheduleStreamRender(streamMsgIndex);
+          }
+        }
+      );
+
+      if (streamMsgIndex === -1) {
+        activeChat.messages.push({ role: 'model', text: aiText, mode: msgMode });
+      } else {
+        activeChat.messages[streamMsgIndex].text = aiText;
+        delete activeChat.messages[streamMsgIndex].isStreaming;
+      }
     } catch (err) {
+      if (streamMsgIndex !== -1) {
+        delete activeChat.messages[streamMsgIndex].isStreaming;
+      }
       if (err.message === 'ABORTED') {
-        activeChat.messages.push({
-          role: 'model',
-          text: '*Đã dừng tạo phản hồi theo yêu cầu của bạn.*',
-          mode: msgMode,
-          isError: true
-        });
+        if (streamMsgIndex === -1) {
+          activeChat.messages.push({
+            role: 'model',
+            text: '*Đã dừng tạo phản hồi theo yêu cầu của bạn.*',
+            mode: msgMode,
+            isError: true
+          });
+        }
       } else {
         activeChat.messages.push({
           role: 'model',
@@ -2755,7 +3184,7 @@ const App = {
     } finally {
       State.abortController = null;
       this.setGeneratingUI(false);
-      Storage.saveChats();
+      await Storage.saveChats();
       this.renderCurrentChat(false);
     }
   },
@@ -2817,8 +3246,10 @@ const App = {
       }
 
       const isLast = idx === activeChat.messages.length - 1;
-      const showNextHint = isLast && msg.mode === 'hint' && !msg.isError && !showTyping;
-      const showFullExplainFromMcq = isLast && msg.mode === 'mcq' && !msg.isError && !showTyping;
+      const isFinished = isLast && !msg.isStreaming && !msg.isError && !showTyping;
+      const showNextHint = isFinished && msg.mode === 'hint';
+      const showFullExplainFromMcq = isFinished && msg.mode === 'mcq';
+      const showSmartFollowUps = isFinished && ['auto', 'direct', 'draw'].includes(msg.mode || 'auto');
       const modeBadge = Config.MODE_META[msg.mode || 'auto']?.label || Config.MODE_META.auto.label;
 
       return `
@@ -2833,7 +3264,8 @@ const App = {
               <span class="text-xs font-semibold">HN Maths</span>
               <span class="text-[11px] px-2 py-0.5 rounded-full" style="background-color: var(--bg-surface); color: var(--text-muted);">${modeBadge}</span>
             </div>
-            <div class="prose-math">${Renderer.parseMarkdown(msg.text, idx)}</div>
+            <div id="streamMsgContent_${idx}" class="prose-math ${msg.isStreaming ? 'streaming-cursor' : ''}">${Renderer.parseMarkdown(msg.text, idx)}</div>
+            ${!msg.isStreaming ? `
             <div class="flex flex-wrap items-center gap-2 mt-3">
               <button onclick="App.copyMessageText(${idx})" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border transition-colors hover:bg-black/5 dark:hover:bg-white/5" style="border-color: var(--border-subtle); color: var(--text-secondary);">
                 <span>📋</span><span>Sao chép</span>
@@ -2846,7 +3278,17 @@ const App = {
               <button onclick="App.expandMcqToFullSolution()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all hover:opacity-90" style="background-color: var(--accent-soft); color: var(--accent-text);">
                 <span>⚡</span><span>Xem giải chi tiết từng bước</span>
               </button>` : ''}
-            </div>
+              ${showSmartFollowUps ? `
+              <button onclick="App.sendMessage('Ra cho mình 1 bài tập tương tự (chưa kèm lời giải ngay) để mình tự luyện tập nhé!')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs border transition-colors hover:opacity-90" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">
+                <span>🔄</span><span>Ra bài tương tự</span>
+              </button>
+              <button onclick="App.sendMessage('Giải thích chậm và chi tiết hơn từng bước biến đổi ở trên giúp mình.')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs border transition-colors hover:opacity-90" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">
+                <span>🔍</span><span>Giải thích kỹ hơn</span>
+              </button>
+              <button onclick="App.sendMessage('Thử giải bài trên bằng một phương pháp khác để đối chiếu kết quả nhé.')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs border transition-colors hover:opacity-90" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">
+                <span>⚖️</span><span>Cách giải khác</span>
+              </button>` : ''}
+            </div>` : ''}
           </div>
         </div>`;
     }).join('');
@@ -2876,6 +3318,11 @@ const App = {
     list.innerHTML = html;
     Renderer.renderMath(list);
     this.scheduleScrollToBottom();
+  },
+
+  resetPlot(plotId) {
+    const el = document.getElementById(plotId);
+    if (el) Renderer.renderPlots(el.parentElement);
   },
 
   expandMcqToFullSolution() {
@@ -2981,7 +3428,7 @@ const App = {
     Memory.clear();
     this.renderKnowledge();
   },
-  handleTeachCommand(rawText, content, fromInput) {
+  async handleTeachCommand(rawText, content, fromInput) {
     if (!State.activeChatId) {
       const c = { id: 'chat_' + Date.now(), title: rawText.slice(0, 42), createdAt: Date.now(), messages: [] };
       State.chats.unshift(c);
@@ -2999,7 +3446,7 @@ const App = {
       input.value = '';
       this.autoResizeTextarea(input);
     }
-    Storage.saveChats();
+    await Storage.saveChats();
     this.renderSidebarHistory();
     this.renderCurrentChat(false);
     this.updateUserUI();
