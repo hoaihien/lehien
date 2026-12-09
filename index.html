@@ -805,79 +805,6 @@
   <footer class="px-4 sm:px-6 pb-3 pt-1.5 shrink-0">
     <div class="max-w-3xl mx-auto w-full">
 
-      <!-- Santa Sleigh Pulling Gifts Loading Bar (hiện khi đang chờ AI trả lời xong) -->
-      <div id="santaLoadingBar" class="hidden mb-2.5 rounded-2xl p-2.5 backdrop-blur-md santa-loading-wrap">
-        <div class="flex items-center justify-between gap-2 mb-1.5 px-1">
-          <div class="flex items-center gap-1.5 min-w-0">
-            <span class="text-sm shrink-0">🎅</span>
-            <span id="santaLoadingText" class="text-xs font-semibold truncate" style="color: var(--text-primary);">Ông già Noel đang xuất phát...</span>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <span id="santaProgressPercent" class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-300">0%</span>
-            <button type="button" onclick="App.stopGeneration()" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border hover:opacity-85 transition-opacity" style="background-color: var(--bg-card); border-color: var(--border-subtle); color: var(--accent);">⏹ Dừng</button>
-          </div>
-        </div>
-        <div class="santa-track" aria-label="Tiến độ giải bài">
-          <div class="santa-track-stars"></div>
-          <div id="santaTrackFill" class="santa-track-progress"></div>
-          <div id="santaSleighRunner" class="santa-sleigh-runner">
-            <svg class="santa-sleigh-svg" viewBox="0 0 165 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <!-- Sparkle trail -->
-              <circle cx="8" cy="20" r="1.5" fill="#fde047" opacity="0.85"/>
-              <circle cx="16" cy="14" r="1.2" fill="#fef08a" opacity="0.7"/>
-              <circle cx="22" cy="23" r="1.4" fill="#fbbf24" opacity="0.8"/>
-              <!-- Sleigh runner -->
-              <path d="M26 30 H76 Q83 30 85 24" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/>
-              <line x1="36" y1="25" x2="34" y2="30" stroke="#facc15" stroke-width="1.8"/>
-              <line x1="65" y1="25" x2="67" y2="30" stroke="#facc15" stroke-width="1.8"/>
-              <!-- Gift boxes in sleigh -->
-              <rect x="30" y="12" width="11" height="10" rx="1.5" fill="#22c55e"/>
-              <rect x="34.5" y="12" width="2" height="10" fill="#fde047"/>
-              <rect x="30" y="16" width="11" height="2" fill="#fde047"/>
-              <rect x="42" y="10" width="10" height="12" rx="1.5" fill="#3b82f6"/>
-              <rect x="46" y="10" width="2" height="12" fill="#ffffff"/>
-              <rect x="37" y="6" width="8" height="7" rx="1.2" fill="#f59e0b"/>
-              <rect x="40.2" y="6" width="1.6" height="7" fill="#dc2626"/>
-              <!-- Santa Claus -->
-              <circle cx="62" cy="12" r="4.2" fill="#fde6d2"/>
-              <path d="M58 13 Q62 18 66 13 Z" fill="#ffffff"/>
-              <path d="M57.5 10 Q62 3 67 10 Z" fill="#dc2626"/>
-              <circle cx="57" cy="8.5" r="1.6" fill="#ffffff"/>
-              <rect x="57.5" y="9.2" width="9" height="1.8" rx="0.9" fill="#ffffff"/>
-              <path d="M55 23 C55 16, 69 16, 69 23 Z" fill="#dc2626"/>
-              <!-- Sleigh body -->
-              <path d="M26 19 C28 26, 35 27, 72 27 C76 27, 79 23, 80 18 L69 20 C67 23, 56 23, 53 20 L26 19 Z" fill="#dc2626" stroke="#facc15" stroke-width="1.2"/>
-              <!-- Reins -->
-              <path d="M77 20 Q96 22 115 17" stroke="#fde047" stroke-width="1.1" stroke-dasharray="2 1"/>
-              <!-- Reindeer 1 (back) -->
-              <g transform="translate(96, 10)">
-                <ellipse cx="12" cy="12" rx="8" ry="4.2" fill="#92400e"/>
-                <path d="M17 10 L21 5 L25 6 L23 10 Z" fill="#b45309"/>
-                <path d="M21 5 L20 1 M21 3 L23 2" stroke="#fde68a" stroke-width="1.1" stroke-linecap="round"/>
-                <line x1="7" y1="15" x2="4" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="11" y1="15" x2="10" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="15" y1="15" x2="17" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="18" y1="15" x2="21" y2="20" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
-                <circle cx="25.2" cy="6.6" r="1.2" fill="#1e293b"/>
-              </g>
-              <!-- Reindeer 2 (Rudolph lead) -->
-              <g transform="translate(126, 9)">
-                <ellipse cx="12" cy="12" rx="8.2" ry="4.4" fill="#a16207"/>
-                <path d="M17 10 L22 4.5 L26.5 6 L23.5 10.5 Z" fill="#b45309"/>
-                <path d="M22 4.5 L21 0.5 M22 2.5 L24.5 1.5" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/>
-                <line x1="7" y1="15" x2="4" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="11" y1="15" x2="10" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="16" y1="15" x2="18" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="19" y1="14.5" x2="23" y2="19.5" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
-                <!-- Glowing red Rudolph nose -->
-                <circle cx="26.8" cy="6.4" r="1.9" fill="#ef4444"/>
-                <circle cx="26.8" cy="6.4" r="3.4" fill="#ef4444" opacity="0.35"/>
-              </g>
-            </svg>
-          </div>
-        </div>
-      </div>
-
       <!-- Mode Selector -->
       <div class="flex items-center gap-2 mb-2 overflow-x-auto no-scrollbar pb-0.5">
         <button id="mode-auto" onclick="App.setMode('auto')" class="mode-pill active px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Tự động phân tích độ phức tạp: trả lời nhanh câu đơn giản, giải kỹ lưỡng bài chuyên sâu">
@@ -4003,11 +3930,96 @@ const App = {
     this.showToast('Đã xóa cuộc trò chuyện.');
   },
   santaProgress: 0,
+  santaLabel: 'Ông già Noel đang nhận đề & xuất phát...',
   santaTimer: null,
+  santaStartTime: 0,
+
+  getSantaTrackerHtml() {
+    const pct = Math.max(0, Math.min(100, Math.round(this.santaProgress)));
+    const leftPct = (pct * 0.82).toFixed(1);
+    const labelSafe = Renderer.escapeHtml(this.santaLabel || 'Ông già Noel đang giải bài...');
+    return `<!-- Santa Sleigh Pulling Gifts Loading Bar (hiện khi đang chờ AI trả lời xong) -->
+      <div id="santaLoadingBar" class="mb-2.5 rounded-2xl p-2.5 backdrop-blur-md santa-loading-wrap">
+        <div class="flex items-center justify-between gap-2 mb-1.5 px-1">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-sm shrink-0">🎅</span>
+            <span id="santaLoadingText" class="text-xs font-semibold truncate" style="color: var(--text-primary);">Ông già Noel đang xuất phát...</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="santaProgressPercent" class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-300">0%</span>
+            <button type="button" onclick="App.stopGeneration()" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border hover:opacity-85 transition-opacity" style="background-color: var(--bg-card); border-color: var(--border-subtle); color: var(--accent);">⏹ Dừng</button>
+          </div>
+        </div>
+        <div class="santa-track" aria-label="Tiến độ giải bài">
+          <div class="santa-track-stars"></div>
+          <div id="santaTrackFill" class="santa-track-progress"></div>
+          <div id="santaSleighRunner" class="santa-sleigh-runner">
+            <svg class="santa-sleigh-svg" viewBox="0 0 165 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Sparkle trail -->
+              <circle cx="8" cy="20" r="1.5" fill="#fde047" opacity="0.85"/>
+              <circle cx="16" cy="14" r="1.2" fill="#fef08a" opacity="0.7"/>
+              <circle cx="22" cy="23" r="1.4" fill="#fbbf24" opacity="0.8"/>
+              <!-- Sleigh runner -->
+              <path d="M26 30 H76 Q83 30 85 24" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="36" y1="25" x2="34" y2="30" stroke="#facc15" stroke-width="1.8"/>
+              <line x1="65" y1="25" x2="67" y2="30" stroke="#facc15" stroke-width="1.8"/>
+              <!-- Gift boxes in sleigh -->
+              <rect x="30" y="12" width="11" height="10" rx="1.5" fill="#22c55e"/>
+              <rect x="34.5" y="12" width="2" height="10" fill="#fde047"/>
+              <rect x="30" y="16" width="11" height="2" fill="#fde047"/>
+              <rect x="42" y="10" width="10" height="12" rx="1.5" fill="#3b82f6"/>
+              <rect x="46" y="10" width="2" height="12" fill="#ffffff"/>
+              <rect x="37" y="6" width="8" height="7" rx="1.2" fill="#f59e0b"/>
+              <rect x="40.2" y="6" width="1.6" height="7" fill="#dc2626"/>
+              <!-- Santa Claus -->
+              <circle cx="62" cy="12" r="4.2" fill="#fde6d2"/>
+              <path d="M58 13 Q62 18 66 13 Z" fill="#ffffff"/>
+              <path d="M57.5 10 Q62 3 67 10 Z" fill="#dc2626"/>
+              <circle cx="57" cy="8.5" r="1.6" fill="#ffffff"/>
+              <rect x="57.5" y="9.2" width="9" height="1.8" rx="0.9" fill="#ffffff"/>
+              <path d="M55 23 C55 16, 69 16, 69 23 Z" fill="#dc2626"/>
+              <!-- Sleigh body -->
+              <path d="M26 19 C28 26, 35 27, 72 27 C76 27, 79 23, 80 18 L69 20 C67 23, 56 23, 53 20 L26 19 Z" fill="#dc2626" stroke="#facc15" stroke-width="1.2"/>
+              <!-- Reins -->
+              <path d="M77 20 Q96 22 115 17" stroke="#fde047" stroke-width="1.1" stroke-dasharray="2 1"/>
+              <!-- Reindeer 1 (back) -->
+              <g transform="translate(96, 10)">
+                <ellipse cx="12" cy="12" rx="8" ry="4.2" fill="#92400e"/>
+                <path d="M17 10 L21 5 L25 6 L23 10 Z" fill="#b45309"/>
+                <path d="M21 5 L20 1 M21 3 L23 2" stroke="#fde68a" stroke-width="1.1" stroke-linecap="round"/>
+                <line x1="7" y1="15" x2="4" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="11" y1="15" x2="10" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="15" y1="15" x2="17" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="18" y1="15" x2="21" y2="20" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="25.2" cy="6.6" r="1.2" fill="#1e293b"/>
+              </g>
+              <!-- Reindeer 2 (Rudolph lead) -->
+              <g transform="translate(126, 9)">
+                <ellipse cx="12" cy="12" rx="8.2" ry="4.4" fill="#a16207"/>
+                <path d="M17 10 L22 4.5 L26.5 6 L23.5 10.5 Z" fill="#b45309"/>
+                <path d="M22 4.5 L21 0.5 M22 2.5 L24.5 1.5" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/>
+                <line x1="7" y1="15" x2="4" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="11" y1="15" x2="10" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="16" y1="15" x2="18" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="19" y1="14.5" x2="23" y2="19.5" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                <!-- Glowing red Rudolph nose -->
+                <circle cx="26.8" cy="6.4" r="1.9" fill="#ef4444"/>
+                <circle cx="26.8" cy="6.4" r="3.4" fill="#ef4444" opacity="0.35"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>`
+      .replace('id="santaLoadingText" class="text-xs font-semibold truncate" style="color: var(--text-primary);">Ông già Noel đang xuất phát...', `id="santaLoadingText" class="text-xs font-semibold truncate" style="color: var(--text-primary);">${labelSafe}`)
+      .replace('id="santaProgressPercent" class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-300">0%', `id="santaProgressPercent" class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-300">${pct}%`)
+      .replace('id="santaTrackFill" class="santa-track-progress"', `id="santaTrackFill" class="santa-track-progress" style="width: ${pct}%;"`)
+      .replace('id="santaSleighRunner" class="santa-sleigh-runner"', `id="santaSleighRunner" class="santa-sleigh-runner" style="left: ${leftPct}%;"`);
+  },
 
   updateSantaProgress(pct, label = null) {
     const clamped = Math.max(0, Math.min(100, Math.round(pct)));
     this.santaProgress = clamped;
+    if (label) this.santaLabel = label;
 
     const runner = document.getElementById('santaSleighRunner');
     const fill = document.getElementById('santaTrackFill');
@@ -4026,27 +4038,28 @@ const App = {
     document.getElementById('stopIcon').classList.toggle('hidden', !active);
     document.getElementById('sendBtn').title = active ? 'Dừng tạo câu trả lời' : 'Gửi bài';
 
-    const santaBar = document.getElementById('santaLoadingBar');
-    if (!santaBar) return;
-
     clearInterval(this.santaTimer);
 
     if (active) {
-      santaBar.classList.remove('hidden');
-      this.updateSantaProgress(4, statusLabel || 'Ông già Noel đang nhận đề & xuất phát...');
+      this.santaStartTime = performance.now();
+      this.santaProgress = 5;
+      this.santaLabel = statusLabel || 'Ông già Noel đang nhận đề & xuất phát...';
       this.santaTimer = setInterval(() => {
-        if (this.santaProgress < 28) {
-          this.updateSantaProgress(this.santaProgress + 3);
+        if (!State.isGenerating) return;
+        const elapsedSec = (performance.now() - this.santaStartTime) / 1000;
+        // Tiến tiệm cận mượt từ 5% -> 99% theo thời gian thực, không bao giờ khựng ở 28%
+        const timeTarget = Math.min(99, Math.round(5 + 94 * (1 - Math.exp(-elapsedSec / 2.2))));
+        if (timeTarget > this.santaProgress) {
+          const dynamicLabel = timeTarget < 45
+            ? 'Ông già Noel đang phân tích đề bài...'
+            : timeTarget < 85
+              ? `Ông già Noel đang tăng tốc giải bài (${timeTarget}%)... 🎁`
+              : `Sắp hoàn tất lời giải (${timeTarget}%)... ✨`;
+          this.updateSantaProgress(timeTarget, dynamicLabel);
         }
-      }, 180);
+      }, 120);
     } else {
       this.updateSantaProgress(100, '🎁 Đã giao xong lời giải!');
-      setTimeout(() => {
-        if (!State.isGenerating) {
-          santaBar.classList.add('hidden');
-          this.updateSantaProgress(0);
-        }
-      }, 450);
     }
   },
   stopGeneration() {
@@ -4146,9 +4159,10 @@ const App = {
         complexity,
         State.abortController.signal,
         (partialText) => {
-          const expectedLen = msgMode === 'mcq' ? 280 : (complexity === 'low' ? 450 : 1400);
-          const streamPct = Math.min(96, 30 + Math.round((partialText.length / expectedLen) * 66));
-          this.updateSantaProgress(streamPct, `Ông già Noel đang giải & giao quà (${streamPct}%)... 🎁`);
+          const expectedLen = msgMode === 'mcq' ? 260 : (complexity === 'low' ? 420 : 1200);
+          const charRatio = Math.min(1, partialText.length / expectedLen);
+          const streamPct = Math.min(99, Math.max(this.santaProgress, Math.round(25 + charRatio * 74)));
+          this.updateSantaProgress(streamPct, `Ông già Noel đang viết lời giải (${streamPct}%)... 🎁`);
 
           if (streamMsgIndex === -1) {
             activeChat.messages.push({ role: 'model', text: partialText, mode: msgMode, isStreaming: true });
@@ -4271,6 +4285,7 @@ const App = {
               <span class="text-xs font-semibold">HN Maths</span>
               <span class="text-[11px] px-2 py-0.5 rounded-full" style="background-color: var(--bg-surface); color: var(--text-muted);">${modeBadge}</span>
             </div>
+            ${msg.isStreaming ? this.getSantaTrackerHtml() : ''}
             <div id="streamMsgContent_${idx}" class="prose-math ${msg.isStreaming ? 'streaming-cursor' : ''}">${Renderer.parseMarkdown(msg.text, idx)}</div>
             ${!msg.isStreaming ? `
             <div class="flex flex-wrap items-center gap-2 mt-3">
@@ -4301,23 +4316,20 @@ const App = {
     }).join('');
 
     if (showTyping) {
-      const loadingText = State.currentMode === 'mcq'
-        ? '🎅 HN Maths đang quét đề & chốt đáp án'
-        : '🎅 HN Maths đang phân tích & chuẩn bị quà lời giải';
+      const modeBadge = Config.MODE_META[State.currentMode || 'auto']?.label || Config.MODE_META.auto.label;
       html += `
         <div class="flex items-start gap-3 sm:gap-4">
-          <div class="w-9 h-9 shrink-0">
+          <div class="w-9 h-9 shrink-0 mt-0.5">
             <div class="w-full h-full mascot-frame ring-2 ring-red-500/25 bg-slate-900 flex items-center justify-center">
               ${this.getMascotHtml()}
             </div>
           </div>
-          <div class="px-4 py-3 rounded-2xl inline-flex items-center gap-2 backdrop-blur-sm border" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-            <span class="text-xs font-medium" style="color: var(--text-secondary);">${loadingText}</span>
-            <span class="flex gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-red-500 typing-dot"></span>
-              <span class="w-1.5 h-1.5 rounded-full bg-green-500 typing-dot"></span>
-              <span class="w-1.5 h-1.5 rounded-full bg-blue-500 typing-dot"></span>
-            </span>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-semibold">HN Maths</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full" style="background-color: var(--bg-surface); color: var(--text-muted);">${modeBadge}</span>
+            </div>
+            ${this.getSantaTrackerHtml()}
           </div>
         </div>`;
     }
