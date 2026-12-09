@@ -485,6 +485,34 @@
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
   }
+
+  /* Fire Streak & Right-Corner Leaderboard */
+  @keyframes flameGlow {
+    0%, 100% { transform: scale(1) rotate(-2deg); filter: drop-shadow(0 0 4px rgba(249, 115, 22, 0.55)); }
+    50% { transform: scale(1.13) rotate(2deg); filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.85)); }
+  }
+  .flame-active {
+    display: inline-block;
+    animation: flameGlow 1.6s ease-in-out infinite;
+  }
+  .milestone-chip {
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-main);
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+  }
+  .milestone-chip.unlocked {
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.18), rgba(239, 68, 68, 0.22));
+    border-color: #f97316;
+    color: var(--text-primary);
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.18);
+  }
+  @media (min-width: 1280px) {
+    main.leaderboard-expanded {
+      padding-right: 21.25rem;
+    }
+  }
 </style>
 </head>
 <body class="w-screen flex overflow-hidden">
@@ -588,6 +616,12 @@
       </span>
     </div>
     <div class="flex items-center gap-1.5">
+      <button id="headerStreakBtn" onclick="StreakSystem.togglePanel()" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold transition-all hover:opacity-90 flex items-center gap-1.5 border shadow-sm" style="background: linear-gradient(135deg, rgba(249,115,22,0.14), rgba(239,68,68,0.14)); border-color: rgba(249,115,22,0.45); color: var(--text-primary);" title="Xem chuỗi lửa học tập & Bảng xếp hạng">
+        <span id="headerFlameIcon">🔥</span>
+        <span id="headerStreakText">0 ngày</span>
+        <span id="headerDailyProgress" class="text-[10px] px-1.5 py-0.5 rounded-full bg-orange-500/20 text-orange-600 dark:text-orange-300">0/3</span>
+        <span class="hidden md:inline text-[11px] opacity-80">· 🏆</span>
+      </button>
       <button id="snowToggleBtn" onclick="SnowEffect.toggle()" class="px-2.5 py-1.5 rounded-full text-xs font-medium transition-all hover:opacity-90 flex items-center gap-1 border" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);" title="Bật / tắt hiệu ứng tuyết rơi">
         <span>❄️</span><span class="hidden sm:inline" id="snowToggleLabel">Tuyết: Bật</span>
       </button>
@@ -776,6 +810,68 @@
     </div>
   </footer>
 </main>
+
+<!-- Bảng xếp hạng Chuỗi lửa học tập (Góc bên phải) -->
+<aside id="rightLeaderboardPanel" class="fixed right-3 top-14 sm:top-16 z-30 w-80 max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-15.5rem)] rounded-3xl border shadow-xl backdrop-blur-md flex flex-col overflow-hidden transition-all duration-200" style="background-color: var(--bg-card); border-color: var(--border-subtle);">
+  <!-- Header BXH -->
+  <div class="px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0" style="border-color: var(--border-subtle); background: linear-gradient(135deg, rgba(249,115,22,0.12), rgba(239,68,68,0.08));">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="text-base">🏆</span>
+      <div class="leading-tight truncate">
+        <div class="text-xs sm:text-sm font-bold truncate">Bảng xếp hạng Chuỗi lửa</div>
+        <div class="text-[10px]" style="color: var(--text-muted);">Hỏi AI ≥ 3 câu/ngày để giữ lửa</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-1 shrink-0">
+      <button onclick="StreakSystem.fetchLeaderboard(true)" class="p-1.5 rounded-full text-xs hover:bg-black/5 dark:hover:bg-white/10" title="Làm mới bảng xếp hạng">🔄</button>
+      <button onclick="StreakSystem.togglePanel(false)" class="p-1.5 rounded-full text-xs hover:bg-black/5 dark:hover:bg-white/10" title="Thu gọn bảng xếp hạng">✕</button>
+    </div>
+  </div>
+
+  <!-- Thẻ tiến độ Chuỗi lửa cá nhân & 7 cột mốc -->
+  <div class="p-3.5 border-b space-y-2.5 shrink-0" style="border-color: var(--border-subtle); background-color: var(--bg-surface);">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-xl shadow-inner" style="background: linear-gradient(135deg, rgba(249,115,22,0.22), rgba(239,68,68,0.22));">
+          <span id="panelFlameIcon">🔥</span>
+        </div>
+        <div>
+          <div class="text-sm font-bold leading-tight">
+            Chuỗi: <span id="panelCurrentStreak" class="text-orange-600 dark:text-orange-400">0 ngày</span>
+          </div>
+          <div class="text-[11px]" style="color: var(--text-muted);">
+            Kỷ lục: <strong id="panelBestStreak">0</strong> ngày · <button onclick="App.openNameModal()" class="underline hover:opacity-80">Đổi tên</button>
+          </div>
+        </div>
+      </div>
+      <div id="panelFlameDots" class="flex items-center gap-1 text-sm" title="Cần ít nhất 3 câu hỏi/ngày">
+        <span>⚪</span><span>⚪</span><span>⚪</span>
+      </div>
+    </div>
+
+    <!-- Thanh tiến độ 3 câu/ngày -->
+    <div>
+      <div class="flex items-center justify-between text-[11px] mb-1">
+        <span id="panelDailyStatus" style="color: var(--text-secondary);">Hôm nay: <strong>0/3</strong> câu hỏi</span>
+        <span id="panelNextMilestone" class="font-medium text-orange-600 dark:text-orange-400">Mốc tiếp: 3 ngày</span>
+      </div>
+      <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--bg-main);">
+        <div id="panelDailyBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, #f59e0b, #ef4444);"></div>
+      </div>
+    </div>
+
+    <!-- 7 Cột mốc chuỗi lửa: 3, 7, 10, 30, 100, 500, 1000 -->
+    <div>
+      <div class="text-[10px] font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Cột mốc chuỗi lửa (ngày)</div>
+      <div id="panelMilestonesGrid" class="grid grid-cols-7 gap-1 text-center text-[10px]"></div>
+    </div>
+  </div>
+
+  <!-- Danh sách Top người dùng có chuỗi học tập cao nhất -->
+  <div id="leaderboardList" class="flex-1 overflow-y-auto p-2.5 space-y-1.5">
+    <div class="text-xs text-center py-6" style="color: var(--text-muted);">⏳ Đang tải bảng xếp hạng...</div>
+  </div>
+</aside>
 
 <!-- Floating: Liên hệ Zalo + Cuộn trang -->
 <div id="floatCluster" class="fixed right-3 sm:right-5 bottom-36 z-30 flex flex-col items-end gap-2">
@@ -2848,6 +2944,365 @@ CHẾ ĐỘ VẼ HÌNH & GIẢI KỸ LƯỠNG:
 };
 
 /* ============================================================
+   8.5. HỆ THỐNG CHUỖI LỬA (3,7,10,30,100,500,1000) & BXH GÓC PHẢI
+   ============================================================ */
+const StreakSystem = {
+  STORAGE_KEY: 'hn_maths_streak_state_v1',
+  CLIENT_ID_KEY: 'hn_maths_streak_uid_v1',
+  PANEL_PREF_KEY: 'hn_maths_leaderboard_open_v1',
+  DAILY_TARGET: 3,
+  MILESTONES: [
+    { days: 3, icon: '🔥', title: 'Khởi lửa 3 ngày' },
+    { days: 7, icon: '⚡', title: 'Tuần lễ vàng 7 ngày' },
+    { days: 10, icon: '✨', title: 'Bứt tốc 10 ngày' },
+    { days: 30, icon: '🌟', title: 'Chiến binh 30 ngày' },
+    { days: 100, icon: '💎', title: 'Bậc thầy 100 ngày' },
+    { days: 500, icon: '👑', title: 'Huyền thoại 500 ngày' },
+    { days: 1000, icon: '🏆', title: 'Thần thoại 1000 ngày' }
+  ],
+
+  state: {
+    currentStreak: 0,
+    bestStreak: 0,
+    todayDate: '',
+    todayCount: 0,
+    totalQuestions: 0,
+    lastCompletedDate: ''
+  },
+  leaderboard: [],
+  isOpen: true,
+
+  getDateKey(offsetDays = 0) {
+    const d = new Date(Date.now() + offsetDays * 86400000);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  },
+
+  getClientId() {
+    if (DocLibrary?.anonUserId) return DocLibrary.anonUserId;
+    try {
+      let id = localStorage.getItem(this.CLIENT_ID_KEY);
+      if (!id) {
+        id = 'usr_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+        localStorage.setItem(this.CLIENT_ID_KEY, id);
+      }
+      return id;
+    } catch {
+      return 'usr_guest';
+    }
+  },
+
+  getDisplayName() {
+    const saved = Memory.userName();
+    if (saved) return saved;
+    const suffix = this.getClientId().slice(-4).toUpperCase();
+    return `Học viên #${suffix}`;
+  },
+
+  loadLocal() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(this.STORAGE_KEY) || 'null');
+      if (raw && typeof raw === 'object') {
+        this.state = {
+          currentStreak: Math.max(0, Number(raw.currentStreak) || 0),
+          bestStreak: Math.max(0, Number(raw.bestStreak) || 0),
+          todayDate: String(raw.todayDate || ''),
+          todayCount: Math.max(0, Number(raw.todayCount) || 0),
+          totalQuestions: Math.max(0, Number(raw.totalQuestions) || 0),
+          lastCompletedDate: String(raw.lastCompletedDate || '')
+        };
+      }
+    } catch {}
+    this.normalizeDateState();
+  },
+
+  saveLocal() {
+    try {
+      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.state));
+    } catch {}
+  },
+
+  normalizeDateState() {
+    const today = this.getDateKey(0);
+    const yesterday = this.getDateKey(-1);
+
+    if (this.state.todayDate !== today) {
+      this.state.todayDate = today;
+      this.state.todayCount = 0;
+    }
+
+    if (
+      this.state.lastCompletedDate &&
+      this.state.lastCompletedDate !== today &&
+      this.state.lastCompletedDate !== yesterday
+    ) {
+      this.state.currentStreak = 0;
+    }
+  },
+
+  async init() {
+    this.loadLocal();
+    this.saveLocal();
+
+    const savedPref = localStorage.getItem(this.PANEL_PREF_KEY);
+    if (savedPref !== null) {
+      this.isOpen = savedPref === '1';
+    } else {
+      this.isOpen = window.innerWidth >= 1280;
+    }
+    this.applyPanelVisibility();
+    this.renderUI();
+
+    await this.syncToCloud();
+    await this.fetchLeaderboard(false);
+    this.subscribeRealtime();
+  },
+
+  togglePanel(forceState = null) {
+    this.isOpen = forceState !== null ? Boolean(forceState) : !this.isOpen;
+    try { localStorage.setItem(this.PANEL_PREF_KEY, this.isOpen ? '1' : '0'); } catch {}
+    this.applyPanelVisibility();
+    if (this.isOpen) this.fetchLeaderboard(false);
+  },
+
+  applyPanelVisibility() {
+    const panel = document.getElementById('rightLeaderboardPanel');
+    const mainEl = document.getElementById('dropZone');
+    if (panel) {
+      panel.classList.toggle('hidden', !this.isOpen);
+      panel.classList.toggle('flex', this.isOpen);
+    }
+    if (mainEl) {
+      mainEl.classList.toggle('leaderboard-expanded', this.isOpen);
+    }
+  },
+
+  async recordQuestion() {
+    this.normalizeDateState();
+    const today = this.getDateKey(0);
+    const yesterday = this.getDateKey(-1);
+
+    this.state.todayCount += 1;
+    this.state.totalQuestions += 1;
+
+    if (this.state.todayCount >= this.DAILY_TARGET && this.state.lastCompletedDate !== today) {
+      this.state.currentStreak = this.state.lastCompletedDate === yesterday
+        ? this.state.currentStreak + 1
+        : 1;
+      this.state.lastCompletedDate = today;
+      this.state.bestStreak = Math.max(this.state.bestStreak, this.state.currentStreak);
+
+      const hitMilestone = this.MILESTONES.find(m => m.days === this.state.currentStreak);
+      if (hitMilestone) {
+        App.showToast(`🎉 CHÚC MỪNG! Bạn đạt cột mốc chuỗi lửa ${hitMilestone.days} ngày (${hitMilestone.title})!`);
+      } else {
+        App.showToast(`🔥 Tuyệt vời! Đã đủ 3 câu hôm nay — Chuỗi lửa: ${this.state.currentStreak} ngày!`);
+      }
+    } else if (this.state.todayCount < this.DAILY_TARGET) {
+      const remain = this.DAILY_TARGET - this.state.todayCount;
+      App.showToast(`🔥 Tiến độ chuỗi hôm nay: ${this.state.todayCount}/3 câu (còn ${remain} câu nữa)!`);
+    }
+
+    this.saveLocal();
+    this.renderUI();
+    await this.syncToCloud();
+    await this.fetchLeaderboard(false);
+  },
+
+  getHighestMilestone(streakDays) {
+    let best = null;
+    for (const m of this.MILESTONES) {
+      if (streakDays >= m.days) best = m;
+    }
+    return best;
+  },
+
+  getNextMilestone(streakDays) {
+    return this.MILESTONES.find(m => streakDays < m.days) || null;
+  },
+
+  renderUI() {
+    this.normalizeDateState();
+    const { currentStreak, bestStreak, todayCount } = this.state;
+    const completedToday = todayCount >= this.DAILY_TARGET;
+    const clampedToday = Math.min(this.DAILY_TARGET, todayCount);
+
+    const headerStreakText = document.getElementById('headerStreakText');
+    const headerDailyProgress = document.getElementById('headerDailyProgress');
+    const headerFlameIcon = document.getElementById('headerFlameIcon');
+    if (headerStreakText) headerStreakText.textContent = `${currentStreak} ngày`;
+    if (headerDailyProgress) {
+      headerDailyProgress.textContent = completedToday ? '3/3 ✓' : `${todayCount}/3`;
+    }
+    if (headerFlameIcon) headerFlameIcon.classList.toggle('flame-active', completedToday || currentStreak > 0);
+
+    const panelFlame = document.getElementById('panelFlameIcon');
+    if (panelFlame) panelFlame.classList.toggle('flame-active', completedToday || currentStreak > 0);
+
+    const curEl = document.getElementById('panelCurrentStreak');
+    const bestEl = document.getElementById('panelBestStreak');
+    if (curEl) curEl.textContent = `${currentStreak} ngày`;
+    if (bestEl) bestEl.textContent = String(bestStreak);
+
+    const dotsEl = document.getElementById('panelFlameDots');
+    if (dotsEl) {
+      dotsEl.innerHTML = [1, 2, 3]
+        .map(i => `<span>${todayCount >= i ? '🔥' : '⚪'}</span>`)
+        .join('');
+    }
+
+    const statusEl = document.getElementById('panelDailyStatus');
+    if (statusEl) {
+      statusEl.innerHTML = completedToday
+        ? `<span class="text-emerald-600 dark:text-emerald-400 font-semibold">✅ Đã giữ lửa hôm nay (${todayCount} câu)</span>`
+        : `Hôm nay: <strong>${todayCount}/3</strong> câu hỏi`;
+    }
+
+    const nextM = this.getNextMilestone(currentStreak);
+    const nextEl = document.getElementById('panelNextMilestone');
+    if (nextEl) {
+      nextEl.textContent = nextM ? `Mốc tiếp: ${nextM.days} ngày` : '🏆 Đã chạm đỉnh 1000d!';
+    }
+
+    const barEl = document.getElementById('panelDailyBar');
+    if (barEl) {
+      barEl.style.width = `${Math.round((clampedToday / this.DAILY_TARGET) * 100)}%`;
+    }
+
+    const gridEl = document.getElementById('panelMilestonesGrid');
+    if (gridEl) {
+      const refStreak = Math.max(currentStreak, bestStreak);
+      gridEl.innerHTML = this.MILESTONES.map(m => {
+        const unlocked = refStreak >= m.days;
+        return `
+          <div class="milestone-chip ${unlocked ? 'unlocked' : 'opacity-65'} rounded-xl py-1 px-0.5 flex flex-col items-center justify-center" title="${m.title}${unlocked ? ' (Đã đạt)' : ' (Chưa đạt)'}">
+            <span class="text-xs leading-none mb-0.5">${unlocked ? m.icon : '🔒'}</span>
+            <span>${m.days}</span>
+          </div>`;
+      }).join('');
+    }
+
+    this.renderLeaderboardList();
+  },
+
+  async syncToCloud() {
+    if (!DocLibrary?.supabase) return;
+    try {
+      const payload = {
+        user_id: this.getClientId(),
+        user_name: this.getDisplayName(),
+        current_streak: this.state.currentStreak,
+        best_streak: this.state.bestStreak,
+        today_count: this.state.todayCount,
+        total_questions: this.state.totalQuestions,
+        last_completed_date: this.state.lastCompletedDate || null,
+        updated_at: new Date().toISOString()
+      };
+      await DocLibrary.supabase
+        .from('user_streaks')
+        .upsert(payload, { onConflict: 'user_id' });
+    } catch {}
+  },
+
+  async fetchLeaderboard(notify = false) {
+    if (!DocLibrary?.supabase) {
+      this.renderLeaderboardList();
+      return;
+    }
+    try {
+      const { data, error } = await DocLibrary.supabase
+        .from('user_streaks')
+        .select('*')
+        .order('current_streak', { ascending: false })
+        .order('best_streak', { ascending: false })
+        .order('total_questions', { ascending: false })
+        .limit(20);
+      if (error) throw error;
+      this.leaderboard = Array.isArray(data) ? data : [];
+      this.renderLeaderboardList();
+      if (notify) App.showToast('🏆 Đã cập nhật bảng xếp hạng chuỗi lửa!');
+    } catch {
+      this.renderLeaderboardList();
+    }
+  },
+
+  subscribeRealtime() {
+    if (!DocLibrary?.supabase?.channel) return;
+    try {
+      DocLibrary.supabase
+        .channel('public:user_streaks')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'user_streaks' }, () => {
+          this.fetchLeaderboard(false);
+        })
+        .subscribe();
+    } catch {}
+  },
+
+  renderLeaderboardList() {
+    const box = document.getElementById('leaderboardList');
+    if (!box) return;
+
+    const myId = this.getClientId();
+    const today = this.getDateKey(0);
+    const yesterday = this.getDateKey(-1);
+
+    let rows = this.leaderboard.map(r => {
+      const valid = r.last_completed_date === today || r.last_completed_date === yesterday;
+      return {
+        ...r,
+        effective_streak: valid ? (Number(r.current_streak) || 0) : 0
+      };
+    });
+
+    if (!rows.some(r => r.user_id === myId)) {
+      rows.push({
+        user_id: myId,
+        user_name: this.getDisplayName(),
+        effective_streak: this.state.currentStreak,
+        best_streak: this.state.bestStreak,
+        total_questions: this.state.totalQuestions
+      });
+    }
+
+    rows.sort((a, b) =>
+      (b.effective_streak - a.effective_streak) ||
+      ((b.best_streak || 0) - (a.best_streak || 0)) ||
+      ((b.total_questions || 0) - (a.total_questions || 0))
+    );
+
+    box.innerHTML = rows.slice(0, 20).map((row, idx) => {
+      const rank = idx + 1;
+      const isMe = row.user_id === myId;
+      const rankBadge = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
+      const milestone = this.getHighestMilestone(Math.max(row.effective_streak, row.best_streak || 0));
+
+      return `
+        <div class="px-3 py-2 rounded-2xl border flex items-center justify-between gap-2 transition-colors" style="background-color: ${isMe ? 'var(--accent-soft)' : 'var(--bg-surface)'}; border-color: ${isMe ? 'var(--accent)' : 'var(--border-subtle)'};">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-6 text-center text-xs font-bold shrink-0">${rankBadge}</span>
+            <div class="min-w-0">
+              <div class="text-xs font-semibold truncate flex items-center gap-1">
+                <span class="truncate">${Renderer.escapeHtml(row.user_name || 'Học viên')}</span>
+                ${isMe ? '<span class="text-[10px] px-1.5 py-0.2 rounded-full bg-red-500/15 text-red-600 dark:text-red-300 shrink-0">Bạn</span>' : ''}
+              </div>
+              <div class="text-[10px] flex items-center gap-1.5" style="color: var(--text-muted);">
+                <span>Kỷ lục: ${row.best_streak || 0}d</span>
+                ${milestone ? `<span>· ${milestone.icon} ${milestone.days}d</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="px-2.5 py-1 rounded-full text-xs font-bold shrink-0 flex items-center gap-1 bg-orange-500/15 text-orange-600 dark:text-orange-300">
+            <span>🔥</span>
+            <span>${row.effective_streak}</span>
+          </div>
+        </div>`;
+    }).join('');
+  }
+};
+
+/* ============================================================
    9. MAIN APPLICATION CONTROLLER
    ============================================================ */
 const App = {
@@ -2857,7 +3312,8 @@ const App = {
     this.initTheme();
     SnowEffect.init();
     await Storage.loadChats();
-    DocLibrary.init();
+    await DocLibrary.init();
+    await StreakSystem.init();
     this.setupDragAndDrop();
     this.setupPasteHandler();
     this.renderSidebarHistory();
@@ -3112,6 +3568,7 @@ const App = {
       imageBase64: State.pendingImage.base64,
       imageMime: State.pendingImage.mime
     });
+    StreakSystem.recordQuestion();
 
     if (overrideText === null) {
       input.value = '';
@@ -3376,6 +3833,8 @@ const App = {
     Memory.setUserName(name);
     this.closeNameModal();
     this.updateUserUI();
+    StreakSystem.renderUI();
+    StreakSystem.syncToCloud();
     this.showToast(`Chào ${name}! Kho kiến thức của bạn đã sẵn sàng.`);
   },
   skipName() {
