@@ -513,6 +513,102 @@
       padding-right: 21.25rem;
     }
   }
+
+  /* Santa Sleigh Pulling Gifts Loading Bar */
+  .santa-loading-wrap {
+    border: 1px solid rgba(220, 38, 38, 0.35);
+    background: linear-gradient(135deg, rgba(254, 242, 242, 0.94), rgba(239, 246, 255, 0.94));
+    box-shadow: 0 4px 16px rgba(220, 38, 38, 0.12);
+  }
+  html.dark .santa-loading-wrap {
+    border-color: rgba(248, 113, 113, 0.38);
+    background: linear-gradient(135deg, rgba(30, 27, 56, 0.92), rgba(15, 32, 58, 0.94));
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  }
+  .santa-track {
+    position: relative;
+    height: 36px;
+    border-radius: 9999px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #0f172a 0%, #1e3a5f 68%, #e2e8f0 70%, #ffffff 100%);
+    border: 1px solid rgba(148, 163, 184, 0.38);
+  }
+  .santa-track-stars {
+    position: absolute;
+    inset: 0 0 11px 0;
+    background-image:
+      radial-gradient(1.2px 1.2px at 12% 32%, #fef08a 90%, transparent),
+      radial-gradient(1.4px 1.4px at 28% 58%, #ffffff 90%, transparent),
+      radial-gradient(1.1px 1.1px at 46% 26%, #fde047 90%, transparent),
+      radial-gradient(1.3px 1.3px at 65% 48%, #ffffff 90%, transparent),
+      radial-gradient(1.2px 1.2px at 82% 30%, #fef08a 90%, transparent),
+      radial-gradient(1.1px 1.1px at 93% 54%, #ffffff 90%, transparent);
+    animation: santaStarsTwinkle 1.8s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  .santa-track-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 9px;
+    width: 100%;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(220, 38, 38, 0.85) 0px,
+      rgba(220, 38, 38, 0.85) 8px,
+      rgba(255, 255, 255, 0.95) 8px,
+      rgba(255, 255, 255, 0.95) 16px,
+      rgba(22, 163, 74, 0.85) 16px,
+      rgba(22, 163, 74, 0.85) 24px
+    );
+    background-size: 34px 34px;
+    animation: candyStripeMove 1.1s linear infinite;
+    opacity: 0.9;
+  }
+  .santa-sleigh-runner {
+    position: absolute;
+    bottom: 6px;
+    left: -155px;
+    width: 150px;
+    height: 30px;
+    will-change: transform, left;
+    animation: santaGlideAcross 4.2s linear infinite;
+    pointer-events: none;
+  }
+  .santa-sleigh-svg {
+    width: 100%;
+    height: 100%;
+    animation: santaBob 0.75s ease-in-out infinite alternate;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+  }
+  @keyframes santaGlideAcross {
+    0% { left: -155px; }
+    100% { left: calc(100% + 20px); }
+  }
+  @keyframes santaBob {
+    0% { transform: translateY(0px) rotate(-1.2deg); }
+    100% { transform: translateY(-2.5px) rotate(1.4deg); }
+  }
+  @keyframes candyStripeMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 34px 0; }
+  }
+  @keyframes santaStarsTwinkle {
+    0% { opacity: 0.45; }
+    100% { opacity: 1; }
+  }
+
+  /* Leaderboard Tab Switcher */
+  .lb-tab-btn {
+    color: var(--text-secondary);
+    transition: all 0.18s ease;
+  }
+  .lb-tab-btn.active {
+    background-color: var(--bg-card);
+    color: var(--accent-text);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    font-weight: 700;
+  }
 </style>
 </head>
 <body class="w-screen flex overflow-hidden">
@@ -712,6 +808,76 @@
   <footer class="px-4 sm:px-6 pb-3 pt-1.5 shrink-0">
     <div class="max-w-3xl mx-auto w-full">
 
+      <!-- Santa Sleigh Pulling Gifts Loading Bar (hiện khi đang chờ AI trả lời xong) -->
+      <div id="santaLoadingBar" class="hidden mb-2.5 rounded-2xl p-2.5 backdrop-blur-md santa-loading-wrap">
+        <div class="flex items-center justify-between gap-2 mb-1.5 px-1">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-sm shrink-0">🎅</span>
+            <span id="santaLoadingText" class="text-xs font-semibold truncate" style="color: var(--text-primary);">Ông già Noel đang kéo quà &amp; lời giải tới cho bạn...</span>
+          </div>
+          <button type="button" onclick="App.stopGeneration()" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border shrink-0 hover:opacity-85 transition-opacity" style="background-color: var(--bg-card); border-color: var(--border-subtle); color: var(--accent);">⏹ Dừng</button>
+        </div>
+        <div class="santa-track" aria-label="Đang xử lý câu hỏi">
+          <div class="santa-track-stars"></div>
+          <div class="santa-track-progress"></div>
+          <div class="santa-sleigh-runner">
+            <svg class="santa-sleigh-svg" viewBox="0 0 165 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Sparkle trail -->
+              <circle cx="8" cy="20" r="1.5" fill="#fde047" opacity="0.85"/>
+              <circle cx="16" cy="14" r="1.2" fill="#fef08a" opacity="0.7"/>
+              <circle cx="22" cy="23" r="1.4" fill="#fbbf24" opacity="0.8"/>
+              <!-- Sleigh runner -->
+              <path d="M26 30 H76 Q83 30 85 24" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="36" y1="25" x2="34" y2="30" stroke="#facc15" stroke-width="1.8"/>
+              <line x1="65" y1="25" x2="67" y2="30" stroke="#facc15" stroke-width="1.8"/>
+              <!-- Gift boxes in sleigh -->
+              <rect x="30" y="12" width="11" height="10" rx="1.5" fill="#22c55e"/>
+              <rect x="34.5" y="12" width="2" height="10" fill="#fde047"/>
+              <rect x="30" y="16" width="11" height="2" fill="#fde047"/>
+              <rect x="42" y="10" width="10" height="12" rx="1.5" fill="#3b82f6"/>
+              <rect x="46" y="10" width="2" height="12" fill="#ffffff"/>
+              <rect x="37" y="6" width="8" height="7" rx="1.2" fill="#f59e0b"/>
+              <rect x="40.2" y="6" width="1.6" height="7" fill="#dc2626"/>
+              <!-- Santa Claus -->
+              <circle cx="62" cy="12" r="4.2" fill="#fde6d2"/>
+              <path d="M58 13 Q62 18 66 13 Z" fill="#ffffff"/>
+              <path d="M57.5 10 Q62 3 67 10 Z" fill="#dc2626"/>
+              <circle cx="57" cy="8.5" r="1.6" fill="#ffffff"/>
+              <rect x="57.5" y="9.2" width="9" height="1.8" rx="0.9" fill="#ffffff"/>
+              <path d="M55 23 C55 16, 69 16, 69 23 Z" fill="#dc2626"/>
+              <!-- Sleigh body -->
+              <path d="M26 19 C28 26, 35 27, 72 27 C76 27, 79 23, 80 18 L69 20 C67 23, 56 23, 53 20 L26 19 Z" fill="#dc2626" stroke="#facc15" stroke-width="1.2"/>
+              <!-- Reins -->
+              <path d="M77 20 Q96 22 115 17" stroke="#fde047" stroke-width="1.1" stroke-dasharray="2 1"/>
+              <!-- Reindeer 1 (back) -->
+              <g transform="translate(96, 10)">
+                <ellipse cx="12" cy="12" rx="8" ry="4.2" fill="#92400e"/>
+                <path d="M17 10 L21 5 L25 6 L23 10 Z" fill="#b45309"/>
+                <path d="M21 5 L20 1 M21 3 L23 2" stroke="#fde68a" stroke-width="1.1" stroke-linecap="round"/>
+                <line x1="7" y1="15" x2="4" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="11" y1="15" x2="10" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="15" y1="15" x2="17" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="18" y1="15" x2="21" y2="20" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="25.2" cy="6.6" r="1.2" fill="#1e293b"/>
+              </g>
+              <!-- Reindeer 2 (Rudolph lead) -->
+              <g transform="translate(126, 9)">
+                <ellipse cx="12" cy="12" rx="8.2" ry="4.4" fill="#a16207"/>
+                <path d="M17 10 L22 4.5 L26.5 6 L23.5 10.5 Z" fill="#b45309"/>
+                <path d="M22 4.5 L21 0.5 M22 2.5 L24.5 1.5" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/>
+                <line x1="7" y1="15" x2="4" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="11" y1="15" x2="10" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="16" y1="15" x2="18" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="19" y1="14.5" x2="23" y2="19.5" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                <!-- Glowing red Rudolph nose -->
+                <circle cx="26.8" cy="6.4" r="1.9" fill="#ef4444"/>
+                <circle cx="26.8" cy="6.4" r="3.4" fill="#ef4444" opacity="0.35"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
       <!-- Mode Selector -->
       <div class="flex items-center gap-2 mb-2 overflow-x-auto no-scrollbar pb-0.5">
         <button id="mode-auto" onclick="App.setMode('auto')" class="mode-pill active px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Tự động phân tích độ phức tạp: trả lời nhanh câu đơn giản, giải kỹ lưỡng bài chuyên sâu">
@@ -811,25 +977,37 @@
   </footer>
 </main>
 
-<!-- Bảng xếp hạng Chuỗi lửa học tập (Góc bên phải) -->
+<!-- Bảng xếp hạng Chuỗi lửa & Đóng góp tài liệu (Góc bên phải) -->
 <aside id="rightLeaderboardPanel" class="fixed right-3 top-14 sm:top-16 z-30 w-80 max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-15.5rem)] rounded-3xl border shadow-xl backdrop-blur-md flex flex-col overflow-hidden transition-all duration-200" style="background-color: var(--bg-card); border-color: var(--border-subtle);">
   <!-- Header BXH -->
-  <div class="px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0" style="border-color: var(--border-subtle); background: linear-gradient(135deg, rgba(249,115,22,0.12), rgba(239,68,68,0.08));">
-    <div class="flex items-center gap-2 min-w-0">
-      <span class="text-base">🏆</span>
-      <div class="leading-tight truncate">
-        <div class="text-xs sm:text-sm font-bold truncate">Bảng xếp hạng Chuỗi lửa</div>
-        <div id="leaderboardSyncSubtitle" class="text-[10px]" style="color: var(--text-muted);">Hỏi AI ≥ 3 câu/ngày để giữ lửa</div>
+  <div class="px-4 pt-3 pb-2.5 border-b space-y-2 shrink-0" style="border-color: var(--border-subtle); background: linear-gradient(135deg, rgba(249,115,22,0.12), rgba(239,68,68,0.08));">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="leaderboardHeaderIcon" class="text-base">🏆</span>
+        <div class="leading-tight truncate">
+          <div id="leaderboardHeaderTitle" class="text-xs sm:text-sm font-bold truncate">Bảng xếp hạng Chuỗi lửa</div>
+          <div id="leaderboardSyncSubtitle" class="text-[10px]" style="color: var(--text-muted);">Hỏi AI ≥ 3 câu/ngày để giữ lửa</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="StreakSystem.refreshAll()" class="p-1.5 rounded-full text-xs hover:bg-black/5 dark:hover:bg-white/10" title="Đồng bộ dữ liệu & làm mới bảng xếp hạng">🔄</button>
+        <button onclick="StreakSystem.togglePanel(false)" class="p-1.5 rounded-full text-xs hover:bg-black/5 dark:hover:bg-white/10" title="Thu gọn bảng xếp hạng">✕</button>
       </div>
     </div>
-    <div class="flex items-center gap-1 shrink-0">
-      <button onclick="StreakSystem.refreshAll()" class="p-1.5 rounded-full text-xs hover:bg-black/5 dark:hover:bg-white/10" title="Đồng bộ dữ liệu máy này & làm mới bảng xếp hạng">🔄</button>
-      <button onclick="StreakSystem.togglePanel(false)" class="p-1.5 rounded-full text-xs hover:bg-black/5 dark:hover:bg-white/10" title="Thu gọn bảng xếp hạng">✕</button>
+
+    <!-- Tab chuyển đổi giữa BXH Chuỗi lửa & BXH Đóng góp tài liệu -->
+    <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl" style="background-color: var(--bg-main);">
+      <button id="lbTabStreak" onclick="StreakSystem.setTab('streak')" class="lb-tab-btn active py-1.5 px-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
+        <span>🔥</span><span>Chuỗi lửa</span>
+      </button>
+      <button id="lbTabDocs" onclick="StreakSystem.setTab('docs')" class="lb-tab-btn py-1.5 px-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
+        <span>📚</span><span>Đóng góp tài liệu</span>
+      </button>
     </div>
   </div>
 
-  <!-- Thẻ tiến độ Chuỗi lửa cá nhân & 7 cột mốc -->
-  <div class="p-3.5 border-b space-y-2.5 shrink-0" style="border-color: var(--border-subtle); background-color: var(--bg-surface);">
+  <!-- Khối 1: Thẻ tiến độ Chuỗi lửa cá nhân & 7 cột mốc -->
+  <div id="streakSummaryBox" class="p-3.5 border-b space-y-2.5 shrink-0" style="border-color: var(--border-subtle); background-color: var(--bg-surface);">
     <div class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
         <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-xl shadow-inner" style="background: linear-gradient(135deg, rgba(249,115,22,0.22), rgba(239,68,68,0.22));">
@@ -867,7 +1045,33 @@
     </div>
   </div>
 
-  <!-- Danh sách Top người dùng có chuỗi học tập cao nhất -->
+  <!-- Khối 2: Thẻ tóm tắt Đóng góp tài liệu cá nhân -->
+  <div id="docsContribSummaryBox" class="hidden p-3.5 border-b space-y-2 shrink-0" style="border-color: var(--border-subtle); background-color: var(--bg-surface);">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-xl shadow-inner shrink-0" style="background: linear-gradient(135deg, rgba(37,99,235,0.2), rgba(16,185,129,0.2));">
+          <span id="contribTierIcon">📚</span>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm font-bold leading-tight truncate">
+            Đã duyệt: <span id="contribMyApprovedCount" class="text-blue-600 dark:text-blue-400">0 tài liệu</span>
+          </div>
+          <div id="contribMyTierLabel" class="text-[11px] truncate" style="color: var(--text-muted);">
+            Chia sẻ đề thi để lên hạng
+          </div>
+        </div>
+      </div>
+      <button onclick="DocLibrary.openUploadModal()" class="px-2.5 py-1.5 rounded-full text-[11px] font-semibold shrink-0 hover:opacity-90 shadow-sm" style="background-color: var(--accent); color: #fff;">
+        📤 Gửi đề
+      </button>
+    </div>
+    <div class="text-[10px] flex items-center justify-between gap-2" style="color: var(--text-muted);">
+      <span>Chỉ tính tài liệu đã được Admin duyệt</span>
+      <button onclick="DocLibrary.openLibrary()" class="underline font-medium hover:opacity-80 shrink-0" style="color: var(--accent-blue);">Mở kho đề</button>
+    </div>
+  </div>
+
+  <!-- Danh sách xếp hạng (dùng chung cho cả 2 tab) -->
   <div id="leaderboardList" class="flex-1 overflow-y-auto p-2.5 space-y-1.5">
     <div class="text-xs text-center py-6" style="color: var(--text-muted);">⏳ Đang tải bảng xếp hạng...</div>
   </div>
@@ -926,7 +1130,10 @@
         </div>
         <div class="text-xs mt-0.5" style="color: var(--text-muted);">Chia sẻ đề thi &amp; tài liệu giữa các thành viên theo từng khối THCS · THPT · Đại học · ĐGNL</div>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="DocLibrary.openContributorsLeaderboard()" class="px-3 py-2 rounded-full border text-xs sm:text-sm font-semibold transition-all hover:opacity-90 flex items-center gap-1.5" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);" title="Xem bảng xếp hạng thành viên đóng góp tài liệu">
+          <span>🏆</span><span>BXH đóng góp</span>
+        </button>
         <button onclick="DocLibrary.fetchRemoteDocs(true)" class="p-2 rounded-full border text-xs hover:bg-black/5 dark:hover:bg-white/10 transition-colors" style="border-color: var(--border-subtle);" title="Làm mới danh sách từ máy chủ">🔄</button>
         <button onclick="DocLibrary.openUploadModal()" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all hover:opacity-90 flex items-center gap-1.5 shadow-sm" style="background-color: var(--accent); color: #fff;">
           <span>📤</span><span>Gửi tài liệu</span>
@@ -1431,7 +1638,7 @@ const DocLibrary = {
   SUBJECTS_BY_LEVEL: {
     THCS: ['Toán học', 'Vật Lý', 'Hóa Học', 'Sinh Học', 'Tiếng Anh', 'Ngữ Văn'],
     THPT: ['Toán học', 'Vật Lý', 'Hóa Học', 'Sinh Học', 'Tiếng Anh', 'Ngữ Văn'],
-    DH: ['Giải tích', 'Đại số tuyến tính', 'Vật lý đại cương', 'Hóa đại cương', 'Xác suất thống kê', 'Tin học đại cương'],
+    DH: ['Giải tích', 'Đại số tuyến tính', 'Vật lý đại cương', 'Hóa đại cương', 'Xác suất thống kê', 'Tin học đại cương', 'Triết học', 'Pháp luật đại cương'],
     DGNL: ['Tư duy Toán học', 'Khoa học Tự nhiên', 'Ngôn ngữ (Việt - Anh)', 'Đề thi thử tổng hợp']
   },
 
@@ -1708,7 +1915,7 @@ const DocLibrary = {
         .select('*')
         .eq('status', 'approved')
         .order('created_at', { ascending: false })
-        .limit(200);
+        .limit(500);
       if (error) throw error;
 
       this.state.remoteDocs = (data || []).map(row => ({
@@ -1723,6 +1930,7 @@ const DocLibrary = {
         fileUrl: row.file_url,
         sizeText: row.size_text || '',
         uploader: row.uploader || 'Thành viên',
+        uploaderUid: row.uploader_uid || null,
         createdAt: row.created_at,
         isCommunityDoc: true
       }));
@@ -1736,7 +1944,73 @@ const DocLibrary = {
       if (!document.getElementById('docLibraryModal')?.classList.contains('hidden')) {
         this.renderLibrary();
       }
+      if (typeof StreakSystem !== 'undefined' && StreakSystem.activeTab === 'docs') {
+        StreakSystem.renderUI();
+      }
     }
+  },
+
+  getContributorsLeaderboard() {
+    const genericNames = new Set(['thành viên hn maths', 'thành viên', 'ẩn danh', 'khách', '']);
+    const groups = new Map();
+
+    for (const doc of this.state.remoteDocs) {
+      const rawName = String(doc.uploader || '').replace(/\s+/g, ' ').trim();
+      const lowerName = rawName.toLowerCase();
+      const uid = doc.uploaderUid ? String(doc.uploaderUid) : '';
+      const isGeneric = genericNames.has(lowerName);
+
+      let key = '';
+      let displayName = rawName || 'Thành viên ẩn danh';
+
+      if (!isGeneric) {
+        key = 'name:' + lowerName;
+      } else if (uid) {
+        key = 'uid:' + uid;
+        displayName = `Thành viên #${uid.replace(/-/g, '').slice(-4).toUpperCase()}`;
+      } else {
+        key = 'anon:shared';
+        displayName = 'Thành viên ẩn danh';
+      }
+
+      if (!groups.has(key)) {
+        groups.set(key, {
+          key,
+          name: displayName,
+          count: 0,
+          uids: new Set(),
+          latestAt: 0,
+          subjects: new Set()
+        });
+      }
+      const g = groups.get(key);
+      g.count += 1;
+      if (uid) g.uids.add(uid);
+      if (doc.subject) g.subjects.add(doc.subject);
+      const ts = doc.createdAt ? new Date(doc.createdAt).getTime() : 0;
+      if (ts > g.latestAt) g.latestAt = ts;
+    }
+
+    const myUid = this.anonUserId ? String(this.anonUserId) : '';
+    const myNameLower = Memory.userName().trim().toLowerCase();
+
+    const rows = Array.from(groups.values()).map(g => ({
+      key: g.key,
+      name: g.name,
+      count: g.count,
+      subjectCount: g.subjects.size,
+      latestAt: g.latestAt,
+      isMe: (Boolean(myUid) && g.uids.has(myUid)) || (Boolean(myNameLower) && g.key === 'name:' + myNameLower)
+    }));
+
+    rows.sort((a, b) => (b.count - a.count) || (b.latestAt - a.latestAt));
+    return rows;
+  },
+
+  openContributorsLeaderboard() {
+    this.closeLibrary();
+    StreakSystem.setTab('docs');
+    StreakSystem.togglePanel(true);
   },
 
   openLibrary(level = null) {
@@ -2970,6 +3244,7 @@ const StreakSystem = {
     lastCompletedDate: ''
   },
   leaderboard: [],
+  activeTab: 'streak', // 'streak' | 'docs'
   uploadError: '',
   fetchError: '',
   isOpen: true,
@@ -2996,18 +3271,19 @@ const StreakSystem = {
   },
 
   getClientId() {
-    if (DocLibrary?.anonUserId && this.isValidUuid(DocLibrary.anonUserId)) {
-      return DocLibrary.anonUserId;
-    }
     try {
       let id = localStorage.getItem(this.CLIENT_ID_KEY);
       if (!id || !this.isValidUuid(id)) {
-        id = this.generateUuid();
+        id = (DocLibrary?.anonUserId && this.isValidUuid(DocLibrary.anonUserId))
+          ? DocLibrary.anonUserId
+          : this.generateUuid();
         localStorage.setItem(this.CLIENT_ID_KEY, id);
       }
       return id;
     } catch {
-      return this.generateUuid();
+      return (DocLibrary?.anonUserId && this.isValidUuid(DocLibrary.anonUserId))
+        ? DocLibrary.anonUserId
+        : this.generateUuid();
     }
   },
 
@@ -3072,8 +3348,11 @@ const StreakSystem = {
     this.applyPanelVisibility();
     this.renderUI();
 
-    await this.syncToCloud(false);
     await this.fetchLeaderboard(false);
+    if (this.state.totalQuestions > 0 || this.state.currentStreak > 0 || this.state.bestStreak > 0 || Memory.userName()) {
+      await this.syncToCloud(false);
+      await this.fetchLeaderboard(false);
+    }
     this.subscribeRealtime();
     this.startAutoSync();
   },
@@ -3091,16 +3370,34 @@ const StreakSystem = {
     });
   },
 
+  setTab(tab) {
+    this.activeTab = tab === 'docs' ? 'docs' : 'streak';
+    this.renderUI();
+    if (this.activeTab === 'docs') {
+      DocLibrary.fetchRemoteDocs(false);
+    } else {
+      this.fetchLeaderboard(false);
+    }
+  },
+
   async refreshAll() {
-    await this.syncToCloud(true);
-    await this.fetchLeaderboard(true);
+    if (this.activeTab === 'docs') {
+      await DocLibrary.fetchRemoteDocs(true);
+      this.renderUI();
+    } else {
+      await this.syncToCloud(true);
+      await this.fetchLeaderboard(true);
+    }
   },
 
   togglePanel(forceState = null) {
     this.isOpen = forceState !== null ? Boolean(forceState) : !this.isOpen;
     try { localStorage.setItem(this.PANEL_PREF_KEY, this.isOpen ? '1' : '0'); } catch {}
     this.applyPanelVisibility();
-    if (this.isOpen) this.fetchLeaderboard(false);
+    if (this.isOpen) {
+      if (this.activeTab === 'docs') DocLibrary.fetchRemoteDocs(false);
+      else this.fetchLeaderboard(false);
+    }
   },
 
   applyPanelVisibility() {
@@ -3286,14 +3583,12 @@ const StreakSystem = {
       this.leaderboard = Array.isArray(data) ? data : [];
 
       const subEl = document.getElementById('leaderboardSyncSubtitle');
-      if (subEl) {
+      if (subEl && this.activeTab === 'streak') {
         subEl.textContent = `Đã đồng bộ ${this.leaderboard.length} học viên · ≥ 3 câu/ngày`;
       }
 
       const myId = this.getClientId();
-      const customName = Memory.userName().toLowerCase();
-      const cloudMe = this.leaderboard.find(r => r.user_id === myId)
-        || (customName ? this.leaderboard.find(r => String(r.user_name || '').trim().toLowerCase() === customName) : null);
+      const cloudMe = this.leaderboard.find(r => r.user_id === myId);
 
       if (cloudMe && (
         (Number(cloudMe.total_questions) || 0) > this.state.totalQuestions ||
@@ -3326,15 +3621,122 @@ const StreakSystem = {
           this.fetchLeaderboard(false);
         })
         .subscribe();
+      DocLibrary.supabase
+        .channel('public:documents_leaderboard')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'documents' }, () => {
+          DocLibrary.fetchRemoteDocs(false);
+        })
+        .subscribe();
     } catch {}
   },
 
+  getContributorTier(count) {
+    if (count >= 20) return { icon: '👑', label: 'Huyền thoại kho đề' };
+    if (count >= 10) return { icon: '💎', label: 'Đại sứ tri thức' };
+    if (count >= 5) return { icon: '🏅', label: 'Học giả chia sẻ' };
+    if (count >= 3) return { icon: '📘', label: 'Cộng tác viên tích cực' };
+    if (count >= 1) return { icon: '🌱', label: 'Người tiên phong' };
+    return { icon: '📚', label: 'Gửi đề đầu tiên để lên hạng' };
+  },
+
+  updateTabHeaderAndSummary() {
+    const isDocs = this.activeTab === 'docs';
+    document.getElementById('lbTabStreak')?.classList.toggle('active', !isDocs);
+    document.getElementById('lbTabDocs')?.classList.toggle('active', isDocs);
+    document.getElementById('streakSummaryBox')?.classList.toggle('hidden', isDocs);
+    document.getElementById('docsContribSummaryBox')?.classList.toggle('hidden', !isDocs);
+
+    const iconEl = document.getElementById('leaderboardHeaderIcon');
+    const titleEl = document.getElementById('leaderboardHeaderTitle');
+    const subEl = document.getElementById('leaderboardSyncSubtitle');
+
+    if (isDocs) {
+      const rows = DocLibrary.getContributorsLeaderboard();
+      const myRow = rows.find(r => r.isMe);
+      const myApproved = myRow ? myRow.count : 0;
+      const tier = this.getContributorTier(myApproved);
+
+      if (iconEl) iconEl.textContent = '📚';
+      if (titleEl) titleEl.textContent = 'BXH Đóng góp tài liệu';
+      if (subEl) subEl.textContent = `${rows.length} thành viên · ${DocLibrary.state.remoteDocs.length} tài liệu đã duyệt`;
+
+      const cntEl = document.getElementById('contribMyApprovedCount');
+      const tierIconEl = document.getElementById('contribTierIcon');
+      const tierLblEl = document.getElementById('contribMyTierLabel');
+      if (cntEl) cntEl.textContent = `${myApproved} tài liệu`;
+      if (tierIconEl) tierIconEl.textContent = tier.icon;
+      if (tierLblEl) tierLblEl.textContent = tier.label;
+    } else {
+      if (iconEl) iconEl.textContent = '🏆';
+      if (titleEl) titleEl.textContent = 'Bảng xếp hạng Chuỗi lửa';
+      if (subEl) {
+        subEl.textContent = this.leaderboard.length
+          ? `Đã đồng bộ ${this.leaderboard.length} học viên · ≥ 3 câu/ngày`
+          : 'Hỏi AI ≥ 3 câu/ngày để giữ lửa';
+      }
+    }
+  },
+
+  renderDocsLeaderboardList() {
+    const box = document.getElementById('leaderboardList');
+    if (!box) return;
+
+    if (DocLibrary.state.isLoadingRemote && !DocLibrary.state.remoteDocs.length) {
+      box.innerHTML = `<div class="text-xs text-center py-6" style="color: var(--text-muted);">⏳ Đang tổng hợp đóng góp tài liệu...</div>`;
+      return;
+    }
+
+    const rows = DocLibrary.getContributorsLeaderboard();
+    if (!rows.length) {
+      box.innerHTML = `
+        <div class="text-center py-6 px-3 space-y-2.5">
+          <div class="text-2xl">🌟</div>
+          <div class="text-xs font-semibold">Chưa có tài liệu cộng đồng nào được duyệt</div>
+          <div class="text-[11px]" style="color: var(--text-muted);">Hãy gửi tài liệu đầu tiên để ghi tên ở hạng 🥇 trên bảng xếp hạng!</div>
+          <button onclick="DocLibrary.openUploadModal()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold" style="background-color: var(--accent); color: #fff;">📤 Gửi tài liệu ngay</button>
+        </div>`;
+      return;
+    }
+
+    box.innerHTML = rows.slice(0, 30).map((row, idx) => {
+      const rank = idx + 1;
+      const rankBadge = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
+      const tier = this.getContributorTier(row.count);
+
+      return `
+        <div class="px-3 py-2 rounded-2xl border flex items-center justify-between gap-2 transition-colors" style="background-color: ${row.isMe ? 'var(--accent-soft)' : 'var(--bg-surface)'}; border-color: ${row.isMe ? 'var(--accent)' : 'var(--border-subtle)'};">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-6 text-center text-xs font-bold shrink-0">${rankBadge}</span>
+            <div class="min-w-0">
+              <div class="text-xs font-semibold truncate flex items-center gap-1">
+                <span class="truncate">${Renderer.escapeHtml(row.name)}</span>
+                ${row.isMe ? '<span class="text-[10px] px-1.5 py-0.2 rounded-full bg-red-500/15 text-red-600 dark:text-red-300 shrink-0">Bạn</span>' : ''}
+              </div>
+              <div class="text-[10px] flex items-center gap-1 truncate" style="color: var(--text-muted);">
+                <span>${tier.icon} ${tier.label}</span>
+                ${row.subjectCount > 1 ? `<span>· ${row.subjectCount} môn</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="px-2.5 py-1 rounded-full text-xs font-bold shrink-0 flex items-center gap-1 bg-blue-500/15 text-blue-600 dark:text-blue-300">
+            <span>📄</span>
+            <span>${row.count}</span>
+          </div>
+        </div>`;
+    }).join('');
+  },
+
   renderLeaderboardList() {
+    this.updateTabHeaderAndSummary();
+    if (this.activeTab === 'docs') {
+      this.renderDocsLeaderboardList();
+      return;
+    }
+
     const box = document.getElementById('leaderboardList');
     if (!box) return;
 
     const myId = this.getClientId();
-    const customName = Memory.userName().toLowerCase();
     const today = this.getDateKey(0);
     const yesterday = this.getDateKey(-1);
 
@@ -3346,7 +3748,7 @@ const StreakSystem = {
       };
     });
 
-    const hasMe = rows.some(r => r.user_id === myId || (customName && String(r.user_name || '').trim().toLowerCase() === customName));
+    const hasMe = rows.some(r => r.user_id === myId);
     if (!hasMe) {
       rows.push({
         user_id: myId,
@@ -3370,7 +3772,7 @@ const StreakSystem = {
 
     box.innerHTML = errBanner + rows.slice(0, 30).map((row, idx) => {
       const rank = idx + 1;
-      const isMe = row.user_id === myId || (customName && String(row.user_name || '').trim().toLowerCase() === customName);
+      const isMe = row.user_id === myId;
       const rankBadge = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
       const milestone = this.getHighestMilestone(Math.max(row.effective_streak, row.best_streak || 0));
 
@@ -3593,11 +3995,26 @@ const App = {
     this.renderCurrentChat();
     this.showToast('Đã xóa cuộc trò chuyện.');
   },
-  setGeneratingUI(active) {
+  setGeneratingUI(active, statusLabel = null) {
     State.isGenerating = active;
     document.getElementById('sendIcon').classList.toggle('hidden', active);
     document.getElementById('stopIcon').classList.toggle('hidden', !active);
     document.getElementById('sendBtn').title = active ? 'Dừng tạo câu trả lời' : 'Gửi bài';
+
+    const santaBar = document.getElementById('santaLoadingBar');
+    const santaTxt = document.getElementById('santaLoadingText');
+    if (santaBar) {
+      santaBar.classList.toggle('hidden', !active);
+    }
+    if (active && santaTxt) {
+      santaTxt.textContent = statusLabel || (
+        State.currentMode === 'mcq'
+          ? 'Ông già Noel đang quét đề trắc nghiệm & chốt đáp án...'
+          : State.currentMode === 'draw'
+            ? 'Ông già Noel đang vẽ hình minh họa & chở lời giải tới...'
+            : 'Ông già Noel đang kéo quà & lời giải chi tiết tới cho bạn...'
+      );
+    }
   },
   stopGeneration() {
     if (State.abortController) {
@@ -3699,6 +4116,8 @@ const App = {
           if (streamMsgIndex === -1) {
             activeChat.messages.push({ role: 'model', text: partialText, mode: msgMode, isStreaming: true });
             streamMsgIndex = activeChat.messages.length - 1;
+            const santaTxt = document.getElementById('santaLoadingText');
+            if (santaTxt) santaTxt.textContent = 'Ông già Noel đang giao từng dòng lời giải cho bạn... 🎁';
             this.renderCurrentChat(false);
           } else {
             activeChat.messages[streamMsgIndex].text = partialText;
@@ -3848,8 +4267,8 @@ const App = {
 
     if (showTyping) {
       const loadingText = State.currentMode === 'mcq'
-        ? 'HN Maths đang quét đề & chốt đáp án'
-        : 'HN Maths đang phân tích & giải bài';
+        ? '🎅 HN Maths đang quét đề & chốt đáp án'
+        : '🎅 HN Maths đang phân tích & chuẩn bị quà lời giải';
       html += `
         <div class="flex items-start gap-3 sm:gap-4">
           <div class="w-9 h-9 shrink-0">
