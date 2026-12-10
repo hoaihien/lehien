@@ -869,7 +869,6 @@
       </button>
     </div>
   </div>
-        </button>
         <button id="mode-mcq" onclick="App.setMode('mcq')" class="mode-pill px-2.5 sm:px-3 py-1 rounded-full text-xs flex items-center gap-1 transition-all" title="Chế độ trắc nghiệm: Quét đề và chốt đáp án chính xác">
           <span>🎯</span><span>Trắc nghiệm</span>
         </button>
@@ -2862,7 +2861,7 @@ const ImagePipeline = {
           const sw = cropRect ? cropRect.w : img.width;
           const sh = cropRect ? cropRect.h : img.height;
 
-          const MAX_DIM = 1024;
+          const MAX_DIM = 896;
           let width = sw;
           let height = sh;
           if (width > MAX_DIM || height > MAX_DIM) {
@@ -2881,7 +2880,7 @@ const ImagePipeline = {
             await this.enhanceAsync(ctx, width, height, filterMode === 'bw_scan');
           }
 
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
           resolve({
             file,
             width,
@@ -3452,13 +3451,9 @@ CHẾ ĐỘ TÓM TẮT & KIẾN THỨC CÁC MÔN XÃ HỘI (LỊCH SỬ · ĐỊ
     if (allowThinking && /2\.5|3\.5/.test(modelName) && !modelName.includes('lite')) {
       let budget = 0;
       if (mode === 'direct' || complexity === 'deep') {
-        budget = 1024;
-      } else if (mode === 'fast' || mode === 'mcq' || mode === 'social' || complexity === 'low') {
-        budget = 0;
+        budget = 768;
       } else if (mode === 'hint') {
-        budget = 256;
-      } else if (complexity === 'high') {
-        budget = 384;
+        budget = 192;
       }
       generationConfig.thinkingConfig = { thinkingBudget: budget };
     }
@@ -3532,7 +3527,8 @@ CHẾ ĐỘ TÓM TẮT & KIẾN THỨC CÁC MÔN XÃ HỘI (LỊCH SỬ · ĐỊ
   },
 
   async generate(contents, systemInstruction, mode, complexity, signal, onChunk) {
-    const candidateModels = (mode === 'fast' || mode === 'mcq' || complexity === 'low')
+    const useLiteFirst = !['direct', 'draw'].includes(mode) && complexity !== 'deep' && complexity !== 'high';
+    const candidateModels = useLiteFirst
       ? [Config.FAST_MODEL, Config.DEFAULT_MODEL, ...Config.FALLBACK_MODELS]
       : [Config.DEFAULT_MODEL, ...Config.FALLBACK_MODELS];
 
@@ -4590,19 +4586,26 @@ const App = {
     else this.sendMessage();
   },
 
+  lastStreamRenderTime: 0,
   scheduleStreamRender(msgIndex) {
     if (this.streamRenderPending) return;
     this.streamRenderPending = true;
-    requestAnimationFrame(() => {
-      this.streamRenderPending = false;
-      const activeChat = State.chats.find(c => c.id === State.activeChatId);
-      const msg = activeChat?.messages?.[msgIndex];
-      const targetEl = document.getElementById(`streamMsgContent_${msgIndex}`);
-      if (msg && targetEl) {
-        targetEl.innerHTML = Renderer.parseMarkdown(msg.text, msgIndex);
-        this.scheduleScrollToBottom();
-      }
-    });
+    const now = performance.now();
+    const delay = Math.max(0, 75 - (now - this.lastStreamRenderTime));
+
+    setTimeout(() => {
+      requestAnimationFrame(() => {
+        this.streamRenderPending = false;
+        this.lastStreamRenderTime = performance.now();
+        const activeChat = State.chats.find(c => c.id === State.activeChatId);
+        const msg = activeChat?.messages?.[msgIndex];
+        const targetEl = document.getElementById(`streamMsgContent_${msgIndex}`);
+        if (msg && targetEl) {
+          targetEl.innerHTML = Renderer.parseMarkdown(msg.text, msgIndex);
+          this.scheduleScrollToBottom();
+        }
+      });
+    }, delay);
   },
 
   async sendMessage(overrideText = null) {
@@ -4674,7 +4677,7 @@ const App = {
     this.renderSidebarHistory();
     this.renderCurrentChat(true);
 
-    const historyWindow = (msgMode === 'fast' || complexity === 'low') ? -2 : (complexity === 'deep' ? -8 : -5);
+    const historyWindow = (msgMode === 'fast' || complexity === 'low') ? -2 : (complexity === 'deep' ? -6 : -4);
     const apiContents = activeChat.messages.slice(historyWindow).map(m => {
       const parts = [];
       let fullText = m.text || '';
