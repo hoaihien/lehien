@@ -9,20 +9,15 @@ export async function onRequestPost(context) {
   const SUPABASE_SERVICE_KEY = env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!BOT_TOKEN || !ADMIN_CHAT_ID || !SUPABASE_URL || !SUPABASE_SERVICE_KEY) {
-    const missing = [
-      !BOT_TOKEN && 'TELEGRAM_BOT_TOKEN',
-      !ADMIN_CHAT_ID && 'TELEGRAM_ADMIN_CHAT_ID',
-      !SUPABASE_URL && 'SUPABASE_URL',
-      !SUPABASE_SERVICE_KEY && 'SUPABASE_SERVICE_ROLE_KEY'
-    ].filter(Boolean);
-    return new Response(JSON.stringify({ error: `Thiếu biến môi trường: ${missing.join(', ')}` }), { status: 500, headers: jsonHeaders });
+    return new Response(JSON.stringify({ error: 'Thiếu biến môi trường Telegram/Supabase' }), { status: 500, headers: jsonHeaders });
   }
 
-  // TRƯỜNG HỢP 1: Admin bấm nút [Duyệt] hoặc [Từ chối] trên Telegram (Webhook)
+  // TRƯỜNG HỢP 1: Admin bấm nút trên Telegram (Webhook)
   if (body.callback_query) {
     const cb = body.callback_query;
     const [action, recordId] = (cb.data || '').split(':');
 
+    // 1A. Duyệt / Từ chối kiến thức AI (bảng ai_knowledge)
     if ((action === 'approve_kb' || action === 'reject_kb') && recordId) {
       const newStatus = action === 'approve_kb' ? 'approved' : 'rejected';
 
@@ -55,7 +50,68 @@ export async function onRequestPost(context) {
         headers: jsonHeaders,
         body: JSON.stringify({ callback_query_id: cb.id, text: statusLabel })
       });
+      return new Response('OK', { status: 200 });
     }
+
+    // 1B. Duyệt / Từ chối tài liệu đề thi (bảng documents)
+    if ((action === 'approve' || action === 'reject' || action === 'approve_doc' || action === 'reject_doc') && recordId) {
+      const isApprove = action.startsWith('approve');
+      const newStatus = isApprove ? 'approved' : 'rejected';
+      const adminName = cb.from?.first_name || 'Admin';
+
+      const checkRes = await fetch(`${SUPABASE_URL}/rest/v1/documents?id=eq.${recordId}&select=id`, {
+        headers: {
+          'apikey': SUPABASE_SERVICE_KEY,
+          'Authorization': `Bearer ${SUPABASE_SERVICE_KEY}`
+        }
+      });
+      const rows = await checkRes.json().catch(() => []);
+
+      if (!Array.isArray(rows) || !rows.length) {
+        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/answerCallbackQuery`, {
+          method: 'POST',
+          headers: jsonHeaders,
+          body: JSON.stringify({
+            callback_query_id: cb.id,
+            text: 'Tài liệu không còn tồn tại trong hệ thống.',
+            show_alert: true
+          })
+        });
+        return new Response('OK', { status: 200 });
+      }
+
+      await fetch(`${SUPABASE_URL}/rest/v1/documents?id=eq.${recordId}`, {
+        method: 'PATCH',
+        headers: {
+          'apikey': SUPABASE_SERVICE_KEY,
+          'Authorization': `Bearer ${SUPABASE_SERVICE_KEY}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ status: newStatus })
+      });
+
+      const statusLabel = isApprove
+        ? `✅ ĐÃ DUYỆT LÊN WEB (bởi ${adminName})`
+        : `❌ ĐÃ TỪ CHỐI (bởi ${adminName})`;
+
+      await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/editMessageText`, {
+        method: 'POST',
+        headers: jsonHeaders,
+        body: JSON.stringify({
+          chat_id: cb.message.chat.id,
+          message_id: cb.message.message_id,
+          text: `${cb.message.text}\n\n━━━━━━━━━━━━━━\n${statusLabel}`
+        })
+      });
+
+      await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/answerCallbackQuery`, {
+        method: 'POST',
+        headers: jsonHeaders,
+        body: JSON.stringify({ callback_query_id: cb.id, text: statusLabel })
+      });
+      return new Response('OK', { status: 200 });
+    }
+
     return new Response('OK', { status: 200 });
   }
 
@@ -80,13 +136,9 @@ export async function onRequestPost(context) {
     });
 
     const inserted = await insRes.json().catch(() => null);
-    if (!insRes.ok) {
-      return new Response(JSON.stringify({ error: 'Supabase từ chối lưu', detail: inserted }), { status: 500, headers: jsonHeaders });
-    }
-
     const record = Array.isArray(inserted) ? inserted[0] : null;
-    if (!record?.id) {
-      return new Response(JSON.stringify({ error: 'Không lấy được ID từ Supabase', detail: inserted }), { status: 500, headers: jsonHeaders });
+    if (!insRes.ok || !record?.id) {
+      return new Response(JSON.stringify({ error: 'Supabase từ chối lưu', detail: inserted }), { status: 500, headers: jsonHeaders });
     }
 
     const textMsg =
@@ -94,7 +146,7 @@ export async function onRequestPost(context) {
       `👤 Người gửi: ${author}\n` +
       `📝 Nội dung:\n"${content}"`;
 
-    const tgRes = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+    await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
       method: 'POST',
       headers: jsonHeaders,
       body: JSON.stringify({
@@ -108,11 +160,6 @@ export async function onRequestPost(context) {
         }
       })
     });
-
-    const tgData = await tgRes.json().catch(() => ({}));
-    if (!tgRes.ok || !tgData.ok) {
-      return new Response(JSON.stringify({ error: 'Lỗi gửi tin nhắn Telegram', detail: tgData }), { status: 500, headers: jsonHeaders });
-    }
 
     return new Response(JSON.stringify({ ok: true, id: record.id }), { status: 200, headers: jsonHeaders });
   }
