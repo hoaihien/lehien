@@ -1,14 +1,21 @@
 export async function onRequestPost(context) {
   const { request, env } = context;
+  const jsonHeaders = { 'Content-Type': 'application/json' };
   const body = await request.json().catch(() => ({}));
 
   const BOT_TOKEN = env.TELEGRAM_BOT_TOKEN;
   const ADMIN_CHAT_ID = env.TELEGRAM_ADMIN_CHAT_ID;
   const SUPABASE_URL = env.SUPABASE_URL;
-  const SUPABASE_SERVICE_KEY = env.SUPABASE_SERVICE_ROLE_KEY; // Dùng Service Role Key để cập nhật status
+  const SUPABASE_SERVICE_KEY = env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!BOT_TOKEN || !ADMIN_CHAT_ID || !SUPABASE_URL || !SUPABASE_SERVICE_KEY) {
-    return new Response(JSON.stringify({ error: 'Thiếu biến môi trường Telegram/Supabase' }), { status: 500 });
+    const missing = [
+      !BOT_TOKEN && 'TELEGRAM_BOT_TOKEN',
+      !ADMIN_CHAT_ID && 'TELEGRAM_ADMIN_CHAT_ID',
+      !SUPABASE_URL && 'SUPABASE_URL',
+      !SUPABASE_SERVICE_KEY && 'SUPABASE_SERVICE_ROLE_KEY'
+    ].filter(Boolean);
+    return new Response(JSON.stringify({ error: `Thiếu biến môi trường: ${missing.join(', ')}` }), { status: 500, headers: jsonHeaders });
   }
 
   // TRƯỜNG HỢP 1: Admin bấm nút [Duyệt] hoặc [Từ chối] trên Telegram (Webhook)
@@ -19,7 +26,6 @@ export async function onRequestPost(context) {
     if ((action === 'approve_kb' || action === 'reject_kb') && recordId) {
       const newStatus = action === 'approve_kb' ? 'approved' : 'rejected';
 
-      // Cập nhật trạng thái trong Supabase
       await fetch(`${SUPABASE_URL}/rest/v1/ai_knowledge?id=eq.${recordId}`, {
         method: 'PATCH',
         headers: {
@@ -34,10 +40,9 @@ export async function onRequestPost(context) {
         ? '✅ ĐÃ DUYỆT — Đã thêm vào não bộ AI cho toàn bộ người dùng!'
         : '❌ ĐÃ TỪ CHỐI — Không áp dụng kiến thức này.';
 
-      // Sửa tin nhắn Telegram để xóa nút bấm & báo kết quả
       await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/editMessageText`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: jsonHeaders,
         body: JSON.stringify({
           chat_id: cb.message.chat.id,
           message_id: cb.message.message_id,
@@ -47,7 +52,7 @@ export async function onRequestPost(context) {
 
       await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/answerCallbackQuery`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: jsonHeaders,
         body: JSON.stringify({ callback_query_id: cb.id, text: statusLabel })
       });
     }
@@ -60,10 +65,9 @@ export async function onRequestPost(context) {
     const author = String(body.author || 'Thành viên HN Maths').trim().slice(0, 50);
 
     if (content.length < 5) {
-      return new Response(JSON.stringify({ error: 'Nội dung quá ngắn' }), { status: 400 });
+      return new Response(JSON.stringify({ error: 'Nội dung quá ngắn' }), { status: 400, headers: jsonHeaders });
     }
 
-    // 1. Lưu bản ghi pending vào Supabase để lấy ID
     const insRes = await fetch(`${SUPABASE_URL}/rest/v1/ai_knowledge`, {
       method: 'POST',
       headers: {
@@ -75,21 +79,24 @@ export async function onRequestPost(context) {
       body: JSON.stringify([{ content, author, status: 'pending' }])
     });
 
-    const inserted = await insRes.json();
-    const record = Array.isArray(inserted) ? inserted[0] : null;
-    if (!record?.id) {
-      return new Response(JSON.stringify({ error: 'Không lưu được vào Supabase' }), { status: 500 });
+    const inserted = await insRes.json().catch(() => null);
+    if (!insRes.ok) {
+      return new Response(JSON.stringify({ error: 'Supabase từ chối lưu', detail: inserted }), { status: 500, headers: jsonHeaders });
     }
 
-    // 2. Gửi tin nhắn kèm nút Inline Keyboard về Telegram của Admin
+    const record = Array.isArray(inserted) ? inserted[0] : null;
+    if (!record?.id) {
+      return new Response(JSON.stringify({ error: 'Không lấy được ID từ Supabase', detail: inserted }), { status: 500, headers: jsonHeaders });
+    }
+
     const textMsg =
       `🧠 ĐỀ XUẤT DẠY KIẾN THỨC MỚI CHO AI\n` +
       `👤 Người gửi: ${author}\n` +
       `📝 Nội dung:\n"${content}"`;
 
-    await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+    const tgRes = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: jsonHeaders,
       body: JSON.stringify({
         chat_id: ADMIN_CHAT_ID,
         text: textMsg,
@@ -102,10 +109,12 @@ export async function onRequestPost(context) {
       })
     });
 
-    return new Response(JSON.stringify({ ok: true, id: record.id }), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' }
-    });
+    const tgData = await tgRes.json().catch(() => ({}));
+    if (!tgRes.ok || !tgData.ok) {
+      return new Response(JSON.stringify({ error: 'Lỗi gửi tin nhắn Telegram', detail: tgData }), { status: 500, headers: jsonHeaders });
+    }
+
+    return new Response(JSON.stringify({ ok: true, id: record.id }), { status: 200, headers: jsonHeaders });
   }
 
   return new Response('Bad Request', { status: 400 });
