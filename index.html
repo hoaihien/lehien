@@ -111,6 +111,10 @@
 <!-- Marked.js (Markdown Rendering) -->
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 
+<!-- PDF.js & Mammoth.js (Đọc nội dung file PDF & DOCX trực tiếp trên trình duyệt) -->
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+
 <style>
   :root {
     --bg-main: #f5f9ff;
@@ -631,7 +635,7 @@
           <span>HN Maths</span>
           <span id="brandSeasonalIcon" class="text-xs" title="Phiên bản Giáng sinh">🎄</span>
         </div>
-        <div class="text-[11px]" style="color: var(--text-muted);">Toán · Lý · Hóa · Sinh AI</div>
+        <div class="text-[11px]" style="color: var(--text-muted);">Tự nhiên &amp; Xã hội AI</div>
       </div>
     </div>
     <button onclick="App.toggleSidebar(false)" class="lg:hidden p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label="Đóng thanh bên">
@@ -675,6 +679,10 @@
     <button onclick="App.openNameModal()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition-colors hover:bg-black/5 dark:hover:bg-white/5">
       <span class="flex items-center gap-3 min-w-0"><span>👤</span><span id="userNameLabel" class="truncate">Nhập tên của bạn</span></span>
       <span class="text-xs" style="color: var(--text-muted);">Đổi</span>
+    </button>
+    <button onclick="UserHabits.openModal()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition-colors hover:bg-black/5 dark:hover:bg-white/5">
+      <span class="flex items-center gap-3 min-w-0"><span>✨</span><span class="truncate">Cá nhân hóa &amp; Thói quen</span></span>
+      <span id="habitsBadge" class="text-xs px-2 py-0.5 rounded-full" style="background-color: var(--bg-surface-hover); color: var(--text-muted);">Mới</span>
     </button>
     <button onclick="App.openKnowledgeModal()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition-colors hover:bg-black/5 dark:hover:bg-white/5">
       <span class="flex items-center gap-3"><span>🧠</span><span>Kiến thức đã dạy AI</span></span>
@@ -744,7 +752,7 @@
           Chào bạn! Mình là <span class="gemini-gradient-text">HN Maths</span>
         </h1>
         <p class="text-sm sm:text-base max-w-xl mb-6" style="color: var(--text-secondary);">
-          Trợ lý AI chuyên sâu <strong>Toán · Vật Lý · Hóa Học · Sinh Học</strong>. Phản hồi siêu tốc theo thời gian thực, hỗ trợ khoanh vùng ảnh đề bài và vẽ đồ thị tương tác chính xác.
+          Trợ lý AI toàn diện cho <strong>Toán · Lý · Hóa · Sinh</strong> và <strong>tóm tắt các môn Xã hội (Sử · Địa · Văn · GDCD)</strong>. Hỗ trợ đính kèm nhiều ảnh &amp; file tài liệu, đồng thời tự ghi nhớ thói quen học tập của riêng bạn.
         </p>
 
         <!-- Subject Badges -->
@@ -753,6 +761,10 @@
           <span class="px-3 py-1 rounded-full backdrop-blur-sm border" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">⚛️ Vật Lý</span>
           <span class="px-3 py-1 rounded-full backdrop-blur-sm border" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">🧪 Hóa Học</span>
           <span class="px-3 py-1 rounded-full backdrop-blur-sm border" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">🧬 Sinh Học</span>
+          <span class="px-3 py-1 rounded-full backdrop-blur-sm border" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">📜 Lịch Sử</span>
+          <span class="px-3 py-1 rounded-full backdrop-blur-sm border" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">🌍 Địa Lý</span>
+          <span class="px-3 py-1 rounded-full backdrop-blur-sm border" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">📖 Ngữ Văn</span>
+          <span class="px-3 py-1 rounded-full backdrop-blur-sm border" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">⚖️ GDCD / KT&amp;PL</span>
         </div>
 
         <!-- Sample Prompts -->
@@ -781,11 +793,11 @@
             </div>
           </button>
 
-          <button onclick="App.useSamplePrompt('auto', 'Ở đậu Hà Lan, alen A quy định hạt vàng trội hoàn toàn so với alen a quy định hạt xanh. Cho cây hạt vàng dị hợp tự thụ phấn, xác định tỉ lệ kiểu gen và tỉ lệ kiểu hình ở đời con $F_1$.')" class="p-4 rounded-2xl border transition-all hover:shadow-md flex items-start gap-3 backdrop-blur-sm" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-            <span class="text-xl mt-0.5">🧬</span>
+          <button onclick="App.useSamplePrompt('social', 'Tóm tắt trọng tâm Cách mạng tháng Tám năm 1945 ở Việt Nam theo bối cảnh, diễn biến chính, nguyên nhân thắng lợi và ý nghĩa lịch sử.')" class="p-4 rounded-2xl border transition-all hover:shadow-md flex items-start gap-3 backdrop-blur-sm" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+            <span class="text-xl mt-0.5">📜</span>
             <div>
-              <div class="text-sm font-semibold mb-0.5">Sinh Học — Quy luật di truyền</div>
-              <div class="text-xs" style="color: var(--text-secondary);">Viết sơ đồ lai $P \to F_1$ và biện luận tỉ lệ kiểu hình</div>
+              <div class="text-sm font-semibold mb-0.5">Môn Xã Hội — Tóm tắt trọng tâm</div>
+              <div class="text-xs" style="color: var(--text-secondary);">Tóm tắt Lịch sử, Địa lý, Ngữ văn, GDCD có mốc &amp; bảng so sánh</div>
             </div>
           </button>
         </div>
@@ -817,33 +829,27 @@
         <button id="mode-draw" onclick="App.setMode('draw')" class="mode-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Vẽ hình học, mạch điện, đồ thị tương tác kèm lời giải kỹ lưỡng">
           <span>📐</span><span>Vẽ hình &amp; giải</span>
         </button>
+        <button id="mode-social" onclick="App.setMode('social')" class="mode-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Tóm tắt kiến thức trọng tâm Lịch sử, Địa lý, Ngữ văn, GDCD / Kinh tế & Pháp luật">
+          <span>📝</span><span>Tóm tắt Xã hội</span>
+        </button>
       </div>
 
       <!-- Input Box -->
       <div class="rounded-3xl border p-2.5 transition-all backdrop-blur-md" style="background-color: var(--bg-surface); border-color: var(--border-subtle); box-shadow: var(--shadow-composer);">
-        <!-- Pending Image Preview + Cropper Button -->
-        <div id="imagePreviewBar" class="hidden px-2 pb-2.5 mb-2 border-b flex items-center justify-between gap-3 flex-wrap" style="border-color: var(--border-subtle);">
-          <div class="flex items-center gap-3">
-            <div class="relative">
-              <img id="imagePreviewThumb" src="" alt="Xem trước đề bài" class="h-14 w-14 object-cover rounded-xl border" style="border-color: var(--border-subtle);" />
-              <button onclick="App.clearPendingImage()" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center shadow hover:bg-red-600" title="Xóa ảnh">✕</button>
-            </div>
-            <div class="text-xs">
-              <div class="font-medium">Đã đính kèm ảnh đề bài</div>
-              <div id="imageInfoText" style="color: var(--text-muted);">Đã tối ưu thị giác máy tính</div>
+        <!-- Pending Attachments Preview (Multiple Images + Files) -->
+        <div id="attachmentPreviewBar" class="hidden px-2 pb-2.5 mb-2 border-b space-y-2" style="border-color: var(--border-subtle);">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div id="attachmentSummaryText" class="text-xs font-medium" style="color: var(--text-secondary);">Đã đính kèm</div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <select id="cvFilterSelect" onchange="App.reprocessAllPendingImages()" class="hidden text-xs px-2.5 py-1 rounded-xl border outline-none cursor-pointer" style="background-color: var(--bg-card); border-color: var(--border-subtle); color: var(--text-secondary);" title="Thuật toán xử lý ảnh đọc chữ toán/khoa học">
+                <option value="smart_ocr">✨ Siêu nét chữ &amp; công thức</option>
+                <option value="bw_scan">📄 Quét tài liệu tương phản cao</option>
+                <option value="original">🖼️ Giữ màu ảnh gốc</option>
+              </select>
+              <button type="button" onclick="App.clearAllAttachments()" class="text-xs px-2.5 py-1 rounded-xl border hover:bg-red-500/10 text-red-600 dark:text-red-300 transition-colors" style="border-color: var(--border-subtle);">🗑️ Xóa hết</button>
             </div>
           </div>
-
-          <div class="flex items-center gap-2 flex-wrap">
-            <button type="button" onclick="CropperModal.open()" class="text-xs px-2.5 py-1.5 rounded-xl border font-medium flex items-center gap-1 hover:opacity-90 transition-all" style="background-color: var(--accent-soft); border-color: var(--accent); color: var(--accent-text);" title="Khoanh vùng đúng câu hỏi cần giải">
-              <span>✂️</span><span>Cắt vùng đề</span>
-            </button>
-            <select id="cvFilterSelect" onchange="App.reprocessPendingImage()" class="text-xs px-2.5 py-1.5 rounded-xl border outline-none cursor-pointer" style="background-color: var(--bg-card); border-color: var(--border-subtle); color: var(--text-secondary);" title="Thuật toán xử lý ảnh đọc chữ toán/khoa học">
-              <option value="smart_ocr">✨ Siêu nét chữ &amp; công thức</option>
-              <option value="bw_scan">📄 Quét tài liệu tương phản cao</option>
-              <option value="original">🖼️ Giữ màu ảnh gốc</option>
-            </select>
-          </div>
+          <div id="attachmentItemsList" class="flex items-center gap-2.5 flex-wrap max-h-36 overflow-y-auto pt-1"></div>
         </div>
 
         <!-- Quick Math/Chem Symbol Bar -->
@@ -863,22 +869,27 @@
         </div>
 
         <!-- Input Row -->
-        <div class="flex items-end gap-1.5">
-          <input type="file" id="mathImageInput" accept="image/*" class="hidden" onchange="App.handleImageFileSelect(event)" />
+        <div class="flex items-end gap-1">
+          <input type="file" id="mathImageInput" accept="image/*" multiple class="hidden" onchange="App.handleImageFileSelect(event)" />
           <input type="file" id="cameraCaptureInput" accept="image/*" capture="environment" class="hidden" onchange="App.handleImageFileSelect(event, true)" />
+          <input type="file" id="chatFileInput" accept=".pdf,.docx,.txt,.md,.csv,.json,.xml,.html,.py,.js,.css" multiple class="hidden" onchange="App.handleDocFileSelect(event)" />
 
           <button onclick="document.getElementById('cameraCaptureInput').click()" class="p-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors shrink-0" style="color: var(--text-secondary);" title="Chụp ảnh đề bài trực tiếp">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
           </button>
 
-          <button onclick="document.getElementById('mathImageInput').click()" class="p-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors shrink-0" style="color: var(--text-secondary);" title="Chọn ảnh từ máy (hoặc dán Ctrl+V / kéo thả)">
+          <button onclick="document.getElementById('mathImageInput').click()" class="p-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors shrink-0" style="color: var(--text-secondary);" title="Chọn nhiều ảnh cùng lúc (hoặc dán Ctrl+V / kéo thả)">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+          </button>
+
+          <button onclick="document.getElementById('chatFileInput').click()" class="p-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors shrink-0" style="color: var(--text-secondary);" title="Đính kèm file tài liệu (PDF, DOCX, TXT, CSV, JSON...)">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" /></svg>
           </button>
 
           <textarea
             id="promptInput"
             rows="1"
-            placeholder="Nhập đề Toán, Lý, Hóa, Sinh hoặc dán ảnh (Ctrl+V)..."
+            placeholder="Nhập câu hỏi, tóm tắt môn Xã hội, hoặc đính kèm nhiều ảnh/file (Ctrl+V)..."
             class="flex-1 bg-transparent resize-none outline-none py-2 px-1 text-sm sm:text-base max-h-40 leading-relaxed"
             style="color: var(--text-primary);"
             oninput="App.autoResizeTextarea(this)"
@@ -1183,6 +1194,61 @@
   </div>
 </div>
 
+<!-- Modal: Cá nhân hóa & Thói quen học tập -->
+<div id="habitsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-sm" onclick="UserHabits.closeModal()">
+  <div class="w-full max-w-lg max-h-[88vh] rounded-3xl shadow-2xl border flex flex-col overflow-hidden" style="background-color: var(--bg-card); border-color: var(--border-subtle);" onclick="event.stopPropagation()">
+    <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
+      <div>
+        <div class="font-semibold text-base">✨ Cá nhân hóa &amp; Thói quen của bạn</div>
+        <div class="text-xs mt-0.5" style="color: var(--text-muted);">AI tự học thói quen từ các câu hỏi trước để trả lời đúng gu của riêng bạn (lưu cục bộ trên trình duyệt).</div>
+      </div>
+      <button onclick="UserHabits.closeModal()" class="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label="Đóng">✕</button>
+    </div>
+    <div class="p-5 overflow-y-auto space-y-4 text-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="habitStyleSelect" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Phong cách trả lời ưa thích</label>
+          <select id="habitStyleSelect" onchange="UserHabits.savePreferencesFromModal()" class="w-full px-3 py-2 rounded-xl border outline-none text-xs sm:text-sm" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);">
+            <option value="balanced">⚖️ Cân bằng (mạch lạc, đủ ý)</option>
+            <option value="concise">⚡ Ngắn gọn, đi thẳng trọng tâm</option>
+            <option value="detailed">📖 Chi tiết, giải thích cặn kẽ</option>
+          </select>
+        </div>
+        <div>
+          <label for="habitGradeSelect" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Cấp học / Mục tiêu</label>
+          <select id="habitGradeSelect" onchange="UserHabits.savePreferencesFromModal()" class="w-full px-3 py-2 rounded-xl border outline-none text-xs sm:text-sm" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);">
+            <option value="">🤖 Tự động nhận diện</option>
+            <option value="THCS (Lớp 6–9)">🏫 THCS (Lớp 6–9)</option>
+            <option value="THPT (Lớp 10–12 / Ôn thi TN)">🎓 THPT (Lớp 10–12 / Ôn thi TN)</option>
+            <option value="Ôn thi ĐGNL">🎯 Ôn thi ĐGNL</option>
+            <option value="Đại học">🏛️ Đại học</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="habitCustomNoteInput" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Ghi chú thói quen / yêu cầu riêng cho AI</label>
+        <textarea id="habitCustomNoteInput" rows="2" maxlength="300" placeholder="Ví dụ: Mình hay nhầm dấu khi giải phương trình, hãy nhắc mình kiểm tra lại ĐKXĐ; khi tóm tắt Sử hãy lập bảng mốc thời gian..." class="w-full px-3.5 py-2 rounded-xl border outline-none text-xs sm:text-sm resize-none" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);"></textarea>
+        <div class="flex justify-end mt-1.5">
+          <button type="button" onclick="UserHabits.savePreferencesFromModal(true)" class="px-3.5 py-1.5 rounded-full text-xs font-semibold" style="background-color: var(--accent); color: #fff;">💾 Lưu cá nhân hóa</button>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-2xl border space-y-2" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+        <div class="text-xs font-semibold" style="color: var(--text-secondary);">📊 Môn học &amp; chủ đề AI đã ghi nhớ từ bạn</div>
+        <div id="habitSubjectsList" class="flex flex-wrap gap-1.5 text-xs"></div>
+        <div class="text-xs font-semibold pt-1" style="color: var(--text-secondary);">🕒 Chủ đề hỏi gần đây</div>
+        <div id="habitRecentTopicsList" class="space-y-1 text-xs" style="color: var(--text-muted);"></div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 border-t" style="border-color: var(--border-subtle);">
+        <button type="button" onclick="UserHabits.reset()" class="text-xs text-red-500 hover:underline">🗑️ Xóa toàn bộ thói quen đã nhớ</button>
+        <button type="button" onclick="UserHabits.closeModal()" class="px-4 py-1.5 rounded-full text-xs border hover:bg-black/5 dark:hover:bg-white/10" style="border-color: var(--border-subtle); color: var(--text-secondary);">Đóng</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Modal: Kho kiến thức cộng đồng & tự học -->
 <div id="kbModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-sm" onclick="App.closeKnowledgeModal()">
   <div class="w-full max-w-lg max-h-[88vh] rounded-3xl shadow-2xl border flex flex-col overflow-hidden" style="background-color: var(--bg-card); border-color: var(--border-subtle);" onclick="event.stopPropagation()">
@@ -1278,6 +1344,10 @@ THÔNG TIN ĐỘI NGŨ SÁNG LẬP (chỉ dùng khi người dùng hỏi về HN
     draw: {
       label: '📐 Vẽ hình & giải',
       placeholder: 'Nhập bài hình học, mạch điện, đồ thị để mình vẽ minh họa và giải kỹ lưỡng...'
+    },
+    social: {
+      label: '📝 Tóm tắt Xã hội',
+      placeholder: 'Nhập bài/chủ đề Lịch sử, Địa lý, Ngữ văn, GDCD hoặc đính kèm file/ảnh tài liệu để tóm tắt...'
     }
   },
   MASCOT_URL: './mascot.png',
@@ -1295,7 +1365,9 @@ const State = {
   currentMode: 'auto',
   isGenerating: false,
   abortController: null,
-  pendingImage: { file: null, base64: null, mime: 'image/jpeg', dataUrl: null, width: 0, height: 0 },
+  pendingImages: [],
+  pendingFiles: [],
+  activeCropImageId: null,
   svgStore: {},
   plotStore: {},
   activeModalSvg: '',
@@ -1490,7 +1562,7 @@ const Storage = {
       try {
         const sanitized = State.chats.map(chat => ({
           ...chat,
-          messages: chat.messages.map(({ imageBase64, imagePreview, ...rest }) => rest)
+          messages: chat.messages.map(({ imageBase64, imagePreview, images, ...rest }) => rest)
         }));
         localStorage.setItem(Config.STORAGE_KEYS.CHATS, JSON.stringify(sanitized));
       } catch {}
@@ -1588,6 +1660,219 @@ const Memory = {
     const t = String(text || '').normalize('NFC').trim();
     const m = t.match(/^(?:bạn\s+)?(?:hãy\s+(?:ghi\s+nhớ|nhớ)|ghi\s+nhớ|nhớ\s+rằng)(?:\s+kiến\s+thức\s+này)?(?:\s+rằng)?\s*[:,\-–]?\s*([\s\S]{5,})$/i);
     return m ? m[1].trim() : null;
+  }
+};
+
+/* ============================================================
+   4.3. HỆ THỐNG CÁ NHÂN HÓA & GHI NHỚ THÓI QUEN NGƯỜI DÙNG
+   ============================================================ */
+const UserHabits = {
+  storageKey() {
+    const who = (Memory.userName() || (typeof StreakSystem !== 'undefined' ? StreakSystem.getClientId() : '') || 'guest').toLowerCase();
+    return `hn_maths_habits_v1::${who}`;
+  },
+
+  defaultData() {
+    return {
+      stylePref: 'balanced',
+      gradeLevel: '',
+      customNote: '',
+      topSubjects: {},
+      recentTopics: [],
+      modeUsage: {}
+    };
+  },
+
+  load() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(this.storageKey()) || 'null');
+      return parsed && typeof parsed === 'object' ? { ...this.defaultData(), ...parsed } : this.defaultData();
+    } catch {
+      return this.defaultData();
+    }
+  },
+
+  save(data) {
+    try { localStorage.setItem(this.storageKey(), JSON.stringify(data)); } catch {}
+    this.updateBadge();
+  },
+
+  observePrompt(text, mode) {
+    const h = this.load();
+    const clean = String(text || '').replace(/\s+/g, ' ').trim();
+    const lower = clean.toLowerCase();
+
+    if (mode) h.modeUsage[mode] = (h.modeUsage[mode] || 0) + 1;
+
+    if (/ngắn gọn|tóm tắt nhanh|ý chính thôi|ngắn thôi/i.test(lower)) {
+      h.stylePref = 'concise';
+    } else if (/giải chi tiết|kỹ lưỡng|từng bước rõ|giải thích kỹ/i.test(lower)) {
+      h.stylePref = 'detailed';
+    }
+
+    if (!h.gradeLevel) {
+      if (/lớp\s*(6|7|8|9)|thcs|vào\s*10/i.test(lower)) h.gradeLevel = 'THCS (Lớp 6–9)';
+      else if (/lớp\s*(10|11|12)|thpt|tốt nghiệp/i.test(lower)) h.gradeLevel = 'THPT (Lớp 10–12 / Ôn thi TN)';
+      else if (/đgnl|đánh giá năng lực/i.test(lower)) h.gradeLevel = 'Ôn thi ĐGNL';
+      else if (/đại học|giải tích|đại số tuyến tính|xác suất thống kê/i.test(lower)) h.gradeLevel = 'Đại học';
+    }
+
+    const subjectRules = [
+      ['Lịch Sử', /\blịch sử\b|\bsử\b|\bcách mạng\b|\bkháng chiến\b|\bthế chiến\b|\btriều đại\b/i],
+      ['Địa Lý', /\bđịa lý\b|\bđịa\b|\bkhí hậu\b|\bdân số\b|\bvùng kinh tế\b|\batlat\b/i],
+      ['Ngữ Văn', /\bngữ văn\b|\bvăn học\b|\btác phẩm\b|\bnhân vật\b|\bnghị luận\b|\bbài thơ\b/i],
+      ['GDCD / KT&PL', /\bgdcd\b|\bkinh tế và pháp luật\b|\bpháp luật\b|\bhiến pháp\b|\bcông dân\b/i],
+      ['Toán học', /\btoán\b|\bhàm số\b|\bphương trình\b|\btích phân\b|\bhình học\b|\bđạo hàm\b/i],
+      ['Vật Lý', /\bvật lý\b|\blý\b|\bdao động\b|\bmạch điện\b|\bcơ học\b|\bnhiệt học\b/i],
+      ['Hóa Học', /\bhóa học\b|\bhóa\b|\bphản ứng\b|\beste\b|\bmol\b|\baxit\b|\bbazơ\b/i],
+      ['Sinh Học', /\bsinh học\b|\bsinh\b|\bdi truyền\b|\badn\b|\btiến hóa\b|\bquần thể\b/i]
+    ];
+
+    for (const [subj, rx] of subjectRules) {
+      if (rx.test(lower)) h.topSubjects[subj] = (h.topSubjects[subj] || 0) + 1;
+    }
+
+    if (clean.length >= 8) {
+      const snippet = clean.slice(0, 85);
+      h.recentTopics = [snippet, ...(h.recentTopics || []).filter(t => t !== snippet)].slice(0, 8);
+    }
+
+    this.save(h);
+  },
+
+  buildPromptBlock() {
+    const h = this.load();
+    const topSubj = Object.entries(h.topSubjects || {})
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 4)
+      .map(([k, v]) => `${k} (${v} lần)`)
+      .join(', ');
+    const recent = (h.recentTopics || []).slice(0, 4).join(' | ');
+
+    const styleDesc = h.stylePref === 'concise'
+      ? 'Người dùng thích cách trả lời ngắn gọn, súc tích, gạch đầu dòng rõ ý.'
+      : h.stylePref === 'detailed'
+        ? 'Người dùng thích cách giải thích chi tiết, cặn kẽ từng bước.'
+        : 'Cân bằng giữa rõ ràng mạch lạc và đầy đủ ý.';
+
+    if (!topSubj && !recent && !h.gradeLevel && !h.customNote && h.stylePref === 'balanced') return '';
+
+    return `
+HỒ SƠ CÁ NHÂN HÓA & THÓI QUEN NGƯỜI DÙNG (dùng để điều chỉnh cách trình bày tự nhiên, phù hợp — không nhắc lại máy móc trừ khi hữu ích):
+- Phong cách trình bày: ${styleDesc}
+${h.gradeLevel ? `- Cấp học / mục tiêu: ${h.gradeLevel}` : ''}
+${topSubj ? `- Các môn thường hỏi: ${topSubj}` : ''}
+${recent ? `- Chủ đề quan tâm gần đây: ${recent}` : ''}
+${h.customNote ? `- Yêu cầu riêng của người dùng: ${h.customNote}` : ''}`;
+  },
+
+  updateBadge() {
+    const badge = document.getElementById('habitsBadge');
+    if (!badge) return;
+    const h = this.load();
+    const count = Object.keys(h.topSubjects || {}).length + (h.customNote ? 1 : 0);
+    badge.textContent = count > 0 ? `${count} mục` : 'Mới';
+  },
+
+  openModal() {
+    const h = this.load();
+    document.getElementById('habitStyleSelect').value = h.stylePref || 'balanced';
+    document.getElementById('habitGradeSelect').value = h.gradeLevel || '';
+    document.getElementById('habitCustomNoteInput').value = h.customNote || '';
+
+    const subjBox = document.getElementById('habitSubjectsList');
+    const entries = Object.entries(h.topSubjects || {}).sort((a, b) => b[1] - a[1]);
+    subjBox.innerHTML = entries.length
+      ? entries.map(([s, c]) => `<span class="px-2.5 py-1 rounded-full border" style="background-color: var(--bg-main); border-color: var(--border-subtle);">${Renderer.escapeHtml(s)} · <b>${c}</b></span>`).join('')
+      : `<span style="color: var(--text-muted);">Chưa có dữ liệu môn học — hãy bắt đầu hỏi bài nhé!</span>`;
+
+    const topicsBox = document.getElementById('habitRecentTopicsList');
+    topicsBox.innerHTML = (h.recentTopics || []).length
+      ? h.recentTopics.map(t => `<div class="truncate">• ${Renderer.escapeHtml(t)}</div>`).join('')
+      : `<div>Chưa có chủ đề gần đây.</div>`;
+
+    document.getElementById('habitsModal').classList.replace('hidden', 'flex');
+    App.toggleSidebar(false);
+  },
+
+  closeModal() {
+    document.getElementById('habitsModal').classList.replace('flex', 'hidden');
+  },
+
+  savePreferencesFromModal(notify = false) {
+    const h = this.load();
+    h.stylePref = document.getElementById('habitStyleSelect').value || 'balanced';
+    h.gradeLevel = document.getElementById('habitGradeSelect').value || '';
+    h.customNote = document.getElementById('habitCustomNoteInput').value.replace(/\s+/g, ' ').trim().slice(0, 300);
+    this.save(h);
+    if (notify) App.showToast('✨ Đã lưu cài đặt cá nhân hóa của bạn!');
+  },
+
+  reset() {
+    this.save(this.defaultData());
+    this.openModal();
+    App.showToast('🗑️ Đã đặt lại toàn bộ thói quen cá nhân hóa.');
+  }
+};
+
+/* ============================================================
+   4.4. TRÍCH XUẤT NỘI DUNG FILE ĐÍNH KÈM (PDF, DOCX, TXT, CSV...)
+   ============================================================ */
+const FileExtractor = {
+  MAX_FILE_BYTES: 15 * 1024 * 1024,
+  MAX_TEXT_CHARS: 24000,
+
+  async extract(file) {
+    if (file.size > this.MAX_FILE_BYTES) {
+      throw new Error(`File "${file.name}" vượt quá giới hạn 15MB.`);
+    }
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    let rawText = '';
+
+    if (ext === 'pdf') {
+      rawText = await this.extractPdf(file);
+    } else if (ext === 'docx') {
+      rawText = await this.extractDocx(file);
+    } else if (['txt', 'md', 'csv', 'json', 'xml', 'html', 'py', 'js', 'css'].includes(ext) || file.type.startsWith('text/')) {
+      rawText = await file.text();
+    } else {
+      throw new Error(`Định dạng .${ext || '?'} chưa hỗ trợ đọc trực tiếp. Hãy dùng PDF, DOCX, TXT, MD, CSV hoặc ảnh.`);
+    }
+
+    const cleaned = String(rawText || '').replace(/\r\n/g, '\n').trim();
+    const truncated = cleaned.length > this.MAX_TEXT_CHARS;
+    return {
+      id: 'file_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      file,
+      name: file.name,
+      ext: ext.toUpperCase(),
+      sizeText: DocLibrary.formatBytes(file.size),
+      textContent: truncated ? cleaned.slice(0, this.MAX_TEXT_CHARS) + '\n... [Đã rút gọn do file quá dài]' : cleaned,
+      truncated
+    };
+  },
+
+  async extractPdf(file) {
+    if (!window.pdfjsLib) throw new Error('Thư viện đọc PDF chưa tải xong, bạn thử lại sau giây lát nhé.');
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+    const buf = await file.arrayBuffer();
+    const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+    const maxPages = Math.min(pdf.numPages, 25);
+    const pages = [];
+    for (let i = 1; i <= maxPages; i++) {
+      const page = await pdf.getPage(i);
+      const content = await page.getTextContent();
+      const str = content.items.map(it => it.str).join(' ');
+      if (str.trim()) pages.push(`[Trang ${i}] ${str}`);
+    }
+    return pages.join('\n\n');
+  },
+
+  async extractDocx(file) {
+    if (!window.mammoth) throw new Error('Thư viện đọc DOCX chưa tải xong, bạn thử lại sau giây lát nhé.');
+    const buf = await file.arrayBuffer();
+    const res = await window.mammoth.extractRawText({ arrayBuffer: buf });
+    return res.value || '';
   }
 };
 
@@ -2649,9 +2934,13 @@ const CropperModal = {
   startY: 0,
   rect: null,
 
-  open() {
-    const file = State.pendingImage?.file;
+  open(imageId = null) {
+    const target = imageId
+      ? State.pendingImages.find(img => img.id === imageId)
+      : State.pendingImages[0];
+    const file = target?.file;
     if (!file) return;
+    State.activeCropImageId = target.id;
 
     this.canvas = document.getElementById('cropperCanvas');
     this.ctx = this.canvas.getContext('2d');
@@ -2768,7 +3057,8 @@ const CropperModal = {
   },
 
   async applyCrop() {
-    const file = State.pendingImage?.file;
+    const target = State.pendingImages.find(img => img.id === State.activeCropImageId);
+    const file = target?.file;
     if (!file || !this.rect) return;
     const cropOrig = {
       x: Math.round(this.rect.x / this.scale),
@@ -2777,7 +3067,7 @@ const CropperModal = {
       h: Math.max(20, Math.round(this.rect.h / this.scale))
     };
     this.close();
-    await App.processMathImageFile(file, cropOrig);
+    await App.replacePendingImage(target.id, file, cropOrig);
     App.showToast('✂️ Đã cắt vùng đề bài!');
   }
 };
@@ -2786,8 +3076,8 @@ const CropperModal = {
    6. COMPLEXITY ROUTER & SILENT BACKGROUND VERIFIER
    ============================================================ */
 const ComplexityRouter = {
-  classify(text, hasImage, mode) {
-    if (hasImage || mode === 'draw') return 'high';
+  classify(text, hasImage, mode, hasFiles = false) {
+    if (hasImage || hasFiles || mode === 'draw' || mode === 'social') return 'high';
     const clean = String(text || '').trim();
     const lower = clean.toLowerCase();
 
@@ -2982,7 +3272,7 @@ ${this.buildPersonalContext()}`;
 
     const coreRules = `
 DANH TÍNH CỐ ĐỊNH:
-Bạn là **HN Maths**, trợ lý AI chuyên sâu về **Toán học, Vật Lý, Hóa Học và Sinh Học**. Luôn xưng **"mình"** và gọi người dùng là **"bạn"**.
+Bạn là **HN Maths**, trợ lý AI học tập toàn diện cho cả khối **Tự nhiên (Toán học, Vật Lý, Hóa Học, Sinh Học)** lẫn **Xã hội (Lịch Sử, Địa Lý, Ngữ Văn, GDCD / Kinh tế & Pháp luật)**. Luôn xưng **"mình"** và gọi người dùng là **"bạn"**.
 
 QUY TẮC CHÍNH XÁC & KIỂM CHỨNG NGẦM (BẮT BUỘC):
 1. Tự kiểm chứng chạy ngầm hoàn toàn:
@@ -3038,7 +3328,16 @@ CHẾ ĐỘ GỢI Ý CÁCH GIẢI (TỰ HỌC):
       draw: `
 CHẾ ĐỘ VẼ HÌNH & GIẢI KỸ LƯỠNG:
 - TRƯỚC TIÊN vẽ đồ thị (bằng \`\`\`plot ... \`\`\`) hoặc hình minh họa (bằng \`\`\`svg ... \`\`\`) thật chuẩn xác.
-- SAU ĐÓ trình bày lời giải chi tiết từng bước gắn chặt với hình vẽ.`
+- SAU ĐÓ trình bày lời giải chi tiết từng bước gắn chặt với hình vẽ.`,
+
+      social: `
+CHẾ ĐỘ TÓM TẮT & KIẾN THỨC CÁC MÔN XÃ HỘI (LỊCH SỬ · ĐỊA LÝ · NGỮ VĂN · GDCD / KT&PL):
+- Trình bày khoa học, dễ nhớ, có hệ thống (dùng tiêu đề rõ ràng, gạch đầu dòng, bảng so sánh khi cần).
+- **Lịch Sử:** Tóm tắt theo Bối cảnh → Trục thời gian / Diễn biến chính → Nguyên nhân → Ý nghĩa lịch sử & Bài học. Giữ chính xác tuyệt đối mốc thời gian và sự kiện, không bịa niên đại.
+- **Địa Lý:** Tóm tắt theo Đặc điểm tự nhiên / Kinh tế – Xã hội → Nguyên nhân → Biểu hiện → Tác động / Giải pháp, kèm bảng so sánh vùng/ngành nếu phù hợp.
+- **Ngữ Văn:** Tóm tắt cốt truyện/luận điểm chính, giá trị nội dung & nghệ thuật, hoặc lập dàn ý phân tích/nghị luận mạch lạc, bám sát ngữ liệu người dùng gửi.
+- **GDCD / Kinh tế & Pháp luật:** Làm rõ khái niệm, đặc điểm/nguyên tắc, ví dụ thực tiễn dễ hiểu và ý nghĩa áp dụng.
+- Nếu người dùng đính kèm file tài liệu hoặc nhiều ảnh chụp sách/vở, hãy tổng hợp và tóm tắt bám sát đúng nội dung trong các file/ảnh đó.`
     };
 
     return `${coreRules}\n${Config.FOUNDER_RULE}\n${this.buildPersonalContext()}\n${visionDirective}\n${plotGuideline}\n${modeDirectives[mode] || modeDirectives.auto}`;
@@ -3060,6 +3359,9 @@ CHẾ ĐỘ VẼ HÌNH & GIẢI KỸ LƯỠNG:
     }
     if (globalKb.length || localKb.length) {
       out += `\n- Áp dụng khi liên quan; nếu có mục sai khoa học thì nhẹ nhàng đính chính.`;
+    }
+    if (typeof UserHabits !== 'undefined') {
+      out += UserHabits.buildPromptBlock();
     }
     return out;
   },
@@ -3798,6 +4100,7 @@ const App = {
     this.updateMascotSlots();
     this.setMode('auto');
     this.updateUserUI();
+    UserHabits.updateBadge();
     if (!Memory.hasAskedName()) setTimeout(() => this.openNameModal(), 450);
   },
 
@@ -3878,7 +4181,7 @@ const App = {
 
   setMode(mode) {
     State.currentMode = mode;
-    ['auto', 'direct', 'mcq', 'hint', 'draw'].forEach(m => {
+    ['auto', 'direct', 'mcq', 'hint', 'draw', 'social'].forEach(m => {
       document.getElementById(`mode-${m}`)?.classList.toggle('active', m === mode);
     });
     document.getElementById('activeModeBadge').textContent = Config.MODE_META[mode].label;
@@ -3900,58 +4203,165 @@ const App = {
     const dz = document.getElementById('dropZone');
     ['dragenter', 'dragover'].forEach(evt => dz.addEventListener(evt, e => { e.preventDefault(); dz.classList.add('drop-active'); }));
     ['dragleave', 'drop'].forEach(evt => dz.addEventListener(evt, e => { e.preventDefault(); dz.classList.remove('drop-active'); }));
-    dz.addEventListener('drop', e => {
-      const file = e.dataTransfer?.files?.[0];
-      if (file?.type.startsWith('image/')) this.processMathImageFile(file);
+    dz.addEventListener('drop', async e => {
+      const files = Array.from(e.dataTransfer?.files || []);
+      for (const file of files) {
+        if (file.type.startsWith('image/')) await this.addMathImageFile(file);
+        else await this.addChatDocFile(file);
+      }
     });
   },
   setupPasteHandler() {
-    window.addEventListener('paste', e => {
+    window.addEventListener('paste', async e => {
+      let pastedCount = 0;
       for (const item of (e.clipboardData?.items || [])) {
         if (item.type.startsWith('image/')) {
           const file = item.getAsFile();
           if (file) {
-            this.processMathImageFile(file);
-            this.showToast('Đã dán ảnh bài tập từ khay nhớ tạm!');
-            break;
+            await this.addMathImageFile(file);
+            pastedCount++;
           }
         }
       }
+      if (pastedCount > 0) {
+        this.showToast(`Đã dán ${pastedCount} ảnh từ khay nhớ tạm!`);
+      }
     });
   },
-  handleImageFileSelect(event, fromCamera = false) {
-    const file = event.target.files?.[0];
-    if (file) {
+  async handleImageFileSelect(event, fromCamera = false) {
+    const files = Array.from(event.target.files || []);
+    if (files.length) {
       if (fromCamera && State.currentMode === 'auto') this.setMode('mcq');
-      this.processMathImageFile(file);
+      for (const file of files) {
+        await this.addMathImageFile(file);
+      }
     }
     event.target.value = '';
   },
-  reprocessPendingImage() {
-    if (State.pendingImage.file) this.processMathImageFile(State.pendingImage.file);
+  async handleDocFileSelect(event) {
+    const files = Array.from(event.target.files || []);
+    for (const file of files) {
+      await this.addChatDocFile(file);
+    }
+    event.target.value = '';
   },
-  async processMathImageFile(file, cropRect = null) {
+  async addMathImageFile(file) {
+    if (State.pendingImages.length >= 10) {
+      this.showToast('Tối đa 10 ảnh mỗi lượt gửi nhé!');
+      return;
+    }
     try {
       const filterMode = document.getElementById('cvFilterSelect')?.value || 'smart_ocr';
-      const result = await ImagePipeline.process(file, filterMode, cropRect);
-      State.pendingImage = result;
-      document.getElementById('imagePreviewThumb').src = result.dataUrl;
-      document.getElementById('imageInfoText').textContent = `${result.width}×${result.height}px • Sẵn sàng phân tích`;
-      document.getElementById('imagePreviewBar').classList.remove('hidden');
+      const result = await ImagePipeline.process(file, filterMode, null);
+      State.pendingImages.push({
+        ...result,
+        id: 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)
+      });
+      this.renderAttachmentPreview();
     } catch (err) {
       this.showToast(err.message || 'Lỗi xử lý ảnh.');
     }
   },
-  clearPendingImage() {
-    State.pendingImage = { file: null, base64: null, mime: 'image/jpeg', dataUrl: null, width: 0, height: 0 };
-    document.getElementById('imagePreviewBar').classList.add('hidden');
-    document.getElementById('imagePreviewThumb').src = '';
+  async replacePendingImage(imageId, file, cropRect = null) {
+    const idx = State.pendingImages.findIndex(img => img.id === imageId);
+    if (idx === -1) return;
+    try {
+      const filterMode = document.getElementById('cvFilterSelect')?.value || 'smart_ocr';
+      const result = await ImagePipeline.process(file, filterMode, cropRect);
+      State.pendingImages[idx] = { ...result, id: imageId };
+      this.renderAttachmentPreview();
+    } catch (err) {
+      this.showToast(err.message || 'Lỗi xử lý ảnh.');
+    }
+  },
+  async reprocessAllPendingImages() {
+    const filterMode = document.getElementById('cvFilterSelect')?.value || 'smart_ocr';
+    for (let i = 0; i < State.pendingImages.length; i++) {
+      const item = State.pendingImages[i];
+      if (!item.file) continue;
+      try {
+        const result = await ImagePipeline.process(item.file, filterMode, null);
+        State.pendingImages[i] = { ...result, id: item.id };
+      } catch {}
+    }
+    this.renderAttachmentPreview();
+  },
+  async addChatDocFile(file) {
+    if (State.pendingFiles.length >= 5) {
+      this.showToast('Tối đa 5 file tài liệu mỗi lượt gửi nhé!');
+      return;
+    }
+    try {
+      this.showToast(`⏳ Đang đọc nội dung "${file.name}"...`);
+      const extracted = await FileExtractor.extract(file);
+      State.pendingFiles.push(extracted);
+      this.renderAttachmentPreview();
+      this.showToast(`📎 Đã đính kèm "${file.name}"`);
+    } catch (err) {
+      this.showToast(err.message || 'Không thể đọc file này.');
+    }
+  },
+  removePendingImage(id) {
+    State.pendingImages = State.pendingImages.filter(img => img.id !== id);
+    this.renderAttachmentPreview();
+  },
+  removePendingFile(id) {
+    State.pendingFiles = State.pendingFiles.filter(f => f.id !== id);
+    this.renderAttachmentPreview();
+  },
+  clearAllAttachments() {
+    State.pendingImages = [];
+    State.pendingFiles = [];
+    this.renderAttachmentPreview();
+  },
+  renderAttachmentPreview() {
+    const bar = document.getElementById('attachmentPreviewBar');
+    const list = document.getElementById('attachmentItemsList');
+    const summary = document.getElementById('attachmentSummaryText');
+    const filterSel = document.getElementById('cvFilterSelect');
+    const imgCount = State.pendingImages.length;
+    const fileCount = State.pendingFiles.length;
+
+    if (!imgCount && !fileCount) {
+      bar.classList.add('hidden');
+      list.innerHTML = '';
+      return;
+    }
+
+    bar.classList.remove('hidden');
+    if (filterSel) filterSel.classList.toggle('hidden', imgCount === 0);
+
+    const parts = [];
+    if (imgCount) parts.push(`${imgCount} ảnh`);
+    if (fileCount) parts.push(`${fileCount} file tài liệu`);
+    summary.textContent = `📎 Đã đính kèm: ${parts.join(' · ')}`;
+
+    const imgHtml = State.pendingImages.map((img, i) => `
+      <div class="relative group shrink-0">
+        <img src="${img.dataUrl}" alt="Ảnh ${i + 1}" class="h-16 w-16 object-cover rounded-xl border shadow-sm" style="border-color: var(--border-subtle);" />
+        <button type="button" onclick="App.removePendingImage('${img.id}')" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-red-500 text-white text-[11px] flex items-center justify-center shadow hover:bg-red-600" title="Xóa ảnh">✕</button>
+        <button type="button" onclick="CropperModal.open('${img.id}')" class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-md bg-black/70 text-white text-[10px] hover:bg-black" title="Cắt vùng ảnh này">✂️</button>
+      </div>
+    `).join('');
+
+    const fileHtml = State.pendingFiles.map(f => `
+      <div class="flex items-center gap-2 px-3 py-2 rounded-xl border text-xs max-w-[220px]" style="background-color: var(--bg-card); border-color: var(--border-subtle);">
+        <span class="text-base shrink-0">📄</span>
+        <div class="min-w-0 flex-1">
+          <div class="font-medium truncate" title="${Renderer.escapeHtml(f.name)}">${Renderer.escapeHtml(f.name)}</div>
+          <div class="text-[10px]" style="color: var(--text-muted);">${Renderer.escapeHtml(f.ext)} · ${Renderer.escapeHtml(f.sizeText)}</div>
+        </div>
+        <button type="button" onclick="App.removePendingFile('${f.id}')" class="p-0.5 rounded-full hover:bg-red-500/15 text-red-500 shrink-0" title="Xóa file">✕</button>
+      </div>
+    `).join('');
+
+    list.innerHTML = imgHtml + fileHtml;
   },
 
   createNewChat() {
     if (State.isGenerating) this.stopGeneration();
     State.activeChatId = null;
-    this.clearPendingImage();
+    this.clearAllAttachments();
     this.renderSidebarHistory();
     this.renderCurrentChat();
     this.toggleSidebar(false);
@@ -4123,25 +4533,42 @@ const App = {
     if (State.isGenerating) return;
     const input = document.getElementById('promptInput');
     const text = overrideText !== null ? overrideText.trim() : input.value.trim();
-    const hasImage = Boolean(State.pendingImage.base64);
-    if (!text && !hasImage) return;
+    const attachedImages = State.pendingImages.map(img => ({
+      preview: img.dataUrl,
+      base64: img.base64,
+      mime: img.mime || 'image/jpeg'
+    }));
+    const attachedFiles = State.pendingFiles.map(f => ({
+      name: f.name,
+      ext: f.ext,
+      sizeText: f.sizeText,
+      textContent: f.textContent
+    }));
+    const hasImage = attachedImages.length > 0;
+    const hasFiles = attachedFiles.length > 0;
+    if (!text && !hasImage && !hasFiles) return;
 
-    const taught = !hasImage ? Memory.extractTeachCommand(text) : null;
+    const taught = (!hasImage && !hasFiles) ? Memory.extractTeachCommand(text) : null;
     if (taught) {
       await this.handleTeachCommand(text, taught, overrideText === null);
       return;
     }
 
     const msgMode = State.currentMode;
-    const complexity = ComplexityRouter.classify(text, hasImage, msgMode);
-    const defaultUserPrompt = msgMode === 'mcq'
-      ? 'Giải nhanh tất cả các câu trắc nghiệm trong ảnh này.'
-      : 'Đọc đề trong ảnh và giải kỹ lưỡng từng bước giúp mình.';
+    const complexity = ComplexityRouter.classify(text, hasImage, msgMode, hasFiles);
+    const defaultUserPrompt = msgMode === 'social'
+      ? 'Hãy đọc và tóm tắt trọng tâm, dễ nhớ nội dung các tài liệu/hình ảnh đính kèm giúp mình.'
+      : msgMode === 'mcq'
+        ? 'Giải nhanh tất cả các câu trắc nghiệm trong các ảnh/tài liệu đính kèm này.'
+        : 'Đọc kỹ nội dung các ảnh/file đính kèm và giải quyết chi tiết từng bước giúp mình.';
 
     if (!State.activeChatId) {
+      const fallbackTitle = hasFiles
+        ? `Tài liệu: ${attachedFiles[0].name.slice(0, 32)}`
+        : (msgMode === 'mcq' ? 'Giải trắc nghiệm qua ảnh' : 'Giải bài tập qua ảnh');
       const newChat = {
         id: 'chat_' + Date.now(),
-        title: text ? text.slice(0, 42) : (msgMode === 'mcq' ? 'Giải trắc nghiệm qua ảnh' : 'Giải bài tập qua ảnh'),
+        title: text ? text.slice(0, 42) : fallbackTitle,
         createdAt: Date.now(),
         messages: []
       };
@@ -4154,17 +4581,17 @@ const App = {
       role: 'user',
       text: text || defaultUserPrompt,
       mode: msgMode,
-      imagePreview: State.pendingImage.dataUrl,
-      imageBase64: State.pendingImage.base64,
-      imageMime: State.pendingImage.mime
+      images: attachedImages,
+      files: attachedFiles
     });
+    UserHabits.observePrompt(text || defaultUserPrompt, msgMode);
     StreakSystem.recordQuestion();
 
     if (overrideText === null) {
       input.value = '';
       this.autoResizeTextarea(input);
     }
-    this.clearPendingImage();
+    this.clearAllAttachments();
 
     State.abortController = new AbortController();
     this.setGeneratingUI(true);
@@ -4174,8 +4601,21 @@ const App = {
     const historyWindow = complexity === 'low' ? -4 : -10;
     const apiContents = activeChat.messages.slice(historyWindow).map(m => {
       const parts = [];
-      if (m.text) parts.push({ text: m.text });
-      if (m.imageBase64) parts.push({ inlineData: { mimeType: m.imageMime || 'image/jpeg', data: m.imageBase64 } });
+      let fullText = m.text || '';
+      if (Array.isArray(m.files) && m.files.length) {
+        const fileBlocks = m.files.map((f, i) =>
+          `[Tài liệu đính kèm ${i + 1}: ${f.name} (${f.sizeText})]\n${f.textContent || '(Không có nội dung văn bản)'}`
+        ).join('\n\n---\n\n');
+        fullText = `${fullText}\n\n${fileBlocks}`.trim();
+      }
+      if (fullText) parts.push({ text: fullText });
+      if (Array.isArray(m.images) && m.images.length) {
+        m.images.forEach(img => {
+          if (img.base64) parts.push({ inlineData: { mimeType: img.mime || 'image/jpeg', data: img.base64 } });
+        });
+      } else if (m.imageBase64) {
+        parts.push({ inlineData: { mimeType: m.imageMime || 'image/jpeg', data: m.imageBase64 } });
+      }
       return { role: m.role === 'user' ? 'user' : 'model', parts };
     });
 
@@ -4288,10 +4728,20 @@ const App = {
 
     let html = activeChat.messages.map((msg, idx) => {
       if (msg.role === 'user') {
+        const imgs = Array.isArray(msg.images) && msg.images.length
+          ? msg.images.map(im => im.preview).filter(Boolean)
+          : (msg.imagePreview ? [msg.imagePreview] : []);
+        const imgsHtml = imgs.length
+          ? `<div class="flex flex-wrap gap-2 mb-2.5">${imgs.map((src, i) => `<img src="${src}" alt="Ảnh ${i + 1}" class="${imgs.length > 1 ? 'h-32 w-32 object-cover' : 'max-h-60'} rounded-2xl border" style="border-color: var(--border-subtle);" />`).join('')}</div>`
+          : '';
+        const filesHtml = Array.isArray(msg.files) && msg.files.length
+          ? `<div class="flex flex-wrap gap-1.5 mb-2.5">${msg.files.map(f => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs border" style="background-color: var(--bg-card); border-color: var(--border-subtle);"><span>📄</span><span class="max-w-[180px] truncate font-medium">${Renderer.escapeHtml(f.name)}</span><span style="color: var(--text-muted);">(${Renderer.escapeHtml(f.sizeText || '')})</span></span>`).join('')}</div>`
+          : '';
         return `
           <div class="flex justify-end">
             <div class="max-w-[85%] sm:max-w-[78%] rounded-3xl rounded-tr-md px-4 py-3 text-sm sm:text-base shadow-sm" style="background-color: var(--bg-user-bubble);">
-              ${msg.imagePreview ? `<img src="${msg.imagePreview}" alt="Ảnh đề bài" class="max-h-60 rounded-2xl mb-2.5 border" style="border-color: var(--border-subtle);" />` : ''}
+              ${imgsHtml}
+              ${filesHtml}
               <div class="whitespace-pre-wrap leading-relaxed">${Renderer.escapeHtml(msg.text)}</div>
             </div>
           </div>`;
@@ -4301,7 +4751,7 @@ const App = {
       const isFinished = isLast && !msg.isStreaming && !msg.isError && !showTyping;
       const showNextHint = isFinished && msg.mode === 'hint';
       const showFullExplainFromMcq = isFinished && msg.mode === 'mcq';
-      const showSmartFollowUps = isFinished && ['auto', 'direct', 'draw'].includes(msg.mode || 'auto');
+      const showSmartFollowUps = isFinished && ['auto', 'direct', 'draw', 'social'].includes(msg.mode || 'auto');
       const modeBadge = Config.MODE_META[msg.mode || 'auto']?.label || Config.MODE_META.auto.label;
 
       return `
