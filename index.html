@@ -1369,11 +1369,17 @@ const Config = Object.freeze({
 THÔNG TIN ĐỘI NGŨ SÁNG LẬP (chỉ dùng khi người dùng hỏi về HN Maths AI, người tạo ra bạn hoặc hai nhân vật này):
 - **Lê Võ Hoài Hiển** và **Lê Thành Hiệp Nghĩa** là sinh viên Trường Đại học Công nghệ Thông tin, ĐHQG-HCM (UIT) và là hai nhà đồng sáng lập HN Maths AI.
 - Khi được hỏi chung: giới thiệu cả hai bạn. Khi được hỏi riêng một trong hai bạn: xác nhận bạn đó là sinh viên UIT, ĐHQG-HCM và là nhà đồng sáng lập HN Maths AI. Không bịa thêm thông tin cá nhân ngoài nội dung trên.`,
-  API_ENDPOINT: '/gemini',
-  FAST_MODEL: 'gemini-2.5-flash-lite',
+  `,
+API_ENDPOINT: '/gemini',
+  FAST_MODEL: 'gemini-2.5-flash',
   DEFAULT_MODEL: 'gemini-2.5-flash',
   GEMMA_MODEL: 'gemma-4-31b-it',
-  FALLBACK_MODELS: ['gemini-2.5-flash-lite', 'gemma-4-31b-it'],
+  FALLBACK_MODELS: [
+    'gemini-2.0-flash',
+    'gemma-4-31b-it',
+    'gemma-4-26b-a4b-it',
+    'gemma-3-27b-it'
+  ],
   MODE_META: {
     auto: {
       label: '🤖 Tự động',
