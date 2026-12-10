@@ -1372,7 +1372,8 @@ THÔNG TIN ĐỘI NGŨ SÁNG LẬP (chỉ dùng khi người dùng hỏi về HN
   API_ENDPOINT: '/gemini',
   FAST_MODEL: 'gemini-2.5-flash-lite',
   DEFAULT_MODEL: 'gemini-2.5-flash',
-  FALLBACK_MODELS: ['gemini-2.5-flash-lite', 'gemini-3.5-flash'],
+  GEMMA_MODEL: 'gemma-4-31b-it',
+  FALLBACK_MODELS: ['gemini-2.5-flash-lite', 'gemma-4-31b-it'],
   MODE_META: {
     auto: {
       label: '🤖 Tự động',
@@ -3442,13 +3443,15 @@ CHẾ ĐỘ TÓM TẮT & KIẾN THỨC CÁC MÔN XÃ HỘI (LỊCH SỬ · ĐỊ
   },
 
   async callModelStream(modelName, contents, systemInstruction, mode, complexity, signal, onChunk, allowThinking = true) {
+    const isGemma = modelName.toLowerCase().startsWith('gemma-');
+
     const generationConfig = {
       temperature: (mode === 'fast' || mode === 'mcq') ? 0.05 : (mode === 'hint' ? 0.3 : 0.15),
       topP: 0.9,
       ...(mode === 'fast' ? { maxOutputTokens: 900 } : {})
     };
 
-    if (allowThinking && /2\.5|3\.5/.test(modelName) && !modelName.includes('lite')) {
+    if (!isGemma && allowThinking && /2\.5|3\.5/.test(modelName) && !modelName.includes('lite')) {
       let budget = 0;
       if (mode === 'direct' || complexity === 'deep') {
         budget = 768;
@@ -3458,11 +3461,21 @@ CHẾ ĐỘ TÓM TẮT & KIẾN THỨC CÁC MÔN XÃ HỘI (LỊCH SỬ · ĐỊ
       generationConfig.thinkingConfig = { thinkingBudget: budget };
     }
 
+    let finalContents = contents;
+    if (isGemma && systemInstruction) {
+      finalContents = JSON.parse(JSON.stringify(contents));
+      if (finalContents.length > 0 && Array.isArray(finalContents[0].parts)) {
+        finalContents[0].parts.unshift({
+          text: `[HƯỚNG DẪN HỆ THỐNG BẮT BUỘC]\n${systemInstruction}\n\n[ĐỀ BÀI / CÂU HỎI CỦA NGƯỜI DÙNG]\n`
+        });
+      }
+    }
+
     const payload = {
       model: modelName,
       stream: true,
-      contents,
-      systemInstruction: { parts: [{ text: systemInstruction }] },
+      contents: finalContents,
+      ...(!isGemma && systemInstruction ? { systemInstruction: { parts: [{ text: systemInstruction }] } } : {}),
       generationConfig
     };
 
@@ -4253,8 +4266,23 @@ const App = {
 
   setMode(mode) {
     State.currentMode = mode;
-    ['auto', 'fast', 'direct', 'mcq', 'hint', 'draw', 'social'].forEach(m => {
-      document.getElementById(`mode-${m}`)?.classList.toggle('active', m === mode);
+    document.querySelectorAll('.mode-pill').forEach(btn => btn.classList.remove('active'));
+    const dropdownMap = {
+      auto: { icon: '🤖', label: 'Tự động' },
+      fast: { icon: '⚡', label: 'Giải nhanh' },
+      direct: { icon: '🧠', label: 'Suy nghĩ sâu' }
+    };
+    if (dropdownMap[mode]) {
+      document.getElementById('solveDropdownBtn')?.classList.add('active');
+      const iconEl = document.getElementById('solveCurrentIcon');
+      const labelEl = document.getElementById('solveCurrentLabel');
+      if (iconEl) iconEl.textContent = dropdownMap[mode].icon;
+      if (labelEl) labelEl.textContent = dropdownMap[mode].label;
+    } else {
+      document.getElementById(`mode-${mode}`)?.classList.add('active');
+    }
+    ['auto', 'fast', 'direct'].forEach(m => {
+      document.getElementById('tick-' + m)?.classList.toggle('hidden', m !== mode);
     });
     document.getElementById('activeModeBadge').textContent = Config.MODE_META[mode].label;
     document.getElementById('promptInput').placeholder = Config.MODE_META[mode].placeholder;
