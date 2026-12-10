@@ -813,23 +813,23 @@
     <div class="max-w-3xl mx-auto w-full">
 
       <!-- Mode Selector -->
-      <div class="flex items-center gap-2 mb-2 overflow-x-auto no-scrollbar pb-0.5">
-        <button id="mode-auto" onclick="App.setMode('auto')" class="mode-pill active px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Tự động phân tích độ phức tạp: trả lời nhanh câu đơn giản, giải kỹ lưỡng bài chuyên sâu">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 mb-2">
+        <button id="mode-auto" onclick="App.setMode('auto')" class="mode-pill active px-2.5 sm:px-3 py-1 rounded-full text-xs flex items-center gap-1 transition-all" title="Tự động phân tích độ phức tạp: trả lời nhanh câu đơn giản, giải kỹ lưỡng bài chuyên sâu">
           <span>🤖</span><span>Tự động</span>
         </button>
-        <button id="mode-direct" onclick="App.setMode('direct')" class="mode-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Giải chi tiết từng bước chặt chẽ Toán · Lý · Hóa · Sinh">
+        <button id="mode-direct" onclick="App.setMode('direct')" class="mode-pill px-2.5 sm:px-3 py-1 rounded-full text-xs flex items-center gap-1 transition-all" title="Giải chi tiết từng bước chặt chẽ Toán · Lý · Hóa · Sinh">
           <span>⚡</span><span>Giải kỹ lưỡng</span>
         </button>
-        <button id="mode-mcq" onclick="App.setMode('mcq')" class="mode-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Chế độ trắc nghiệm: Quét đề và chốt đáp án chính xác">
-          <span>🎯</span><span>Giải trắc nghiệm</span>
+        <button id="mode-mcq" onclick="App.setMode('mcq')" class="mode-pill px-2.5 sm:px-3 py-1 rounded-full text-xs flex items-center gap-1 transition-all" title="Chế độ trắc nghiệm: Quét đề và chốt đáp án chính xác">
+          <span>🎯</span><span>Trắc nghiệm</span>
         </button>
-        <button id="mode-hint" onclick="App.setMode('hint')" class="mode-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Chế độ tự học: Gợi mở từng bước, không giải hộ ngay">
-          <span>💡</span><span>Gợi ý cách giải</span>
+        <button id="mode-hint" onclick="App.setMode('hint')" class="mode-pill px-2.5 sm:px-3 py-1 rounded-full text-xs flex items-center gap-1 transition-all" title="Chế độ tự học: Gợi mở từng bước, không giải hộ ngay">
+          <span>💡</span><span>Gợi ý</span>
         </button>
-        <button id="mode-draw" onclick="App.setMode('draw')" class="mode-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Vẽ hình học, mạch điện, đồ thị tương tác kèm lời giải kỹ lưỡng">
-          <span>📐</span><span>Vẽ hình &amp; giải</span>
+        <button id="mode-draw" onclick="App.setMode('draw')" class="mode-pill px-2.5 sm:px-3 py-1 rounded-full text-xs flex items-center gap-1 transition-all" title="Vẽ hình học, mạch điện, đồ thị tương tác kèm lời giải kỹ lưỡng">
+          <span>📐</span><span>Vẽ hình</span>
         </button>
-        <button id="mode-social" onclick="App.setMode('social')" class="mode-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Tóm tắt kiến thức trọng tâm Lịch sử, Địa lý, Ngữ văn, GDCD / Kinh tế & Pháp luật">
+        <button id="mode-social" onclick="App.setMode('social')" class="mode-pill px-2.5 sm:px-3 py-1 rounded-full text-xs flex items-center gap-1 transition-all" title="Tóm tắt kiến thức trọng tâm Lịch sử, Địa lý, Ngữ văn, GDCD / Kinh tế & Pháp luật">
           <span>📝</span><span>Tóm tắt Xã hội</span>
         </button>
       </div>
@@ -1321,9 +1321,9 @@ THÔNG TIN ĐỘI NGŨ SÁNG LẬP (chỉ dùng khi người dùng hỏi về HN
 - **Lê Võ Hoài Hiển** và **Lê Thành Hiệp Nghĩa** là sinh viên Trường Đại học Công nghệ Thông tin, ĐHQG-HCM (UIT) và là hai nhà đồng sáng lập HN Maths AI.
 - Khi được hỏi chung: giới thiệu cả hai bạn. Khi được hỏi riêng một trong hai bạn: xác nhận bạn đó là sinh viên UIT, ĐHQG-HCM và là nhà đồng sáng lập HN Maths AI. Không bịa thêm thông tin cá nhân ngoài nội dung trên.`,
   API_ENDPOINT: '/gemini',
-  FAST_MODEL: 'gemini-3.5-flash-lite',
-  DEFAULT_MODEL: 'gemini-3.5-flash',
-  FALLBACK_MODELS: ['gemini-3.5-flash-lite', 'gemma-4-31b-it'],
+  FAST_MODEL: 'gemini-2.5-flash-lite',
+  DEFAULT_MODEL: 'gemini-2.5-flash',
+  FALLBACK_MODELS: ['gemini-2.5-flash-lite', 'gemini-3.5-flash'],
   MODE_META: {
     auto: {
       label: '🤖 Tự động',
@@ -2808,7 +2808,7 @@ const ImagePipeline = {
           const sw = cropRect ? cropRect.w : img.width;
           const sh = cropRect ? cropRect.h : img.height;
 
-          const MAX_DIM = 1600;
+          const MAX_DIM = 1280;
           let width = sw;
           let height = sh;
           if (width > MAX_DIM || height > MAX_DIM) {
@@ -2827,7 +2827,7 @@ const ImagePipeline = {
             await this.enhanceAsync(ctx, width, height, filterMode === 'bw_scan');
           }
 
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
           resolve({
             file,
             width,
@@ -3077,7 +3077,8 @@ const CropperModal = {
    ============================================================ */
 const ComplexityRouter = {
   classify(text, hasImage, mode, hasFiles = false) {
-    if (hasImage || hasFiles || mode === 'draw' || mode === 'social') return 'high';
+    if (mode === 'mcq') return 'low';
+    if (hasImage || hasFiles || mode === 'draw') return 'high';
     const clean = String(text || '').trim();
     const lower = clean.toLowerCase();
 
@@ -3085,17 +3086,15 @@ const ComplexityRouter = {
       'chứng minh', 'biện luận', 'hệ phương trình', 'tích phân', 'vi phân', 'ma trận',
       'xác suất', 'không gian', 'hình chóp', 'lăng trụ', 'mạch điện', 'con lắc',
       'hỗn hợp', 'điện phân', 'este', 'peptit', 'hoán vị gen', 'liên kết gen',
-      'quần thể', 'phả hệ', 'giải chi tiết', 'vẽ đồ thị', 'tìm m để', 'cực trị'
+      'quần thể', 'phả hệ', 'vẽ đồ thị', 'tìm m để', 'cực trị'
     ];
 
-    if (clean.length > 155) return 'high';
+    if (clean.length > 260) return 'high';
     if (heavyKeywords.some(k => lower.includes(k))) return 'high';
 
-    const lineCount = clean.split(/\n+/).filter(Boolean).length;
-    if (lineCount >= 3) return 'medium';
-
-    if (clean.length <= 95 && mode !== 'direct') return 'low';
-    if (clean.length <= 65) return 'low';
+    if (mode === 'social') return clean.length > 180 ? 'medium' : 'low';
+    if (clean.length <= 140 && mode !== 'direct') return 'low';
+    if (clean.length <= 90) return 'low';
     return 'medium';
   }
 };
@@ -3381,9 +3380,9 @@ CHẾ ĐỘ TÓM TẮT & KIẾN THỨC CÁC MÔN XÃ HỘI (LỊCH SỬ · ĐỊ
     };
 
     if (allowThinking && /2\.5|3\.5/.test(modelName) && !modelName.includes('lite')) {
-      const budget = mode === 'mcq' || complexity === 'low'
+      const budget = (mode === 'mcq' || mode === 'social' || complexity !== 'high')
         ? 0
-        : (mode === 'hint' ? 512 : 1024);
+        : (mode === 'hint' ? 256 : 512);
       generationConfig.thinkingConfig = { thinkingBudget: budget };
     }
 
@@ -3456,8 +3455,8 @@ CHẾ ĐỘ TÓM TẮT & KIẾN THỨC CÁC MÔN XÃ HỘI (LỊCH SỬ · ĐỊ
   },
 
   async generate(contents, systemInstruction, mode, complexity, signal, onChunk) {
-    const candidateModels = complexity === 'low'
-      ? [Config.FAST_MODEL, 'gemini-3.5-flash', Config.DEFAULT_MODEL]
+    const candidateModels = (complexity === 'low' || mode === 'mcq')
+      ? [Config.FAST_MODEL, Config.DEFAULT_MODEL, ...Config.FALLBACK_MODELS]
       : [Config.DEFAULT_MODEL, ...Config.FALLBACK_MODELS];
 
     const uniqueModels = [...new Set(candidateModels)];
@@ -4598,7 +4597,7 @@ const App = {
     this.renderSidebarHistory();
     this.renderCurrentChat(true);
 
-    const historyWindow = complexity === 'low' ? -4 : -10;
+    const historyWindow = complexity === 'low' ? -4 : -6;
     const apiContents = activeChat.messages.slice(historyWindow).map(m => {
       const parts = [];
       let fullText = m.text || '';
