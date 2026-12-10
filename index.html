@@ -164,7 +164,6 @@
     position: relative;
   }
 
-  /* Seasonal Background Layer */
   .seasonal-bg {
     position: fixed;
     inset: 0;
@@ -473,7 +472,6 @@
     background-color: var(--accent-soft);
   }
 
-  /* Streaming Cursor */
   .streaming-cursor::after {
     content: '▍';
     display: inline-block;
@@ -486,7 +484,6 @@
     50% { opacity: 0; }
   }
 
-  /* Fire Streak & Right-Corner Leaderboard */
   @keyframes flameGlow {
     0%, 100% { transform: scale(1) rotate(-2deg); filter: drop-shadow(0 0 4px rgba(249, 115, 22, 0.55)); }
     50% { transform: scale(1.13) rotate(2deg); filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.85)); }
@@ -514,7 +511,6 @@
     }
   }
 
-  /* Santa Sleigh Progress Runner on AI Reply Bar */
   .santa-loading-wrap {
     border: 1px solid rgba(220, 38, 38, 0.35);
     background: linear-gradient(135deg, rgba(254, 242, 242, 0.94), rgba(239, 246, 255, 0.94));
@@ -595,7 +591,6 @@
     100% { opacity: 1; }
   }
 
-  /* Leaderboard Tab Switcher */
   .lb-tab-btn {
     color: var(--text-secondary);
     transition: all 0.18s ease;
@@ -1179,7 +1174,7 @@
 <div id="nameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
   <div class="w-full max-w-sm rounded-3xl p-5 shadow-2xl border" style="background-color: var(--bg-card); border-color: var(--border-subtle);">
     <div class="font-semibold text-base mb-1">👤 Bạn tên là gì?</div>
-    <div class="text-xs mb-3" style="color: var(--text-muted);">Tên chỉ lưu trên trình duyệt này, dùng để mình gọi bạn và lưu riêng kho kiến thức bạn dạy cho mình.</div>
+    <div class="text-xs mb-3" style="color: var(--text-muted);">Tên chỉ lưu trên trình duyệt này, dùng để mình gọi bạn và hiển thị tên người đóng góp kiến thức.</div>
     <input id="nameInput" maxlength="30" placeholder="Nhập tên của bạn..." class="w-full px-4 py-2.5 rounded-xl border outline-none text-sm" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);" onkeydown="if(event.key==='Enter')App.saveName()" />
     <div class="flex justify-end gap-2 mt-4">
       <button onclick="App.skipName()" class="px-4 py-2 rounded-full text-sm hover:bg-black/5 dark:hover:bg-white/10" style="color: var(--text-secondary);">Bỏ qua</button>
@@ -1188,25 +1183,25 @@
   </div>
 </div>
 
-<!-- Modal: Kho kiến thức tự học -->
+<!-- Modal: Kho kiến thức cộng đồng & tự học -->
 <div id="kbModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-sm" onclick="App.closeKnowledgeModal()">
   <div class="w-full max-w-lg max-h-[88vh] rounded-3xl shadow-2xl border flex flex-col overflow-hidden" style="background-color: var(--bg-card); border-color: var(--border-subtle);" onclick="event.stopPropagation()">
     <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
       <div>
         <div class="font-semibold text-base">🧠 Dạy kiến thức mới cho AI</div>
-        <div class="text-xs mt-0.5" style="color: var(--text-muted);">Kho của: <b id="kbOwner">khách</b> · Mình sẽ áp dụng ở mọi câu hỏi sau.</div>
+        <div class="text-xs mt-0.5" style="color: var(--text-muted);">Người gửi: <b id="kbOwner">khách</b> · Kiến thức sẽ được gửi Admin duyệt và áp dụng cho toàn bộ người dùng.</div>
       </div>
       <button onclick="App.closeKnowledgeModal()" class="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label="Đóng">✕</button>
     </div>
     <div class="p-5 overflow-y-auto flex-1">
-      <textarea id="kbInput" rows="3" maxlength="600" placeholder="Ví dụ: Quy ước của lớp mình: kí hiệu tổ hợp là C(n,k) thay vì C_n^k..." class="w-full px-4 py-2.5 rounded-xl border outline-none text-sm resize-none" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);"></textarea>
+      <textarea id="kbInput" rows="3" maxlength="600" placeholder="Ví dụ: Trong chương trình mới, kí hiệu tổ hợp là C(n,k) hoặc C_n^k đều được chấp nhận..." class="w-full px-4 py-2.5 rounded-xl border outline-none text-sm resize-none" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);"></textarea>
       <div class="flex items-center justify-between mt-2">
-        <span class="text-[11px]" style="color: var(--text-muted);">Mẹo: trong khung chat, gõ "Hãy nhớ rằng ..." cũng được.</span>
-        <button onclick="App.addKnowledgeFromModal()" class="px-4 py-2 rounded-full text-sm font-medium shrink-0" style="background-color: var(--accent); color: #fff;">Dạy AI</button>
+        <span class="text-[11px]" style="color: var(--text-muted);">Mẹo: gõ "Hãy nhớ rằng ..." ngay trong khung chat cũng gửi duyệt được.</span>
+        <button id="kbSubmitBtn" onclick="App.addKnowledgeFromModal()" class="px-4 py-2 rounded-full text-sm font-medium shrink-0" style="background-color: var(--accent); color: #fff;">📨 Gửi duyệt</button>
       </div>
       <div class="mt-5 mb-2 flex items-center justify-between">
-        <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Đã dạy (<span id="kbCount">0</span>)</span>
-        <button onclick="App.clearKnowledge()" class="text-xs hover:underline" style="color: var(--text-muted);">Xóa tất cả</button>
+        <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Kiến thức đã duyệt toàn hệ thống (<span id="kbCount">0</span>)</span>
+        <button onclick="Memory.fetchGlobalKnowledge(true)" class="text-xs hover:underline" style="color: var(--accent-blue);">🔄 Làm mới</button>
       </div>
       <div id="kbList" class="space-y-2"></div>
     </div>
@@ -1235,7 +1230,7 @@
    1. CONFIGURATION & SUPABASE CLOUD KEYS
    ============================================================ */
 const Config = Object.freeze({
-  SEASONAL_THEME: 'christmas', // 'christmas' | 'default'
+  SEASONAL_THEME: 'christmas',
   SUPABASE_URL: 'https://aoddfhlatssprotzjvob.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_nMwrMk-09QAEjosGDOQvKg_eiMj_MMP',
   SUPABASE_BUCKET: 'exam-docs',
@@ -1490,10 +1485,8 @@ const Storage = {
       try { localStorage.setItem(Config.STORAGE_KEYS.ACTIVE_CHAT, State.activeChatId); } catch {}
     }
     try {
-      // IndexedDB lưu được cả imagePreview lẫn imageBase64 mà không bị giới hạn 5MB
       await ChatDB.set(Config.STORAGE_KEYS.CHATS, State.chats);
     } catch {
-      // Fallback sang localStorage nếu trình duyệt chặn IndexedDB
       try {
         const sanitized = State.chats.map(chat => ({
           ...chat,
@@ -1505,7 +1498,12 @@ const Storage = {
   }
 };
 
+/* ============================================================
+   4.2. HỆ THỐNG DẠY AI CỘNG ĐỒNG (GỬI TELEGRAM DUYỆT -> SUPABASE)
+   ============================================================ */
 const Memory = {
+  globalKnowledge: [],
+
   userName() {
     try { return (localStorage.getItem(Config.STORAGE_KEYS.USER_NAME) || '').trim(); } catch { return ''; }
   },
@@ -1528,15 +1526,58 @@ const Memory = {
   save(list) {
     try { localStorage.setItem(this.key(), JSON.stringify(list)); return true; } catch { return false; }
   },
-  add(rawText) {
+
+  async fetchGlobalKnowledge(notify = false) {
+    if (!DocLibrary?.supabase) return;
+    try {
+      const { data, error } = await DocLibrary.supabase
+        .from('ai_knowledge')
+        .select('id, content, author, created_at')
+        .eq('status', 'approved')
+        .order('created_at', { ascending: false })
+        .limit(100);
+
+      if (error) throw error;
+      if (Array.isArray(data)) {
+        this.globalKnowledge = data;
+        App.updateUserUI();
+        if (!document.getElementById('kbModal')?.classList.contains('hidden')) {
+          App.renderKnowledge();
+        }
+        if (notify) App.showToast(`🔄 Đã cập nhật ${data.length} kiến thức chung từ hệ thống!`);
+      }
+    } catch {
+      if (notify) App.showToast('Không thể tải danh sách kiến thức mới.');
+    }
+  },
+
+  async submitForApproval(rawText) {
     const text = String(rawText || '').replace(/\s+/g, ' ').trim().slice(0, Config.MAX_KNOWLEDGE_CHARS);
     if (text.length < 5) return { ok: false, reason: 'short' };
-    const list = this.load();
-    if (list.some(x => x.text.toLowerCase() === text.toLowerCase())) return { ok: false, reason: 'dup' };
-    list.push({ text, at: Date.now() });
-    while (list.length > Config.MAX_KNOWLEDGE_ITEMS) list.shift();
-    return this.save(list) ? { ok: true, text } : { ok: false, reason: 'storage' };
+
+    const allExisting = [
+      ...this.globalKnowledge.map(g => g.content.toLowerCase()),
+      ...this.load().map(l => l.text.toLowerCase())
+    ];
+    if (allExisting.includes(text.toLowerCase())) return { ok: false, reason: 'dup' };
+
+    try {
+      const res = await fetch('/telegram-kb', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'submit_kb',
+          content: text,
+          author: this.userName() || 'Thành viên HN Maths'
+        })
+      });
+      if (!res.ok) throw new Error('SUBMIT_FAIL');
+      return { ok: true, text };
+    } catch {
+      return { ok: false, reason: 'network' };
+    }
   },
+
   remove(index) {
     const list = this.load();
     list.splice(index, 1);
@@ -1744,9 +1785,7 @@ const DocLibrary = {
           this.updateUnlockBadges();
         }
       }
-    } catch {
-      // Fallback sang bộ đếm cục bộ nếu dự án Supabase chưa bật Anonymous Auth
-    }
+    } catch {}
   },
 
   getMyUploadCount() {
@@ -2608,7 +2647,7 @@ const CropperModal = {
   isDragging: false,
   startX: 0,
   startY: 0,
-  rect: null, // { x, y, w, h } in canvas coordinates
+  rect: null,
 
   open() {
     const file = State.pendingImage?.file;
@@ -2815,7 +2854,6 @@ const Renderer = {
     let text = SilentVerifier.cleanFinalOutput(rawText || '');
     const customBlocks = [];
 
-    // 1. Khối vẽ đồ thị hàm số chuẩn toán học (function-plot JSON)
     text = text.replace(/```plot\s*([\s\S]*?)```/gi, (_, jsonRaw) => {
       const plotId = `plot_${msgIdx}_${customBlocks.length}`;
       State.plotStore[plotId] = jsonRaw.trim();
@@ -2833,7 +2871,6 @@ const Renderer = {
       return `\n\n${token}\n\n`;
     });
 
-    // 2. Khối hình vẽ minh họa SVG (đã lọc qua DOMPurify)
     text = text.replace(/```svg\s*([\s\S]*?)```/gi, (_, svgCode) => {
       const cleanSvg = this.sanitizeSvg(svgCode.trim());
       const svgId = `svg_${msgIdx}_${customBlocks.length}`;
@@ -2858,7 +2895,6 @@ const Renderer = {
       return `\n\n${token}\n\n`;
     });
 
-    // 3. Bảo vệ biểu thức toán LaTeX trước khi Marked parse
     const mathPlaceholders = [];
     const protectMath = (match) => {
       const token = `@@MATH_TOKEN_${mathPlaceholders.length}@@`;
@@ -3010,13 +3046,20 @@ CHẾ ĐỘ VẼ HÌNH & GIẢI KỸ LƯỠNG:
 
   buildPersonalContext() {
     const name = Memory.userName().replace(/["\n\r]/g, ' ').slice(0, 30);
-    const kb = Memory.load().slice(-25);
+    const globalKb = (Memory.globalKnowledge || []).slice(0, 40);
+    const localKb = Memory.load().slice(-15);
     let out = '';
     if (name) out += `\nTHÔNG TIN NGƯỜI DÙNG: Tên là "${name}".`;
-    if (kb.length) {
-      out += `\nKIẾN THỨC NGƯỜI DÙNG ĐÃ DẠY:\n` +
-        kb.map((k, i) => `${i + 1}. ${k.text}`).join('\n') +
-        `\n- Áp dụng khi liên quan; nếu có mục sai khoa học thì nhẹ nhàng đính chính.`;
+    if (globalKb.length) {
+      out += `\nKIẾN THỨC CHUNG ĐÃ ĐƯỢC ADMIN DUYỆT (BẮT BUỘC ÁP DỤNG CHO TOÀN BỘ NGƯỜI DÙNG):\n` +
+        globalKb.map((k, i) => `${i + 1}. ${k.content}`).join('\n');
+    }
+    if (localKb.length) {
+      out += `\nGHI CHÚ CÁ NHÂN CỦA NGƯỜI DÙNG:\n` +
+        localKb.map((k, i) => `${i + 1}. ${k.text}`).join('\n');
+    }
+    if (globalKb.length || localKb.length) {
+      out += `\n- Áp dụng khi liên quan; nếu có mục sai khoa học thì nhẹ nhàng đính chính.`;
     }
     return out;
   },
@@ -3068,7 +3111,6 @@ CHẾ ĐỘ VẼ HÌNH & GIẢI KỸ LƯỠNG:
 
     const contentType = res.headers.get('content-type') || '';
 
-    // Nếu backend trả về SSE Stream (text/event-stream) -> Đọc từng chunk mượt mà
     if (contentType.includes('text/event-stream') && res.body) {
       const reader = res.body.getReader();
       const decoder = new TextDecoder('utf-8');
@@ -3103,7 +3145,6 @@ CHẾ ĐỘ VẼ HÌNH & GIẢI KỸ LƯỠNG:
       return finalClean;
     }
 
-    // Fallback: Nếu backend trả về JSON thông thường -> Hiển thị ngay + hiệu ứng gõ mượt
     const data = await res.json();
     const rawAnswer = this.extractTextFromCandidate(data).trim();
     const cleanedAnswer = SilentVerifier.cleanFinalOutput(rawAnswer);
@@ -3172,7 +3213,7 @@ const StreakSystem = {
     lastCompletedDate: ''
   },
   leaderboard: [],
-  activeTab: 'streak', // 'streak' | 'docs'
+  activeTab: 'streak',
   uploadError: '',
   fetchError: '',
   isOpen: true,
@@ -3467,7 +3508,6 @@ const StreakSystem = {
         .upsert(payload, { onConflict: 'user_id' });
 
       if (error) {
-        // Fallback nếu bảng user_streaks chưa đặt PRIMARY KEY/UNIQUE cho user_id
         if (error.code === '42P10' || /ON CONFLICT/i.test(error.message || '')) {
           const { data: existing } = await DocLibrary.supabase
             .from('user_streaks')
@@ -3488,7 +3528,6 @@ const StreakSystem = {
       this.uploadError = '';
     } catch (err) {
       this.uploadError = err?.message || 'Lỗi lưu dữ liệu lên Supabase';
-      console.error('[StreakSystem.syncToCloud]', err);
       this.renderLeaderboardList();
       if (notifyOnError) {
         App.showToast(`⚠️ Chưa lưu được lên BXH: ${this.uploadError}`);
@@ -3523,7 +3562,7 @@ const StreakSystem = {
         (Number(cloudMe.best_streak) || 0) > this.state.bestStreak
       )) {
         this.state.currentStreak = Math.max(this.state.currentStreak, Number(cloudMe.current_streak) || 0);
-        this.state.bestStreak = Math.max(this.state.bestStreak, Number(cloudMe.best_streak) || 0);
+        this.state.bestStreak = Math.max(this.state.best_streak, Number(cloudMe.best_streak) || 0);
         this.state.totalQuestions = Math.max(this.state.totalQuestions, Number(cloudMe.total_questions) || 0);
         if (cloudMe.last_completed_date) this.state.lastCompletedDate = cloudMe.last_completed_date;
         this.normalizeDateState();
@@ -3534,7 +3573,6 @@ const StreakSystem = {
       if (notify) App.showToast(`🏆 Đã đồng bộ ${this.leaderboard.length} học viên trên BXH!`);
     } catch (err) {
       this.fetchError = err?.message || 'Lỗi tải BXH';
-      console.error('[StreakSystem.fetchLeaderboard]', err);
       this.renderLeaderboardList();
       if (notify) App.showToast(`⚠️ Lỗi tải BXH: ${this.fetchError}`);
     }
@@ -3553,6 +3591,12 @@ const StreakSystem = {
         .channel('public:documents_leaderboard')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'documents' }, () => {
           DocLibrary.fetchRemoteDocs(false);
+        })
+        .subscribe();
+      DocLibrary.supabase
+        .channel('public:ai_knowledge_live')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'ai_knowledge' }, () => {
+          Memory.fetchGlobalKnowledge(false);
         })
         .subscribe();
     } catch {}
@@ -3745,6 +3789,7 @@ const App = {
     SnowEffect.init();
     await Storage.loadChats();
     await DocLibrary.init();
+    await Memory.fetchGlobalKnowledge(false);
     await StreakSystem.init();
     this.setupDragAndDrop();
     this.setupPasteHandler();
@@ -3938,32 +3983,29 @@ const App = {
     const pct = Math.max(0, Math.min(100, Math.round(this.santaProgress)));
     const leftPct = (pct * 0.82).toFixed(1);
     const labelSafe = Renderer.escapeHtml(this.santaLabel || 'Ông già Noel đang giải bài...');
-    return `<!-- Santa Sleigh Pulling Gifts Loading Bar (hiện khi đang chờ AI trả lời xong) -->
+    return `
       <div id="santaLoadingBar" class="mb-2.5 rounded-2xl p-2.5 backdrop-blur-md santa-loading-wrap">
         <div class="flex items-center justify-between gap-2 mb-1.5 px-1">
           <div class="flex items-center gap-1.5 min-w-0">
             <span class="text-sm shrink-0">🎅</span>
-            <span id="santaLoadingText" class="text-xs font-semibold truncate" style="color: var(--text-primary);">Ông già Noel đang xuất phát...</span>
+            <span id="santaLoadingText" class="text-xs font-semibold truncate" style="color: var(--text-primary);">${labelSafe}</span>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <span id="santaProgressPercent" class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-300">0%</span>
+            <span id="santaProgressPercent" class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-300">${pct}%</span>
             <button type="button" onclick="App.stopGeneration()" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border hover:opacity-85 transition-opacity" style="background-color: var(--bg-card); border-color: var(--border-subtle); color: var(--accent);">⏹ Dừng</button>
           </div>
         </div>
         <div class="santa-track" aria-label="Tiến độ giải bài">
           <div class="santa-track-stars"></div>
-          <div id="santaTrackFill" class="santa-track-progress"></div>
-          <div id="santaSleighRunner" class="santa-sleigh-runner">
+          <div id="santaTrackFill" class="santa-track-progress" style="width: ${pct}%;"></div>
+          <div id="santaSleighRunner" class="santa-sleigh-runner" style="left: ${leftPct}%;">
             <svg class="santa-sleigh-svg" viewBox="0 0 165 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <!-- Sparkle trail -->
               <circle cx="8" cy="20" r="1.5" fill="#fde047" opacity="0.85"/>
               <circle cx="16" cy="14" r="1.2" fill="#fef08a" opacity="0.7"/>
               <circle cx="22" cy="23" r="1.4" fill="#fbbf24" opacity="0.8"/>
-              <!-- Sleigh runner -->
               <path d="M26 30 H76 Q83 30 85 24" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/>
               <line x1="36" y1="25" x2="34" y2="30" stroke="#facc15" stroke-width="1.8"/>
               <line x1="65" y1="25" x2="67" y2="30" stroke="#facc15" stroke-width="1.8"/>
-              <!-- Gift boxes in sleigh -->
               <rect x="30" y="12" width="11" height="10" rx="1.5" fill="#22c55e"/>
               <rect x="34.5" y="12" width="2" height="10" fill="#fde047"/>
               <rect x="30" y="16" width="11" height="2" fill="#fde047"/>
@@ -3971,18 +4013,14 @@ const App = {
               <rect x="46" y="10" width="2" height="12" fill="#ffffff"/>
               <rect x="37" y="6" width="8" height="7" rx="1.2" fill="#f59e0b"/>
               <rect x="40.2" y="6" width="1.6" height="7" fill="#dc2626"/>
-              <!-- Santa Claus -->
               <circle cx="62" cy="12" r="4.2" fill="#fde6d2"/>
               <path d="M58 13 Q62 18 66 13 Z" fill="#ffffff"/>
               <path d="M57.5 10 Q62 3 67 10 Z" fill="#dc2626"/>
               <circle cx="57" cy="8.5" r="1.6" fill="#ffffff"/>
               <rect x="57.5" y="9.2" width="9" height="1.8" rx="0.9" fill="#ffffff"/>
               <path d="M55 23 C55 16, 69 16, 69 23 Z" fill="#dc2626"/>
-              <!-- Sleigh body -->
               <path d="M26 19 C28 26, 35 27, 72 27 C76 27, 79 23, 80 18 L69 20 C67 23, 56 23, 53 20 L26 19 Z" fill="#dc2626" stroke="#facc15" stroke-width="1.2"/>
-              <!-- Reins -->
               <path d="M77 20 Q96 22 115 17" stroke="#fde047" stroke-width="1.1" stroke-dasharray="2 1"/>
-              <!-- Reindeer 1 (back) -->
               <g transform="translate(96, 10)">
                 <ellipse cx="12" cy="12" rx="8" ry="4.2" fill="#92400e"/>
                 <path d="M17 10 L21 5 L25 6 L23 10 Z" fill="#b45309"/>
@@ -3993,7 +4031,6 @@ const App = {
                 <line x1="18" y1="15" x2="21" y2="20" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
                 <circle cx="25.2" cy="6.6" r="1.2" fill="#1e293b"/>
               </g>
-              <!-- Reindeer 2 (Rudolph lead) -->
               <g transform="translate(126, 9)">
                 <ellipse cx="12" cy="12" rx="8.2" ry="4.4" fill="#a16207"/>
                 <path d="M17 10 L22 4.5 L26.5 6 L23.5 10.5 Z" fill="#b45309"/>
@@ -4002,18 +4039,13 @@ const App = {
                 <line x1="11" y1="15" x2="10" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
                 <line x1="16" y1="15" x2="18" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
                 <line x1="19" y1="14.5" x2="23" y2="19.5" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
-                <!-- Glowing red Rudolph nose -->
                 <circle cx="26.8" cy="6.4" r="1.9" fill="#ef4444"/>
                 <circle cx="26.8" cy="6.4" r="3.4" fill="#ef4444" opacity="0.35"/>
               </g>
             </svg>
           </div>
         </div>
-      </div>`
-      .replace('id="santaLoadingText" class="text-xs font-semibold truncate" style="color: var(--text-primary);">Ông già Noel đang xuất phát...', `id="santaLoadingText" class="text-xs font-semibold truncate" style="color: var(--text-primary);">${labelSafe}`)
-      .replace('id="santaProgressPercent" class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-300">0%', `id="santaProgressPercent" class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-300">${pct}%`)
-      .replace('id="santaTrackFill" class="santa-track-progress"', `id="santaTrackFill" class="santa-track-progress" style="width: ${pct}%;"`)
-      .replace('id="santaSleighRunner" class="santa-sleigh-runner"', `id="santaSleighRunner" class="santa-sleigh-runner" style="left: ${leftPct}%;"`);
+      </div>`;
   },
 
   updateSantaProgress(pct, label = null) {
@@ -4047,7 +4079,6 @@ const App = {
       this.santaTimer = setInterval(() => {
         if (!State.isGenerating) return;
         const elapsedSec = (performance.now() - this.santaStartTime) / 1000;
-        // Tiến tiệm cận mượt từ 5% -> 99% theo thời gian thực, không bao giờ khựng ở 28%
         const timeTarget = Math.min(99, Math.round(5 + 94 * (1 - Math.exp(-elapsedSec / 2.2))));
         if (timeTarget > this.santaProgress) {
           const dynamicLabel = timeTarget < 45
@@ -4097,7 +4128,7 @@ const App = {
 
     const taught = !hasImage ? Memory.extractTeachCommand(text) : null;
     if (taught) {
-      this.handleTeachCommand(text, taught, overrideText === null);
+      await this.handleTeachCommand(text, taught, overrideText === null);
       return;
     }
 
@@ -4276,59 +4307,48 @@ const App = {
       return `
         <div class="flex items-start gap-3 sm:gap-4">
           <div onclick="App.greetFromMascot(this)" class="w-9 h-9 mascot-interactive shrink-0 mt-0.5" title="Nhấn để chào HN Maths!">
-            <div class="w-full h-full mascot-frame ring-2 ring-red-500/25 bg-slate-900 flex items-center justify-center">
-              ${this.getMascotHtml()}
-            </div>
+            <div class="w-full h-full mascot-frame ring-2 ring-red-500/30 mascot-slot bg-slate-900 flex items-center justify-center">${this.getMascotHtml()}</div>
           </div>
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2 mb-1">
               <span class="text-xs font-semibold">HN Maths</span>
               <span class="text-[11px] px-2 py-0.5 rounded-full" style="background-color: var(--bg-surface); color: var(--text-muted);">${modeBadge}</span>
             </div>
+
             ${msg.isStreaming ? this.getSantaTrackerHtml() : ''}
-            <div id="streamMsgContent_${idx}" class="prose-math ${msg.isStreaming ? 'streaming-cursor' : ''}">${Renderer.parseMarkdown(msg.text, idx)}</div>
+
+            <div id="streamMsgContent_${idx}" class="prose-math ${msg.isStreaming ? 'streaming-cursor' : ''} ${msg.isError ? 'p-3.5 rounded-2xl border border-red-300 dark:border-red-900/60 bg-red-50/70 dark:bg-red-950/30' : ''}">
+              ${Renderer.parseMarkdown(msg.text, idx)}
+            </div>
+
             ${!msg.isStreaming ? `
-            <div class="flex flex-wrap items-center gap-2 mt-3">
-              <button onclick="App.copyMessageText(${idx})" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border transition-colors hover:bg-black/5 dark:hover:bg-white/5" style="border-color: var(--border-subtle); color: var(--text-secondary);">
-                <span>📋</span><span>Sao chép</span>
-              </button>
-              ${showNextHint ? `
-              <button onclick="App.sendMessage('Gợi ý bước tiếp theo giúp mình')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all hover:opacity-90" style="background-color: var(--accent-soft); color: var(--accent-text);">
-                <span>💡</span><span>Gợi ý bước tiếp theo</span>
-              </button>` : ''}
-              ${showFullExplainFromMcq ? `
-              <button onclick="App.expandMcqToFullSolution()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all hover:opacity-90" style="background-color: var(--accent-soft); color: var(--accent-text);">
-                <span>⚡</span><span>Xem giải chi tiết từng bước</span>
-              </button>` : ''}
-              ${showSmartFollowUps ? `
-              <button onclick="App.sendMessage('Ra cho mình 1 bài tập tương tự (chưa kèm lời giải ngay) để mình tự luyện tập nhé!')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs border transition-colors hover:opacity-90" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">
-                <span>🔄</span><span>Ra bài tương tự</span>
-              </button>
-              <button onclick="App.sendMessage('Giải thích chậm và chi tiết hơn từng bước biến đổi ở trên giúp mình.')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs border transition-colors hover:opacity-90" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">
-                <span>🔍</span><span>Giải thích kỹ hơn</span>
-              </button>
-              <button onclick="App.sendMessage('Thử giải bài trên bằng một phương pháp khác để đối chiếu kết quả nhé.')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs border transition-colors hover:opacity-90" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">
-                <span>⚖️</span><span>Cách giải khác</span>
-              </button>` : ''}
-            </div>` : ''}
+              <div class="flex flex-wrap items-center gap-2 mt-3">
+                <button onclick="App.copyMessage(${idx})" class="text-xs px-3 py-1 rounded-full border hover:bg-black/5 dark:hover:bg-white/5 transition-colors backdrop-blur-sm" style="border-color: var(--border-subtle); color: var(--text-secondary);">📋 Sao chép</button>
+
+                ${showFullExplainFromMcq ? `
+                  <button onclick="App.explainMcqInDetail()" class="text-xs px-3 py-1 rounded-full font-medium transition-colors" style="background-color: var(--accent-soft); color: var(--accent-text);">📖 Giải thích chi tiết câu này</button>
+                ` : ''}
+
+                ${showNextHint ? `
+                  <button onclick="App.askNextHint()" class="text-xs px-3 py-1 rounded-full font-medium transition-colors" style="background-color: var(--accent-soft); color: var(--accent-text);">💡 Gợi ý bước tiếp theo</button>
+                  <button onclick="App.revealFullSolution()" class="text-xs px-3 py-1 rounded-full border hover:bg-black/5 dark:hover:bg-white/5 transition-colors" style="border-color: var(--border-subtle); color: var(--text-secondary);">⚡ Xem lời giải kỹ lưỡng</button>
+                ` : ''}
+
+                ${showSmartFollowUps ? `
+                  <button onclick="App.askSimilarExercise()" class="text-xs px-3 py-1 rounded-full font-medium transition-colors" style="background-color: var(--accent-soft); color: var(--accent-text);">🎯 Cho bài tương tự luyện tập</button>
+                  <button onclick="App.askShorterSolution()" class="text-xs px-3 py-1 rounded-full border hover:bg-black/5 dark:hover:bg-white/5 transition-colors" style="border-color: var(--border-subtle); color: var(--text-secondary);">⚡ Tóm tắt cách giải nhanh</button>
+                ` : ''}
+              </div>
+            ` : ''}
           </div>
         </div>`;
     }).join('');
 
     if (showTyping) {
-      const modeBadge = Config.MODE_META[State.currentMode || 'auto']?.label || Config.MODE_META.auto.label;
       html += `
         <div class="flex items-start gap-3 sm:gap-4">
-          <div class="w-9 h-9 shrink-0 mt-0.5">
-            <div class="w-full h-full mascot-frame ring-2 ring-red-500/25 bg-slate-900 flex items-center justify-center">
-              ${this.getMascotHtml()}
-            </div>
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-xs font-semibold">HN Maths</span>
-              <span class="text-[11px] px-2 py-0.5 rounded-full" style="background-color: var(--bg-surface); color: var(--text-muted);">${modeBadge}</span>
-            </div>
+          <div class="w-9 h-9 rounded-full overflow-hidden ring-2 ring-red-500/30 shrink-0 mt-0.5 mascot-slot bg-slate-900 flex items-center justify-center">${this.getMascotHtml()}</div>
+          <div class="flex-1 min-w-0 pt-0.5">
             ${this.getSantaTrackerHtml()}
           </div>
         </div>`;
@@ -4339,16 +4359,39 @@ const App = {
     this.scheduleScrollToBottom();
   },
 
+  explainMcqInDetail() {
+    this.setMode('direct');
+    this.sendMessage('Hãy giải thích chi tiết từng bước câu trắc nghiệm vừa rồi để mình hiểu rõ bản chất nhé.');
+  },
+  askNextHint() {
+    this.setMode('hint');
+    this.sendMessage('Cho mình xin gợi ý bước tiếp theo nhé (vẫn chưa giải hết đáp án cuối cùng).');
+  },
+  revealFullSolution() {
+    this.setMode('direct');
+    this.sendMessage('Mình đã suy nghĩ rồi, hãy trình bày lời giải kỹ lưỡng đầy đủ từng bước cho bài này nhé.');
+  },
+  askSimilarExercise() {
+    this.setMode('hint');
+    this.sendMessage('Hãy ra cho mình 1 bài tập tương tự (có đổi số liệu) kèm gợi ý bước đầu để mình tự luyện tập nhé!');
+  },
+  askShorterSolution() {
+    this.setMode('direct');
+    this.sendMessage('Hãy tóm tắt lại phương pháp và các bước giải nhanh nhất (mẹo làm trắc nghiệm nếu có) cho bài vừa rồi.');
+  },
+
+  copyMessage(idx) {
+    const activeChat = State.chats.find(c => c.id === State.activeChatId);
+    const text = activeChat?.messages[idx]?.text;
+    if (!text) return;
+    navigator.clipboard.writeText(SilentVerifier.cleanFinalOutput(text))
+      .then(() => this.showToast('Đã sao chép lời giải!'))
+      .catch(() => this.showToast('Không thể sao chép tự động.'));
+  },
   resetPlot(plotId) {
     const el = document.getElementById(plotId);
     if (el) Renderer.renderPlots(el.parentElement);
   },
-
-  expandMcqToFullSolution() {
-    this.setMode('direct');
-    this.sendMessage('Giải chi tiết từng bước các câu trắc nghiệm vừa rồi giúp mình.');
-  },
-
   openSvgModal(svgId) {
     const svg = State.svgStore[svgId];
     if (!svg) return;
@@ -4360,160 +4403,20 @@ const App = {
     document.getElementById('svgZoomModal').classList.replace('flex', 'hidden');
   },
   downloadSvgById(svgId) {
-    if (State.svgStore[svgId]) this.triggerSvgDownload(State.svgStore[svgId]);
+    const svg = State.svgStore[svgId];
+    if (svg) this.triggerSvgDownload(svg);
   },
   downloadActiveModalSvg() {
     if (State.activeModalSvg) this.triggerSvgDownload(State.activeModalSvg);
   },
-  triggerSvgDownload(svgString) {
-    const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+  triggerSvgDownload(svgCode) {
+    const blob = new Blob([svgCode], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `so-do-hn-maths-${Date.now()}.svg`;
+    a.download = `hn-maths-diagram-${Date.now()}.svg`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    this.showToast('Đã tải xuống hình vẽ SVG!');
-  },
-
-  updateUserUI() {
-    const name = Memory.userName();
-    document.getElementById('userNameLabel').textContent = name ? name : 'Nhập tên của bạn';
-    document.getElementById('kbBadge').textContent = Memory.load().length;
-  },
-  openNameModal() {
-    document.getElementById('nameInput').value = Memory.userName();
-    document.getElementById('nameModal').classList.replace('hidden', 'flex');
-    setTimeout(() => document.getElementById('nameInput').focus(), 50);
-  },
-  closeNameModal() {
-    document.getElementById('nameModal').classList.replace('flex', 'hidden');
-  },
-  saveName() {
-    const name = document.getElementById('nameInput').value.replace(/\s+/g, ' ').trim().slice(0, 30);
-    if (!name) { this.showToast('Bạn hãy nhập tên nhé!'); return; }
-    Memory.setUserName(name);
-    this.closeNameModal();
-    this.updateUserUI();
-    StreakSystem.renderUI();
-    StreakSystem.syncToCloud();
-    this.showToast(`Chào ${name}! Kho kiến thức của bạn đã sẵn sàng.`);
-  },
-  skipName() {
-    if (!Memory.hasAskedName()) Memory.setUserName('');
-    this.closeNameModal();
-    this.updateUserUI();
-  },
-  openKnowledgeModal() {
-    this.renderKnowledge();
-    document.getElementById('kbModal').classList.replace('hidden', 'flex');
-    this.toggleSidebar(false);
-  },
-  closeKnowledgeModal() {
-    document.getElementById('kbModal').classList.replace('flex', 'hidden');
-  },
-  renderKnowledge() {
-    const list = Memory.load();
-    document.getElementById('kbOwner').textContent = Memory.userName() || 'khách';
-    document.getElementById('kbCount').textContent = list.length;
-    document.getElementById('kbList').innerHTML = list.length
-      ? list.map((k, i) => `
-        <div class="flex items-start gap-2 p-3 rounded-xl border text-sm" style="border-color: var(--border-subtle); background-color: var(--bg-surface);">
-          <span class="text-xs mt-0.5 opacity-70">${i + 1}.</span>
-          <div class="flex-1 min-w-0 whitespace-pre-wrap break-words">${Renderer.escapeHtml(k.text)}</div>
-          <button onclick="App.deleteKnowledge(${i})" class="p-1 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 text-xs shrink-0" title="Xóa mục này">🗑️</button>
-        </div>`).join('')
-      : `<div class="text-xs text-center py-4" style="color: var(--text-muted);">Chưa có kiến thức nào. Hãy dạy mình điều gì đó nhé!</div>`;
-    this.updateUserUI();
-  },
-  addKnowledgeFromModal() {
-    const el = document.getElementById('kbInput');
-    const r = Memory.add(el.value);
-    if (r.ok) { el.value = ''; this.showToast('Mình đã ghi nhớ kiến thức mới!'); }
-    else this.showToast(this.knowledgeErrorText(r.reason));
-    this.renderKnowledge();
-  },
-  knowledgeErrorText(reason) {
-    return reason === 'short' ? 'Nội dung hơi ngắn, bạn mô tả rõ hơn nhé.'
-      : reason === 'dup' ? 'Kiến thức này mình đã nhớ rồi.'
-      : 'Không lưu được (bộ nhớ trình duyệt đầy hoặc bị chặn).';
-  },
-  deleteKnowledge(i) {
-    Memory.remove(i);
-    this.renderKnowledge();
-    this.showToast('Đã xóa khỏi kho kiến thức.');
-  },
-  clearKnowledge() {
-    if (!Memory.load().length) return;
-    if (!confirm('Xóa toàn bộ kiến thức đã dạy AI?')) return;
-    Memory.clear();
-    this.renderKnowledge();
-  },
-  async handleTeachCommand(rawText, content, fromInput) {
-    if (!State.activeChatId) {
-      const c = { id: 'chat_' + Date.now(), title: rawText.slice(0, 42), createdAt: Date.now(), messages: [] };
-      State.chats.unshift(c);
-      State.activeChatId = c.id;
-    }
-    const chat = State.chats.find(c => c.id === State.activeChatId);
-    const r = Memory.add(content);
-    const reply = r.ok
-      ? `✅ Mình đã ghi nhớ kiến thức này:\n\n> ${r.text.replace(/\n/g, ' ')}\n\nTừ giờ mình sẽ áp dụng vào các bài giải của bạn. Bạn có thể xem lại hoặc xóa trong mục **🧠 Kiến thức đã dạy AI**.`
-      : this.knowledgeErrorText(r.reason);
-    chat.messages.push({ role: 'user', text: rawText, mode: State.currentMode });
-    chat.messages.push({ role: 'model', text: reply, mode: State.currentMode, isError: !r.ok });
-    if (fromInput) {
-      const input = document.getElementById('promptInput');
-      input.value = '';
-      this.autoResizeTextarea(input);
-    }
-    await Storage.saveChats();
-    this.renderSidebarHistory();
-    this.renderCurrentChat(false);
-    this.updateUserUI();
-  },
-
-  toggleContactMenu() {
-    const menu = document.getElementById('contactMenu');
-    if (!menu.classList.contains('hidden')) { menu.classList.replace('flex', 'hidden'); return; }
-    const activeAdmins = (Config.ADMINS || []).filter(a => a.zalo);
-    if (!activeAdmins.length) { this.showToast('Chưa cấu hình Zalo hỗ trợ.'); return; }
-
-    menu.innerHTML = activeAdmins.map((admin, idx) => {
-      const href = /^(https?:|\/)/i.test(admin.zalo)
-        ? admin.zalo
-        : `https://zalo.me/${admin.zalo.replace(/\D/g, '')}`;
-      return `
-        <div class="${idx > 0 ? 'pt-1.5 mt-1 border-t' : ''} flex flex-col gap-0.5" style="border-color: var(--border-subtle);">
-          <div class="px-3 pt-1 text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">${Renderer.escapeHtml(admin.name)}</div>
-          <a href="${Renderer.escapeHtml(href)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm whitespace-nowrap hover:bg-black/5 dark:hover:bg-white/10 flex items-center gap-2" style="color: var(--text-primary);">
-            <span>💙</span><span>Chat qua Zalo</span>
-          </a>
-        </div>`;
-    }).join('');
-    menu.classList.replace('hidden', 'flex');
-  },
-
-  scrollChat(where) {
-    const c = document.getElementById('chatContainer');
-    c.scrollTo({ top: where === 'top' ? 0 : c.scrollHeight, behavior: 'smooth' });
-  },
-
-  async copyMessageText(msgIdx) {
-    const text = State.chats.find(c => c.id === State.activeChatId)?.messages?.[msgIdx]?.text;
-    if (!text) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      this.showToast('Đã sao chép lời giải!');
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      this.showToast('Đã sao chép lời giải!');
-    }
   },
   toggleSidebar(open) {
     document.getElementById('sidebar').classList.toggle('-translate-x-full', !open);
@@ -4533,17 +4436,159 @@ const App = {
     const toast = document.getElementById('toast');
     toast.textContent = message;
     toast.classList.remove('opacity-0', 'translate-y-2');
-    toast.classList.add('opacity-100', 'translate-y-0');
     clearTimeout(State.toastTimer);
-    State.toastTimer = setTimeout(() => {
-      toast.classList.add('opacity-0', 'translate-y-2');
-      toast.classList.remove('opacity-100', 'translate-y-0');
-    }, 3000);
+    State.toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-2'), 3200);
+  },
+
+  scrollChat(dir) {
+    const el = document.getElementById('chatContainer');
+    el.scrollTo({ top: dir === 'top' ? 0 : el.scrollHeight, behavior: 'smooth' });
+  },
+  toggleContactMenu() {
+    const menu = document.getElementById('contactMenu');
+    if (!menu.innerHTML) {
+      menu.innerHTML = Config.ADMINS.map(a =>
+        `<a href="${a.zalo}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap hover:bg-black/5 dark:hover:bg-white/10 transition-colors" style="color: var(--text-primary);">💬 ${Renderer.escapeHtml(a.name)} (Zalo)</a>`
+      ).join('');
+    }
+    menu.classList.toggle('hidden');
+    menu.classList.toggle('flex');
+  },
+  openNameModal() {
+    const input = document.getElementById('nameInput');
+    input.value = Memory.userName();
+    document.getElementById('nameModal').classList.replace('hidden', 'flex');
+    setTimeout(() => input.focus(), 50);
+  },
+  saveName() {
+    const clean = document.getElementById('nameInput').value.replace(/\s+/g, ' ').trim().slice(0, 30);
+    Memory.setUserName(clean);
+    document.getElementById('nameModal').classList.replace('flex', 'hidden');
+    this.updateUserUI();
+    StreakSystem.renderUI();
+    StreakSystem.syncToCloud(true);
+    this.showToast(clean ? `Chào ${clean}!` : 'Đã bỏ qua nhập tên.');
+  },
+  skipName() {
+    if (!Memory.userName()) Memory.setUserName('');
+    document.getElementById('nameModal').classList.replace('flex', 'hidden');
+    this.updateUserUI();
+  },
+  updateUserUI() {
+    const name = Memory.userName();
+    const totalKb = (Memory.globalKnowledge?.length || 0) + Memory.load().length;
+    document.getElementById('userNameLabel').textContent = name || 'Nhập tên của bạn';
+    document.getElementById('kbBadge').textContent = totalKb;
+    const owner = document.getElementById('kbOwner');
+    if (owner) owner.textContent = name || 'khách';
+  },
+  openKnowledgeModal() {
+    this.updateUserUI();
+    this.renderKnowledge();
+    document.getElementById('kbModal').classList.replace('hidden', 'flex');
+    this.toggleSidebar(false);
+    Memory.fetchGlobalKnowledge(false);
+  },
+  closeKnowledgeModal() {
+    document.getElementById('kbModal').classList.replace('flex', 'hidden');
+  },
+  async addKnowledgeFromModal() {
+    const input = document.getElementById('kbInput');
+    const btn = document.getElementById('kbSubmitBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Đang gửi...'; }
+    const res = await Memory.submitForApproval(input.value);
+    if (btn) { btn.disabled = false; btn.textContent = '📨 Gửi duyệt'; }
+
+    if (!res.ok) {
+      const msgMap = {
+        short: 'Kiến thức quá ngắn (tối thiểu 5 ký tự).',
+        dup: 'Kiến thức này đã có trong hệ thống.',
+        network: 'Lỗi kết nối khi gửi duyệt. Bạn thử lại nhé!'
+      };
+      this.showToast(msgMap[res.reason] || 'Không thể gửi kiến thức.');
+      return;
+    }
+    input.value = '';
+    this.showToast('📨 Đã gửi kiến thức cho Admin duyệt trên Telegram! Khi duyệt sẽ áp dụng cho toàn hệ thống.');
+  },
+  async handleTeachCommand(rawMsg, taughtText, clearComposer) {
+    if (!State.activeChatId) {
+      const c = { id: 'chat_' + Date.now(), title: 'Dạy kiến thức cho AI', createdAt: Date.now(), messages: [] };
+      State.chats.unshift(c);
+      State.activeChatId = c.id;
+    }
+    const chat = State.chats.find(c => c.id === State.activeChatId);
+    chat.messages.push({ role: 'user', text: rawMsg, mode: State.currentMode });
+    if (clearComposer) {
+      const input = document.getElementById('promptInput');
+      input.value = '';
+      this.autoResizeTextarea(input);
+    }
+    this.renderSidebarHistory();
+    this.renderCurrentChat(true);
+
+    const res = await Memory.submitForApproval(taughtText);
+    const reply = res.ok
+      ? `📨 Mình đã gửi kiến thức **"${res.text}"** tới Admin để xét duyệt!\n\nSau khi Admin bấm duyệt, kiến thức này sẽ được lưu lên hệ thống và áp dụng tự động cho **toàn bộ người dùng** HN Maths.`
+      : (res.reason === 'dup'
+          ? 'Kiến thức này đã tồn tại trong kho hệ thống rồi bạn nhé!'
+          : 'Không thể gửi kiến thức lúc này (lỗi kết nối). Bạn thử mở mục **🧠 Dạy AI** để gửi lại nhé!');
+
+    chat.messages.push({ role: 'model', text: reply, mode: State.currentMode });
+    await Storage.saveChats();
+    this.renderCurrentChat();
+  },
+  renderKnowledge() {
+    const globalList = Memory.globalKnowledge || [];
+    const localList = Memory.load();
+    document.getElementById('kbCount').textContent = globalList.length;
+    const box = document.getElementById('kbList');
+
+    if (!globalList.length && !localList.length) {
+      box.innerHTML = `<div class="text-xs text-center py-6" style="color: var(--text-muted);">Chưa có kiến thức chung nào được duyệt. Hãy đóng góp kiến thức hữu ích ở ô phía trên nhé!</div>`;
+      return;
+    }
+
+    let html = '';
+    if (globalList.length) {
+      html += globalList.map(k => `
+        <div class="p-3 rounded-2xl border flex items-start justify-between gap-2 text-xs" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+          <div class="leading-relaxed">
+            <div class="mb-1">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">🌐 Toàn hệ thống</span>
+              <span class="text-[11px] ml-1" style="color: var(--text-muted);">Đóng góp bởi <b>${Renderer.escapeHtml(k.author || 'Thành viên')}</b></span>
+            </div>
+            <div>${Renderer.escapeHtml(k.content)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    if (localList.length) {
+      html += `<div class="pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Ghi chú cá nhân cũ trên máy này (${localList.length})</div>`;
+      html += localList.map((k, i) => `
+        <div class="p-3 rounded-2xl border flex items-start justify-between gap-2 text-xs" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+          <div class="leading-relaxed">${Renderer.escapeHtml(k.text)}</div>
+          <button onclick="App.deleteKnowledge(${i})" class="text-red-500 hover:underline shrink-0">Xóa</button>
+        </div>
+      `).join('');
+    }
+    box.innerHTML = html;
+  },
+  deleteKnowledge(i) {
+    Memory.remove(i);
+    this.updateUserUI();
+    this.renderKnowledge();
+  },
+  clearKnowledge() {
+    Memory.clear();
+    this.updateUserUI();
+    this.renderKnowledge();
+    this.showToast('Đã xóa ghi chú cá nhân.');
   }
 };
 
-window.addEventListener('DOMContentLoaded', () => App.init());
-window.addEventListener('load', () => Renderer.renderMath(document.getElementById('welcomeScreen')));
+document.addEventListener('DOMContentLoaded', () => App.init());
 </script>
 </body>
 </html>
