@@ -814,14 +814,61 @@
 
       <!-- Mode Selector -->
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 mb-2">
-        <button id="mode-auto" onclick="App.setMode('auto')" class="mode-pill active px-2.5 sm:px-3 py-1 rounded-full text-xs flex items-center gap-1 transition-all" title="Tự động phân tích độ phức tạp: trả lời nhanh câu đơn giản, suy nghĩ sâu bài chuyên sâu">
-          <span>🤖</span><span>Tự động</span>
-        </button>
-        <button id="mode-fast" onclick="App.setMode('fast')" class="mode-pill px-2.5 sm:px-3 py-1 rounded-full text-xs flex items-center gap-1 transition-all" title="Giải nhanh với tốc độ ngay lập tức, đi thẳng vào đáp án & công thức cốt lõi">
-          <span>⚡</span><span>Giải nhanh</span>
-        </button>
-        <button id="mode-direct" onclick="App.setMode('direct')" class="mode-pill px-2.5 sm:px-3 py-1 rounded-full text-xs flex items-center gap-1 transition-all" title="Suy nghĩ sâu: Phân tích đa chiều và đưa ra đáp án kỹ lưỡng từng bước">
-          <span>🧠</span><span>Suy nghĩ sâu</span>
+  <!-- Dropdown gom 3 chế độ giải: Tự động / Giải nhanh / Suy nghĩ sâu -->
+  <div class="relative inline-block" id="solveDropdownWrapper">
+    <!-- Nút hiển thị bên ngoài (Mặc định: Tự động) -->
+    <button 
+      type="button" 
+      id="solveDropdownBtn"
+      onclick="toggleSolveDropdown(event)"
+      class="mode-pill active px-3 py-1 rounded-full text-xs flex items-center gap-1.5 transition-all cursor-pointer"
+    >
+      <span id="solveCurrentIcon">🤖</span>
+      <span id="solveCurrentLabel">Tự động</span>
+      <svg class="w-3.5 h-3.5 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+      </svg>
+    </button>
+
+    <!-- Menu xổ lên trên khi bấm vào -->
+    <div 
+      id="solveDropdownMenu" 
+      class="hidden absolute bottom-full left-0 mb-2 w-56 rounded-xl bg-white dark:bg-slate-800 shadow-xl border border-slate-200 dark:border-slate-700 py-1.5 z-50 text-left"
+    >
+      <button type="button" onclick="chooseSolveMode('auto', '🤖', 'Tự động')" class="w-full px-3.5 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-700/70 flex items-center justify-between transition">
+        <div class="flex items-center gap-2">
+          <span>🤖</span>
+          <div>
+            <div class="font-semibold text-slate-800 dark:text-slate-100">Tự động</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Tự chọn cách giải phù hợp</div>
+          </div>
+        </div>
+        <span id="tick-auto" class="text-blue-500 font-bold">✓</span>
+      </button>
+
+      <button type="button" onclick="chooseSolveMode('fast', '⚡', 'Giải nhanh')" class="w-full px-3.5 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-700/70 flex items-center justify-between transition">
+        <div class="flex items-center gap-2">
+          <span>⚡</span>
+          <div>
+            <div class="font-semibold text-slate-800 dark:text-slate-100">Giải nhanh</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Ngắn gọn, ra đáp án ngay</div>
+          </div>
+        </div>
+        <span id="tick-fast" class="hidden text-blue-500 font-bold">✓</span>
+      </button>
+
+      <button type="button" onclick="chooseSolveMode('direct', '🧠', 'Suy nghĩ sâu')" class="w-full px-3.5 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-700/70 flex items-center justify-between transition">
+        <div class="flex items-center gap-2">
+          <span>🧠</span>
+          <div>
+            <div class="font-semibold text-slate-800 dark:text-slate-100">Suy nghĩ sâu</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Phân tích kỹ từng bước</div>
+          </div>
+        </div>
+        <span id="tick-direct" class="hidden text-blue-500 font-bold">✓</span>
+      </button>
+    </div>
+  </div>
         </button>
         <button id="mode-mcq" onclick="App.setMode('mcq')" class="mode-pill px-2.5 sm:px-3 py-1 rounded-full text-xs flex items-center gap-1 transition-all" title="Chế độ trắc nghiệm: Quét đề và chốt đáp án chính xác">
           <span>🎯</span><span>Trắc nghiệm</span>
@@ -5066,7 +5113,46 @@ const App = {
     this.showToast('Đã xóa ghi chú cá nhân.');
   }
 };
+function toggleSolveDropdown(e) {
+  e.stopPropagation();
+  const menu = document.getElementById('solveDropdownMenu');
+  menu.classList.toggle('hidden');
+}
 
+function chooseSolveMode(mode, icon, label) {
+  // 1. Gọi lại đúng hàm setMode có sẵn của hệ thống bạn
+  if (typeof App !== 'undefined' && App.setMode) {
+    App.setMode(mode);
+  }
+
+  // 2. Đổi icon và tên hiển thị trên nút dropdown
+  document.getElementById('solveCurrentIcon').textContent = icon;
+  document.getElementById('solveCurrentLabel').textContent = label;
+
+  // 3. Làm sáng nút dropdown (active) và bỏ active ở nút Trắc nghiệm
+  document.querySelectorAll('.mode-pill').forEach(btn => btn.classList.remove('active'));
+  document.getElementById('solveDropdownBtn').classList.add('active');
+
+  // 4. Cập nhật dấu tick ✓ trong menu
+  ['auto', 'fast', 'deep', 'direct'].forEach(m => {
+    const el = document.getElementById('tick-' + m);
+    if (el) el.classList.add('hidden');
+  });
+  const activeTick = document.getElementById('tick-' + mode);
+  if (activeTick) activeTick.classList.remove('hidden');
+
+  // 5. Đóng menu
+  document.getElementById('solveDropdownMenu').classList.add('hidden');
+}
+
+// Bấm ra ngoài thì tự đóng menu
+document.addEventListener('click', function(e) {
+  const wrapper = document.getElementById('solveDropdownWrapper');
+  const menu = document.getElementById('solveDropdownMenu');
+  if (wrapper && menu && !wrapper.contains(e.target)) {
+    menu.classList.add('hidden');
+  }
+});
 document.addEventListener('DOMContentLoaded', () => App.init());
 </script>
 </body>
