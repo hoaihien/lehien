@@ -814,11 +814,14 @@
 
       <!-- Mode Selector -->
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 mb-2">
-        <button id="mode-auto" onclick="App.setMode('auto')" class="mode-pill active px-2.5 sm:px-3 py-1 rounded-full text-xs flex items-center gap-1 transition-all" title="Tự động phân tích độ phức tạp: trả lời nhanh câu đơn giản, giải kỹ lưỡng bài chuyên sâu">
+        <button id="mode-auto" onclick="App.setMode('auto')" class="mode-pill active px-2.5 sm:px-3 py-1 rounded-full text-xs flex items-center gap-1 transition-all" title="Tự động phân tích độ phức tạp: trả lời nhanh câu đơn giản, suy nghĩ sâu bài chuyên sâu">
           <span>🤖</span><span>Tự động</span>
         </button>
-        <button id="mode-direct" onclick="App.setMode('direct')" class="mode-pill px-2.5 sm:px-3 py-1 rounded-full text-xs flex items-center gap-1 transition-all" title="Giải chi tiết từng bước chặt chẽ Toán · Lý · Hóa · Sinh">
-          <span>⚡</span><span>Giải kỹ lưỡng</span>
+        <button id="mode-fast" onclick="App.setMode('fast')" class="mode-pill px-2.5 sm:px-3 py-1 rounded-full text-xs flex items-center gap-1 transition-all" title="Giải nhanh với tốc độ ngay lập tức, đi thẳng vào đáp án & công thức cốt lõi">
+          <span>⚡</span><span>Giải nhanh</span>
+        </button>
+        <button id="mode-direct" onclick="App.setMode('direct')" class="mode-pill px-2.5 sm:px-3 py-1 rounded-full text-xs flex items-center gap-1 transition-all" title="Suy nghĩ sâu: Phân tích đa chiều và đưa ra đáp án kỹ lưỡng từng bước">
+          <span>🧠</span><span>Suy nghĩ sâu</span>
         </button>
         <button id="mode-mcq" onclick="App.setMode('mcq')" class="mode-pill px-2.5 sm:px-3 py-1 rounded-full text-xs flex items-center gap-1 transition-all" title="Chế độ trắc nghiệm: Quét đề và chốt đáp án chính xác">
           <span>🎯</span><span>Trắc nghiệm</span>
@@ -1329,9 +1332,13 @@ THÔNG TIN ĐỘI NGŨ SÁNG LẬP (chỉ dùng khi người dùng hỏi về HN
       label: '🤖 Tự động',
       placeholder: 'Nhập đề Toán, Lý, Hóa, Sinh hoặc dán ảnh (Ctrl+V) — tự động chọn tốc độ & cách giải tối ưu...'
     },
+    fast: {
+      label: '⚡ Giải nhanh',
+      placeholder: 'Nhập bài tập cần giải với tốc độ ngay lập tức, đi thẳng vào đáp án cốt lõi...'
+    },
     direct: {
-      label: '⚡ Giải kỹ lưỡng',
-      placeholder: 'Nhập bài Toán, Lý, Hóa, Sinh để phân tích và giải chi tiết từng bước...'
+      label: '🧠 Suy nghĩ sâu',
+      placeholder: 'Nhập bài khó để AI suy nghĩ sâu, phân tích kỹ lưỡng và giải chi tiết từng bước...'
     },
     mcq: {
       label: '🎯 Giải trắc nghiệm',
@@ -2808,7 +2815,7 @@ const ImagePipeline = {
           const sw = cropRect ? cropRect.w : img.width;
           const sh = cropRect ? cropRect.h : img.height;
 
-          const MAX_DIM = 1280;
+          const MAX_DIM = 1024;
           let width = sw;
           let height = sh;
           if (width > MAX_DIM || height > MAX_DIM) {
@@ -2827,7 +2834,7 @@ const ImagePipeline = {
             await this.enhanceAsync(ctx, width, height, filterMode === 'bw_scan');
           }
 
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
           resolve({
             file,
             width,
@@ -3077,7 +3084,8 @@ const CropperModal = {
    ============================================================ */
 const ComplexityRouter = {
   classify(text, hasImage, mode, hasFiles = false) {
-    if (mode === 'mcq') return 'low';
+    if (mode === 'fast' || mode === 'mcq') return 'low';
+    if (mode === 'direct') return 'deep';
     if (hasImage || hasFiles || mode === 'draw') return 'high';
     const clean = String(text || '').trim();
     const lower = clean.toLowerCase();
@@ -3093,8 +3101,7 @@ const ComplexityRouter = {
     if (heavyKeywords.some(k => lower.includes(k))) return 'high';
 
     if (mode === 'social') return clean.length > 180 ? 'medium' : 'low';
-    if (clean.length <= 140 && mode !== 'direct') return 'low';
-    if (clean.length <= 90) return 'low';
+    if (clean.length <= 150) return 'low';
     return 'medium';
   }
 };
@@ -3260,6 +3267,16 @@ const Renderer = {
    ============================================================ */
 const GeminiEngine = {
   buildSystemInstruction(mode, hasImage, complexity) {
+    if (mode === 'fast') {
+      return `Bạn là **HN Maths** (Chế độ Giải nhanh tức thì). Luôn xưng "mình", gọi "bạn".
+- MỤC TIÊU TỐI THƯỢNG: Trả lời NGAY LẬP TỨC, ngắn gọn nhất có thể nhưng vẫn đảm bảo chính xác 100%.
+- Trình bày súc tích: Nêu thẳng **Đáp án / Kết quả cuối cùng** ngay dòng đầu, sau đó liệt kê tối đa 2–4 gạch đầu dòng công thức & phép tính mấu chốt (bỏ qua mọi lời dẫn, không giải thích dài dòng).
+- Nếu là trắc nghiệm: Chốt ngay phương án đúng + 1 dòng giải thích cốt lõi.
+- Dùng LaTeX ($...$, $$...$$, $\\ce{...}$).
+${Config.FOUNDER_RULE}
+${this.buildPersonalContext()}`;
+    }
+
     if (complexity === 'low' && !hasImage && mode !== 'mcq' && mode !== 'hint') {
       return `Bạn là **HN Maths**, trợ lý AI chuyên Toán, Vật Lý, Hóa Học, Sinh Học. Luôn xưng "mình", gọi "bạn".
 - Kiểm tra ngầm thật kỹ phép tính, công thức và đơn vị trong suy nghĩ nội bộ (TUYỆT ĐỐI không in bước nháp hay mục kiểm chứng ra câu trả lời).
@@ -3308,9 +3325,14 @@ CHẾ ĐỘ TỰ ĐỘNG (MẶC ĐỊNH):
 - KHÔNG chỉ đưa ra đáp án cụt lủn.
 - Nếu đề bài yêu cầu vẽ đồ thị hoặc hình học, áp dụng quy tắc vẽ minh họa bên dưới.`,
 
+      fast: `
+CHẾ ĐỘ GIẢI NHANH (TỐC ĐỘ NGAY LẬP TỨC):
+- Đưa thẳng **Đáp án / Kết quả cuối cùng** lên đầu tiên, kèm 2–4 dòng công thức & biến đổi cốt lõi ngắn gọn nhất. Tuyệt đối không viết dài dòng.`,
+
       direct: `
-CHẾ ĐỘ GIẢI KỸ LƯỠNG TỪNG BƯỚC:
-- Phân tích đầy đủ dữ kiện, điều kiện xác định / quy đổi đơn vị SI, lập luận và biến đổi chi tiết từng bước rõ ràng, không nhảy bước, không để sai sót.`,
+CHẾ ĐỘ SUY NGHĨ SÂU & ĐÁP ÁN KỸ LƯỠNG:
+- Tư duy phân tích sâu sắc toàn bộ bài toán trước khi trình bày.
+- Cấu trúc rõ ràng: (1) Phân tích hướng đi & điều kiện/quy đổi đơn vị SI, (2) Lời giải chi tiết chặt chẽ từng bước (không nhảy bước, giải thích rõ lý do biến đổi), (3) Đối chiếu điều kiện & chốt đáp án chính xác, (4) Lưu ý bẫy thường gặp hoặc cách kiểm tra nhanh (nếu hữu ích).`,
 
       mcq: `
 CHẾ ĐỘ TRẮC NGHIỆM (CHỈ CHẾ ĐỘ NÀY MỚI CHỐT ĐÁP ÁN NHANH):
@@ -3375,14 +3397,22 @@ CHẾ ĐỘ TÓM TẮT & KIẾN THỨC CÁC MÔN XÃ HỘI (LỊCH SỬ · ĐỊ
 
   async callModelStream(modelName, contents, systemInstruction, mode, complexity, signal, onChunk, allowThinking = true) {
     const generationConfig = {
-      temperature: mode === 'mcq' ? 0.05 : (mode === 'hint' ? 0.3 : 0.15),
-      topP: 0.9
+      temperature: (mode === 'fast' || mode === 'mcq') ? 0.05 : (mode === 'hint' ? 0.3 : 0.15),
+      topP: 0.9,
+      ...(mode === 'fast' ? { maxOutputTokens: 900 } : {})
     };
 
     if (allowThinking && /2\.5|3\.5/.test(modelName) && !modelName.includes('lite')) {
-      const budget = (mode === 'mcq' || mode === 'social' || complexity !== 'high')
-        ? 0
-        : (mode === 'hint' ? 256 : 512);
+      let budget = 0;
+      if (mode === 'direct' || complexity === 'deep') {
+        budget = 1024;
+      } else if (mode === 'fast' || mode === 'mcq' || mode === 'social' || complexity === 'low') {
+        budget = 0;
+      } else if (mode === 'hint') {
+        budget = 256;
+      } else if (complexity === 'high') {
+        budget = 384;
+      }
       generationConfig.thinkingConfig = { thinkingBudget: budget };
     }
 
@@ -3455,7 +3485,7 @@ CHẾ ĐỘ TÓM TẮT & KIẾN THỨC CÁC MÔN XÃ HỘI (LỊCH SỬ · ĐỊ
   },
 
   async generate(contents, systemInstruction, mode, complexity, signal, onChunk) {
-    const candidateModels = (complexity === 'low' || mode === 'mcq')
+    const candidateModels = (mode === 'fast' || mode === 'mcq' || complexity === 'low')
       ? [Config.FAST_MODEL, Config.DEFAULT_MODEL, ...Config.FALLBACK_MODELS]
       : [Config.DEFAULT_MODEL, ...Config.FALLBACK_MODELS];
 
@@ -4180,7 +4210,7 @@ const App = {
 
   setMode(mode) {
     State.currentMode = mode;
-    ['auto', 'direct', 'mcq', 'hint', 'draw', 'social'].forEach(m => {
+    ['auto', 'fast', 'direct', 'mcq', 'hint', 'draw', 'social'].forEach(m => {
       document.getElementById(`mode-${m}`)?.classList.toggle('active', m === mode);
     });
     document.getElementById('activeModeBadge').textContent = Config.MODE_META[mode].label;
@@ -4597,7 +4627,7 @@ const App = {
     this.renderSidebarHistory();
     this.renderCurrentChat(true);
 
-    const historyWindow = complexity === 'low' ? -4 : -6;
+    const historyWindow = (msgMode === 'fast' || complexity === 'low') ? -2 : (complexity === 'deep' ? -8 : -5);
     const apiContents = activeChat.messages.slice(historyWindow).map(m => {
       const parts = [];
       let fullText = m.text || '';
@@ -4667,7 +4697,7 @@ const App = {
       } else {
         activeChat.messages.push({
           role: 'model',
-          text: `Mình xin lỗi, quá trình xử lý gặp sự cố (${Renderer.escapeHtml(err?.message || 'Lỗi kết nối')}). Bạn vui lòng thử gửi lại sau giây lát nhé.`,
+          text: 'Xin lỗi, hiện tại số lượng câu hỏi quá nhiều, bạn vui lòng thử lại câu hỏi sau ít giây nhé! Mình sẽ trả lời ngay khi có thể 😊',
           mode: msgMode,
           isError: true
         });
@@ -4750,7 +4780,7 @@ const App = {
       const isFinished = isLast && !msg.isStreaming && !msg.isError && !showTyping;
       const showNextHint = isFinished && msg.mode === 'hint';
       const showFullExplainFromMcq = isFinished && msg.mode === 'mcq';
-      const showSmartFollowUps = isFinished && ['auto', 'direct', 'draw', 'social'].includes(msg.mode || 'auto');
+      const showSmartFollowUps = isFinished && ['auto', 'fast', 'direct', 'draw', 'social'].includes(msg.mode || 'auto');
       const modeBadge = Config.MODE_META[msg.mode || 'auto']?.label || Config.MODE_META.auto.label;
 
       return `
@@ -4825,7 +4855,7 @@ const App = {
     this.sendMessage('Hãy ra cho mình 1 bài tập tương tự (có đổi số liệu) kèm gợi ý bước đầu để mình tự luyện tập nhé!');
   },
   askShorterSolution() {
-    this.setMode('direct');
+    this.setMode('fast');
     this.sendMessage('Hãy tóm tắt lại phương pháp và các bước giải nhanh nhất (mẹo làm trắc nghiệm nếu có) cho bài vừa rồi.');
   },
 
