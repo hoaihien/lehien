@@ -1379,15 +1379,13 @@ const Config = Object.freeze({
   FOUNDER_RULE: `THÔNG TIN ĐỘI NGŨ SÁNG LẬP (chỉ dùng khi người dùng hỏi về HN Maths AI, người tạo ra bạn hoặc hai nhân vật này):
 - **Lê Võ Hoài Hiển** và **Lê Thành Hiệp Nghĩa** là sinh viên Trường Đại học Công nghệ Thông tin, ĐHQG-HCM (UIT) và là hai nhà đồng sáng lập ra dự án HN Maths AI.
 - Khi được hỏi chung: giới thiệu cả hai bạn. Khi được hỏi riêng một trong hai bạn: xác nhận bạn đó là sinh viên UIT, ĐHQG-HCM và là một trong hai nhà đồng sáng lập dự án.`,
- API_ENDPOINT: '/gemini',
+  API_ENDPOINT: '/gemini',
   FAST_MODEL: 'gemini-2.5-flash',
   DEFAULT_MODEL: 'gemini-2.5-flash',
-  GEMMA_MODEL: 'gemma-4-31b-it',
+  GEMMA_MODEL: 'gemini-2.5-flash-lite',
   FALLBACK_MODELS: [
-    'gemini-2.0-flash',
-    'gemma-4-31b-it',
-    'gemma-4-26b-a4b-it',
-    'gemma-3-27b-it'
+    'gemini-2.5-flash-lite',
+    'gemini-2.0-flash'
   ],
   MODE_META: {
     auto: {
@@ -3458,6 +3456,31 @@ CHẾ ĐỘ TÓM TẮT & KIẾN THỨC CÁC MÔN XÃ HỘI (LỊCH SỬ · ĐỊ
       .join('');
   },
 
+  formatApiError(err, modelName) {
+    const status = Number(err?.status) || 0;
+    const rawMsg = String(err?.message || '').trim();
+
+    if (err?.code === 'SERVER_MISSING_API_KEY') {
+      return 'Máy chủ (`/gemini`) chưa cấu hình API key. Bạn kiểm tra biến môi trường trên server/worker nhé.';
+    }
+    if (status === 404) {
+      return `Lỗi **404** trên model \`${modelName}\`: không tìm thấy model hoặc endpoint \`/gemini\` bị sai đường dẫn/phiên bản.`;
+    }
+    if (status === 429) {
+      return `Lỗi **429** trên model \`${modelName}\`: đã chạm giới hạn tần suất (rate limit) hoặc hết quota của API key hiện tại. Bạn thử đổi key hoặc đợi thêm ít giây nhé.`;
+    }
+    if (status === 401 || status === 403) {
+      return `Lỗi **${status}** trên model \`${modelName}\`: API key không hợp lệ, bị hạn chế quyền hoặc thiếu quyền truy cập model này.`;
+    }
+    if (status === 400) {
+      return `Lỗi **400** trên model \`${modelName}\`: yêu cầu gửi lên không hợp lệ (${rawMsg || 'kiểm tra tham số hoặc model'}).`;
+    }
+    if (status >= 500) {
+      return `Lỗi **${status}** từ máy chủ model \`${modelName}\`: dịch vụ phía nhà cung cấp đang gặp sự cố tạm thời.`;
+    }
+    return `Lỗi gọi model \`${modelName}\`: ${rawMsg || 'không thể kết nối tới máy chủ AI'}.`;
+  },
+
   async callModelStream(modelName, contents, systemInstruction, mode, complexity, signal, onChunk, allowThinking = true) {
     const generationConfig = {
       temperature: (mode === 'fast' || mode === 'mcq') ? 0.05 : (mode === 'hint' ? 0.3 : 0.15),
@@ -3491,10 +3514,10 @@ ${systemInstruction}` }] },
 
     if (!res.ok) {
       const errData = await res.json().catch(() => ({}));
-      const msg = errData?.error?.message || `HTTP_${res.status}`;
+      const msg = errData?.error?.message || errData?.message || `HTTP_${res.status}`;
       const err = new Error(msg);
       err.status = res.status;
-      err.code = errData?.error?.code;
+      err.code = errData?.error?.code || errData?.code;
       throw err;
     }
 
@@ -3544,35 +3567,45 @@ ${systemInstruction}` }] },
 
   async generate(contents, systemInstruction, mode, complexity, signal, onChunk) {
     const useLiteFirst = !['direct', 'draw'].includes(mode) && complexity !== 'deep' && complexity !== 'high';
-    const candidateModels = useLiteFirst
-      ? [Config.FAST_MODEL, Config.DEFAULT_MODEL, ...Config.FALLBACK_MODELS]
-      : [Config.DEFAULT_MODEL, Config.GEMMA_MODEL, ...Config.FALLBACK_MODELS];
+    const primaryList = useLiteFirst
+      ? [Config.FAST_MODEL, Config.DEFAULT_MODEL]
+      : [Config.DEFAULT_MODEL, Config.GEMMA_MODEL];
 
-    const uniqueModels = [...new Set(candidateModels)];
-    let lastError = null;
+    const candidateModels = [...new Set([...primaryList, ...Config.FALLBACK_MODELS].filter(Boolean))];
+    const attemptLogs = [];
 
-    for (const model of uniqueModels) {
+    for (const model of candidateModels) {
       if (signal?.aborted) throw new Error('ABORTED');
       try {
         return await this.callModelStream(model, contents, systemInstruction, mode, complexity, signal, onChunk, true);
       } catch (err) {
         if (err.name === 'AbortError' || err.message === 'ABORTED') throw new Error('ABORTED');
-        if (err.code === 'SERVER_MISSING_API_KEY') throw err;
+        if (err.code === 'SERVER_MISSING_API_KEY') {
+          const fatalErr = new Error(this.formatApiError(err, model));
+          fatalErr.isFormatted = true;
+          throw fatalErr;
+        }
 
         if (err.status === 400) {
           try {
             return await this.callModelStream(model, contents, systemInstruction, mode, complexity, signal, onChunk, false);
           } catch (retryErr) {
-            lastError = retryErr;
+            attemptLogs.push(this.formatApiError(retryErr, model));
             continue;
           }
         }
-        if (err.status === 401 || err.status === 403) throw err;
-        lastError = err;
+
+        attemptLogs.push(this.formatApiError(err, model));
       }
     }
 
-    throw lastError || new Error('Không thể kết nối tới mô hình AI.');
+    const combinedErr = new Error(
+      attemptLogs.length
+        ? `Đã thử ${candidateModels.length} model nhưng đều thất bại:\n- ${attemptLogs.join('\n- ')}`
+        : 'Không thể kết nối tới mô hình AI.'
+    );
+    combinedErr.isFormatted = true;
+    throw combinedErr;
   }
 };
 
@@ -4781,9 +4814,12 @@ const App = {
         }
       } else {
         console.error('Lỗi API:', err.status, err.message);
+        const detailText = err?.isFormatted
+          ? err.message
+          : GeminiEngine.formatApiError(err, Config.DEFAULT_MODEL);
         activeChat.messages.push({
           role: 'model',
-          text: `(Lỗi: ${err.status || ''} ${err.message})\n\n` + 'Xin lỗi, hiện tại số lượng câu hỏi quá nhiều, bạn vui lòng thử lại câu hỏi sau ít giây nhé! Mình sẽ trả lời ngay khi có thể 😊',
+          text: `${detailText}\n\nBạn có thể kiểm tra lại cấu hình/key và thử gửi lại nhé.`,
           mode: msgMode,
           isError: true
         });
