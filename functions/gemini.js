@@ -17,7 +17,7 @@ export async function onRequestPost(context) {
       rawKeys.split(/[\s,]+/).map(k => k.trim()).filter(Boolean)
     )];
 
-    // Nếu trên Cloudflare chưa gắn key nào thì mới fallback về Netlify cũ
+    // Nếu trên Cloudflare chưa gắn key nào thì fallback về Netlify cũ
     if (!keys.length) {
       const netlifyRes = await fetch('https://hoccunghnmaths.netlify.app/.netlify/functions/gemini', {
         method: 'POST',
@@ -27,12 +27,12 @@ export async function onRequestPost(context) {
       return new Response(netlifyRes.body, {
         status: netlifyRes.status,
         headers: {
-          'Content-Type': netlifyRes.headers.get('content-type') || 'application/json'
+          'Content-Type': netlifyRes.headers.get('Content-Type') || 'application/json; charset=utf-8'
         }
       });
     }
 
-    // Xáo trộn ngẫu nhiên danh sách key để chia tải đều (Load Balancing)
+    // Xáo trộn key để chia tải đều
     for (let i = keys.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [keys[i], keys[j]] = [keys[j], keys[i]];
@@ -48,13 +48,15 @@ export async function onRequestPost(context) {
       ...(body.generationConfig ? { generationConfig: body.generationConfig } : {})
     });
 
+    // Ưu tiên gọi qua Vercel Relay ở Mỹ (env.GEMINI_RELAY_URL) để không bị lỗi vùng
+    const relayBase = (env.GEMINI_RELAY_URL || 'https://generativelanguage.googleapis.com').replace(/\/$/, '');
+
     let lastStatus = 503;
     let lastErrorBody = '';
 
-    // Xoay vòng lần lượt từng key nếu gặp lỗi quá tải (429, 500, 502, 503, 504)
     for (const apiKey of keys) {
       const url = new URL(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:${method}`
+        `${relayBase}/v1beta/models/${encodeURIComponent(model)}:${method}`
       );
       if (isStream) {
         url.searchParams.set('alt', 'sse');
@@ -63,7 +65,9 @@ export async function onRequestPost(context) {
 
       const googleRes = await fetch(url.toString(), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json'
+        },
         body: payload
       });
 
@@ -82,7 +86,7 @@ export async function onRequestPost(context) {
       lastStatus = googleRes.status;
       lastErrorBody = await googleRes.text();
 
-      // Chỉ xoay sang key tiếp theo khi gặp lỗi giới hạn/quá tải
+      // Chỉ đổi sang key tiếp theo nếu gặp lỗi quá tải/server
       if (![429, 500, 502, 503, 504].includes(lastStatus)) {
         break;
       }
