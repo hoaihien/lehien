@@ -4,7 +4,7 @@ export async function onRequestPost(context) {
   try {
     const body = await request.json();
 
-    // Hỗ trợ nhiều key cách nhau bởi dấu phẩy hoặc xuống dòng trong biến GEMINI_API_KEYS (hoặc GEMINI_API_KEY)
+    // Hỗ trợ nhiều key cách nhau bởi dấu phẩy, khoảng trắng hoặc xuống dòng
     const rawKeys = [
       env.GEMINI_API_KEYS,
       env.GEMINI_API_KEY,
@@ -40,7 +40,7 @@ export async function onRequestPost(context) {
 
     const model = body.model || 'gemini-2.5-flash';
     const isStream = Boolean(body.stream);
-    const action = isStream ? 'streamGenerateContent?alt=sse' : 'generateContent';
+    const method = isStream ? 'streamGenerateContent' : 'generateContent';
 
     const payload = JSON.stringify({
       contents: body.contents,
@@ -51,11 +51,17 @@ export async function onRequestPost(context) {
     let lastStatus = 503;
     let lastErrorBody = '';
 
-    // Xoay vòng lần lượt từng key nếu gặp lỗi quá tải (429, 500, 503)
+    // Xoay vòng lần lượt từng key nếu gặp lỗi quá tải (429, 500, 502, 503, 504)
     for (const apiKey of keys) {
-      const googleUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:${action}&key=${encodeURIComponent(apiKey)}`;
+      const url = new URL(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:${method}`
+      );
+      if (isStream) {
+        url.searchParams.set('alt', 'sse');
+      }
+      url.searchParams.set('key', apiKey);
 
-      const googleRes = await fetch(googleUrl, {
+      const googleRes = await fetch(url.toString(), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: payload
@@ -76,7 +82,7 @@ export async function onRequestPost(context) {
       lastStatus = googleRes.status;
       lastErrorBody = await googleRes.text();
 
-      // Chỉ xoay sang key tiếp theo khi gặp lỗi giới hạn/quá tải (429, 500, 502, 503, 504)
+      // Chỉ xoay sang key tiếp theo khi gặp lỗi giới hạn/quá tải
       if (![429, 500, 502, 503, 504].includes(lastStatus)) {
         break;
       }
