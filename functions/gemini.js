@@ -38,7 +38,7 @@ export async function onRequestPost(context) {
       [keys[i], keys[j]] = [keys[j], keys[i]];
     }
 
-    const model = body.model || 'gemini-2.5-flash';
+    const model = body.model || 'gemini-3.5-flash-lite';
     const isStream = Boolean(body.stream);
     const method = isStream ? 'streamGenerateContent' : 'generateContent';
 
