@@ -3350,8 +3350,8 @@ ${token}
     };
     text = text
       .replace(/\$\$[\s\S]*?\$\$/g, protectMath)
-      .replace(/\\[[\s\S]*?\\]/g, protectMath)
-      .replace(/\\([\s\S]*?\\)/g, protectMath)
+      .replace(/\\\[[\s\S]*?\\\]/g, protectMath)
+      .replace(/\\\([\s\S]*?\\\)/g, protectMath)
       .replace(/\$(?!\s)([^$\n]+?)(?!\s)\$/g, protectMath);
 
     let html = marked.parse(text, { breaks: true, gfm: true });
@@ -3404,8 +3404,8 @@ ${token}
         delimiters: [
           { left: '$$', right: '$$', display: true },
           { left: '$', right: '$', display: false },
-          { left: '\[', right: '\]', display: true },
-          { left: '\(', right: '\)', display: false }
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\(', right: '\\)', display: false }
         ],
         throwOnError: false
       });
