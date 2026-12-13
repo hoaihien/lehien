@@ -4299,10 +4299,9 @@ const StreakSystem = {
     const clientId = this.getClientId();
     const payload = {
       user_id: clientId,
-      display_name: this.getDisplayName(),
+      user_name: this.getDisplayName(),
       current_streak: this.state.currentStreak,
       best_streak: this.state.bestStreak,
-      today_date: this.state.todayDate || this.getDateKey(0),
       today_count: this.state.todayCount,
       total_questions: this.state.totalQuestions,
       last_completed_date: this.state.lastCompletedDate || null,
@@ -4311,7 +4310,7 @@ const StreakSystem = {
 
     try {
       const { data, error } = await sb
-        .from('study_streaks')
+        .from('user_streaks')
         .upsert(payload, { onConflict: 'user_id' })
         .select();
       if (error) throw error;
@@ -4341,8 +4340,8 @@ const StreakSystem = {
 
     try {
       const { data, error } = await sb
-        .from('study_streaks')
-        .select('user_id, display_name, current_streak, best_streak, today_date, today_count, total_questions, last_completed_date, updated_at')
+        .from('user_streaks')
+        .select('user_id, user_name, current_streak, best_streak, today_count, total_questions, last_completed_date, updated_at')
         .order('current_streak', { ascending: false })
         .order('best_streak', { ascending: false })
         .order('total_questions', { ascending: false })
@@ -4357,9 +4356,11 @@ const StreakSystem = {
         const isCompletedToday = item.last_completed_date === today;
         const isActiveChain = isCompletedToday || item.last_completed_date === yesterday;
         const effectiveStreak = isActiveChain ? (Number(item.current_streak) || 0) : 0;
-        const effectiveTodayCount = item.today_date === today ? (Number(item.today_count) || 0) : 0;
+        const updatedToday = item.updated_at && new Date(item.updated_at).toDateString() === new Date().toDateString();
+        const effectiveTodayCount = updatedToday ? (Number(item.today_count) || 0) : 0;
         return {
           ...item,
+          display_name: item.user_name,
           effectiveStreak,
           effectiveTodayCount,
           isCompletedToday
@@ -4387,7 +4388,7 @@ const StreakSystem = {
     if (!sb || typeof sb.channel !== 'function') return;
     try {
       sb.channel('hn-maths-streaks-realtime')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'study_streaks' }, () => {
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'user_streaks' }, () => {
           this.fetchLeaderboard(false);
         })
         .subscribe();
