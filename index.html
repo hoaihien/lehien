@@ -97,22 +97,22 @@
 <!-- Supabase JS SDK v2 -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<!-- DOMPurify (Chống XSS triệt để cho SVG & HTML) -->
+<!-- DOMPurify -->
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.7/dist/purify.min.js"></script>
 
-<!-- KaTeX + mhchem (Toán, Lý, Hóa, Sinh Rendering) -->
+<!-- KaTeX + mhchem -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 
-<!-- Function-Plot (Vẽ đồ thị hàm số chuẩn xác, hỗ trợ Zoom/Pan) -->
+<!-- Function-Plot -->
 <script src="https://cdn.jsdelivr.net/npm/function-plot@1.24.0/dist/function-plot.min.js"></script>
 
-<!-- Marked.js (Markdown Rendering) -->
+<!-- Marked.js -->
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 
-<!-- PDF.js & Mammoth.js (Đọc nội dung file PDF & DOCX trực tiếp trên trình duyệt) -->
+<!-- PDF.js & Mammoth.js -->
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 
@@ -527,6 +527,86 @@
     }
   }
 
+  .santa-loading-wrap {
+    border: 1px solid rgba(220, 38, 38, 0.35);
+    background: linear-gradient(135deg, rgba(254, 242, 242, 0.94), rgba(239, 246, 255, 0.94));
+    box-shadow: 0 4px 16px rgba(220, 38, 38, 0.12);
+  }
+  html.dark .santa-loading-wrap {
+    border-color: rgba(248, 113, 113, 0.38);
+    background: linear-gradient(135deg, rgba(30, 27, 56, 0.92), rgba(15, 32, 58, 0.94));
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  }
+  .santa-track {
+    position: relative;
+    height: 38px;
+    border-radius: 9999px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #0f172a 0%, #1e3a5f 68%, #e2e8f0 70%, #ffffff 100%);
+    border: 1px solid rgba(148, 163, 184, 0.38);
+  }
+  .santa-track-stars {
+    position: absolute;
+    inset: 0 0 11px 0;
+    background-image:
+      radial-gradient(1.2px 1.2px at 12% 32%, #fef08a 90%, transparent),
+      radial-gradient(1.4px 1.4px at 28% 58%, #ffffff 90%, transparent),
+      radial-gradient(1.1px 1.1px at 46% 26%, #fde047 90%, transparent),
+      radial-gradient(1.3px 1.3px at 65% 48%, #ffffff 90%, transparent),
+      radial-gradient(1.2px 1.2px at 82% 30%, #fef08a 90%, transparent),
+      radial-gradient(1.1px 1.1px at 93% 54%, #ffffff 90%, transparent);
+    animation: santaStarsTwinkle 1.8s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  .santa-track-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 9px;
+    width: 0%;
+    transition: width 0.22s ease-out;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(220, 38, 38, 0.9) 0px,
+      rgba(220, 38, 38, 0.9) 8px,
+      rgba(255, 255, 255, 0.95) 8px,
+      rgba(255, 255, 255, 0.95) 16px,
+      rgba(22, 163, 74, 0.9) 16px,
+      rgba(22, 163, 74, 0.9) 24px
+    );
+    background-size: 34px 34px;
+    animation: candyStripeMove 0.9s linear infinite;
+  }
+  .santa-sleigh-runner {
+    position: absolute;
+    bottom: 6px;
+    left: 0%;
+    width: 136px;
+    height: 30px;
+    transform: translateX(-15%);
+    transition: left 0.22s ease-out;
+    will-change: left;
+    pointer-events: none;
+  }
+  .santa-sleigh-svg {
+    width: 100%;
+    height: 100%;
+    animation: santaBob 0.65s ease-in-out infinite alternate;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+  }
+  @keyframes santaBob {
+    0% { transform: translateY(0px) rotate(-1.2deg); }
+    100% { transform: translateY(-2.5px) rotate(1.4deg); }
+  }
+  @keyframes candyStripeMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 34px 0; }
+  }
+  @keyframes santaStarsTwinkle {
+    0% { opacity: 0.45; }
+    100% { opacity: 1; }
+  }
+
   .lb-tab-btn {
     color: var(--text-secondary);
     transition: all 0.18s ease;
@@ -630,7 +710,6 @@
 
 <!-- Left Sidebar -->
 <aside id="sidebar" class="theme-transition fixed lg:static inset-y-0 left-0 z-40 w-72 flex flex-col shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out border-r backdrop-blur-md" style="background-color: var(--bg-sidebar); border-color: var(--border-subtle);">
-  <!-- Brand -->
   <div class="p-4 pt-5 flex items-center justify-between">
     <div class="flex items-center gap-2.5">
       <div class="w-9 h-9 rounded-xl shrink-0 flex items-center justify-center text-white text-xl font-bold shadow-md" style="background:linear-gradient(135deg,#1a73e8,#6d3fc4)">∑</div>
@@ -647,7 +726,6 @@
     </button>
   </div>
 
-  <!-- New Chat + Kho tài liệu đề thi + Gửi tài liệu -->
   <div class="px-3 pb-3 space-y-2">
     <button onclick="App.createNewChat()" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-sm font-medium transition-all shadow-sm hover:opacity-90" style="background-color: var(--accent-soft); color: var(--accent-text);">
       <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4" /></svg>
@@ -671,14 +749,12 @@
     </button>
   </div>
 
-  <!-- History -->
   <div class="px-4 pt-2 pb-1 flex items-center justify-between">
     <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Lịch sử học tập</span>
     <span id="storageEngineBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-300" title="Lưu trọn vẹn cả ảnh đề bài bằng IndexedDB">💾 Lưu ảnh</span>
   </div>
   <div id="historyList" class="flex-1 overflow-y-auto px-2 space-y-1"></div>
 
-  <!-- Footer Controls -->
   <div class="p-3 border-t space-y-1.5" style="border-color: var(--border-subtle);">
     <button onclick="App.openNameModal()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition-colors hover:bg-black/5 dark:hover:bg-white/5">
       <span class="flex items-center gap-3 min-w-0"><span>👤</span><span id="userNameLabel" class="truncate">Nhập tên của bạn</span></span>
@@ -704,7 +780,6 @@
 
 <!-- Main Workspace -->
 <main id="dropZone" class="flex-1 flex flex-col h-full min-w-0 relative z-10">
-  <!-- Top Header -->
   <header class="h-14 pt-1 px-4 flex items-center justify-between shrink-0 border-b lg:border-b-0 backdrop-blur-sm" style="border-color: var(--border-subtle);">
     <div class="flex items-center gap-2.5 min-w-0">
       <button onclick="App.toggleSidebar(true)" class="lg:hidden p-2 -ml-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label="Mở menu">
@@ -735,11 +810,9 @@
     </div>
   </header>
 
-  <!-- Chat Viewport -->
   <section id="chatContainer" class="flex-1 overflow-y-auto px-4 sm:px-6 py-4">
     <div class="max-w-3xl mx-auto w-full">
 
-      <!-- Welcome Screen -->
       <div id="welcomeScreen" class="py-5 sm:py-8 flex flex-col items-center text-center">
         <div class="relative mb-5">
           <div id="mascotGreetingBubble" class="bubble-hidden absolute -top-16 left-1/2 w-64 sm:w-72 px-3.5 py-2.5 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium text-center z-20 backdrop-blur-md" style="background-color: var(--bg-card); border-color: var(--accent); color: var(--text-primary);">
@@ -760,7 +833,6 @@
           Trợ lý AI toàn diện cho <strong>Toán · Lý · Hóa · Sinh</strong> và <strong>tóm tắt các môn Xã hội (Sử · Địa · Văn · GDCD)</strong>. Hỗ trợ đính kèm nhiều ảnh &amp; file tài liệu, đồng thời tự ghi nhớ thói quen học tập của riêng bạn.
         </p>
 
-        <!-- Subject Badges -->
         <div class="flex flex-wrap items-center justify-center gap-2 mb-7 text-xs font-medium">
           <span class="px-3 py-1 rounded-full backdrop-blur-sm border" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">📐 Toán học</span>
           <span class="px-3 py-1 rounded-full backdrop-blur-sm border" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">⚛️ Vật Lý</span>
@@ -772,7 +844,6 @@
           <span class="px-3 py-1 rounded-full backdrop-blur-sm border" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">⚖️ GDCD / KT&amp;PL</span>
         </div>
 
-        <!-- Sample Prompts -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl text-left">
           <button onclick="App.triggerQuickMcqCamera()" class="p-4 rounded-2xl border transition-all hover:shadow-md flex items-start gap-3 backdrop-blur-sm" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
             <span class="text-xl mt-0.5">🎯</span>
@@ -808,7 +879,6 @@
         </div>
       </div>
 
-      <!-- Messages -->
       <div id="messagesList" class="space-y-6 pb-6 hidden"></div>
     </div>
   </section>
@@ -817,7 +887,6 @@
   <footer class="px-4 sm:px-6 pb-3 pt-1.5 shrink-0">
     <div class="max-w-3xl mx-auto w-full">
 
-      <!-- Mode Selector -->
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 mb-2">
         <div class="relative inline-block" id="solveDropdownWrapper">
           <button
@@ -886,9 +955,7 @@
         </button>
       </div>
 
-      <!-- Input Box -->
       <div class="rounded-3xl border p-2.5 transition-all backdrop-blur-md" style="background-color: var(--bg-surface); border-color: var(--border-subtle); box-shadow: var(--shadow-composer);">
-        <!-- Pending Attachments Preview (Multiple Images + Files) -->
         <div id="attachmentPreviewBar" class="hidden px-2 pb-2.5 mb-2 border-b space-y-2" style="border-color: var(--border-subtle);">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div id="attachmentSummaryText" class="text-xs font-medium" style="color: var(--text-secondary);">Đã đính kèm</div>
@@ -904,7 +971,7 @@
           <div id="attachmentItemsList" class="flex items-center gap-2.5 flex-wrap max-h-36 overflow-y-auto pt-1"></div>
         </div>
 
-        <!-- Quick Math/Chem Symbol Bar -->
+        <!-- Quick Math/Chem Symbol Bar (escaped backslashes) -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-1.5 border-b" style="border-color: var(--border-subtle);">
           <span class="text-[10px] font-semibold uppercase tracking-wider shrink-0 px-1" style="color: var(--text-muted);">Ký hiệu:</span>
           <button type="button" onclick="App.insertSymbol('\\frac{}{}', 6)" class="symbol-chip" title="Phân số">a/b</button>
@@ -920,7 +987,6 @@
           <button type="button" onclick="App.insertSymbol('\\rightleftharpoons', 19)" class="symbol-chip" title="Phản ứng thuận nghịch">⇌</button>
         </div>
 
-        <!-- Input Row -->
         <div class="flex items-end gap-1">
           <input type="file" id="mathImageInput" accept="image/*" multiple class="hidden" onchange="App.handleImageFileSelect(event)" />
           <input type="file" id="cameraCaptureInput" accept="image/*" capture="environment" class="hidden" onchange="App.handleImageFileSelect(event, true)" />
@@ -962,7 +1028,7 @@
   </footer>
 </main>
 
-<!-- Bảng xếp hạng Chuỗi lửa & Đóng góp tài liệu (Góc bên phải) -->
+<!-- Bảng xếp hạng Chuỗi lửa & Đóng góp tài liệu -->
 <aside id="rightLeaderboardPanel" class="fixed right-3 top-14 sm:top-16 z-30 w-80 max-w-[calc(100vw-1.5rem)] max-h-[70dvh] lg:max-h-[calc(100dvh-15.5rem)] rounded-3xl border shadow-xl backdrop-blur-md flex flex-col overflow-hidden transition-all duration-200" style="background-color: var(--bg-card); border-color: var(--border-subtle);">
   <div class="px-4 pt-3 pb-2.5 border-b space-y-2 shrink-0" style="border-color: var(--border-subtle); background: linear-gradient(135deg, rgba(249,115,22,0.12), rgba(239,68,68,0.08));">
     <div class="flex items-center justify-between gap-2">
@@ -989,7 +1055,6 @@
     </div>
   </div>
 
-  <!-- Khối 1: Thẻ tiến độ Chuỗi lửa cá nhân & 7 cột mốc -->
   <div id="streakSummaryBox" class="p-3.5 border-b space-y-2.5 shrink-0" style="border-color: var(--border-subtle); background-color: var(--bg-surface);">
     <div class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
@@ -1027,7 +1092,6 @@
     </div>
   </div>
 
-  <!-- Khối 2: Thẻ tóm tắt Đóng góp tài liệu cá nhân -->
   <div id="docsContribSummaryBox" class="hidden p-3.5 border-b space-y-2 shrink-0" style="border-color: var(--border-subtle); background-color: var(--bg-surface);">
     <div class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
@@ -1053,3 +1117,275 @@
     </button>
     <div class="text-[10px] flex items-center justify-between gap-2" style="color: var(--text-muted);">
       <span>Chỉ tính tài liệu đã được Admin duyệt</span>
+      <button onclick="DocLibrary.openLibrary()" class="underline font-medium hover:opacity-80 shrink-0" style="color: var(--accent-blue);">Mở kho đề</button>
+    </div>
+  </div>
+
+  <div id="leaderboardList" class="flex-1 overflow-y-auto p-2.5 space-y-1.5">
+    <div class="text-xs text-center py-6" style="color: var(--text-muted);">⏳ Đang tải bảng xếp hạng...</div>
+  </div>
+</aside>
+
+<!-- Floating: Liên hệ Zalo + Cuộn trang -->
+<div id="floatCluster" class="fixed right-3 sm:right-5 bottom-36 z-30 flex flex-col items-end gap-2">
+  <div id="contactMenu" class="hidden flex-col gap-1.5 p-2 rounded-2xl border shadow-lg backdrop-blur-md" style="background-color: var(--bg-card); border-color: var(--border-subtle);"></div>
+  <button onclick="App.toggleContactMenu()" class="w-10 h-10 rounded-full text-base shadow-lg flex items-center justify-center transition-all hover:opacity-90" style="background-color: #0068ff; color: #fff;" title="Liên hệ hỗ trợ qua Zalo">
+    <span>💬</span>
+  </button>
+  <button onclick="App.scrollChat('top')" class="w-10 h-10 rounded-full border shadow-md flex items-center justify-center transition-colors hover:opacity-90 backdrop-blur-sm" style="background-color: var(--bg-card); border-color: var(--border-subtle); color: var(--text-secondary);" title="Lên đầu trang" aria-label="Cuộn lên đầu">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 15l7-7 7 7" /></svg>
+  </button>
+  <button onclick="App.scrollChat('bottom')" class="w-10 h-10 rounded-full border shadow-md flex items-center justify-center transition-colors hover:opacity-90 backdrop-blur-sm" style="background-color: var(--bg-card); border-color: var(--border-subtle); color: var(--text-secondary);" title="Xuống cuối trang" aria-label="Cuộn xuống cuối">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7" /></svg>
+  </button>
+</div>
+
+<!-- MODAL CẮT VÙNG ẢNH ĐỀ BÀI -->
+<div id="imageCropperModal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/75 p-3 sm:p-5 backdrop-blur-sm" onclick="CropperModal.close()">
+  <div class="w-full max-w-3xl max-h-[92vh] rounded-3xl shadow-2xl border flex flex-col overflow-hidden" style="background-color: var(--bg-card); border-color: var(--border-subtle);" onclick="event.stopPropagation()">
+    <div class="px-5 py-3.5 border-b flex items-center justify-between gap-2" style="border-color: var(--border-subtle);">
+      <div>
+        <div class="font-bold text-sm sm:text-base flex items-center gap-2"><span>✂️</span><span>Khoanh vùng câu hỏi cần giải</span></div>
+        <div class="text-xs mt-0.5" style="color: var(--text-muted);">Kéo chuột hoặc vuốt ngón tay trên ảnh để chọn đúng 1 câu giúp AI đọc chính xác 100%.</div>
+      </div>
+      <button onclick="CropperModal.close()" class="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label="Đóng">✕</button>
+    </div>
+    <div class="flex-1 overflow-auto p-4 flex items-center justify-center bg-slate-950/90 select-none">
+      <canvas id="cropperCanvas" class="max-w-full max-h-[65vh] rounded-xl cursor-crosshair touch-none shadow-lg"></canvas>
+    </div>
+    <div class="px-5 py-3.5 border-t flex items-center justify-between gap-2 flex-wrap" style="border-color: var(--border-subtle);">
+      <button type="button" onclick="CropperModal.resetSelection()" class="px-3.5 py-2 rounded-full text-xs sm:text-sm border hover:bg-black/5 dark:hover:bg-white/10" style="border-color: var(--border-subtle); color: var(--text-secondary);">Chọn toàn bộ ảnh</button>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="CropperModal.close()" class="px-4 py-2 rounded-full text-xs sm:text-sm hover:bg-black/5 dark:hover:bg-white/10" style="color: var(--text-secondary);">Hủy</button>
+        <button type="button" onclick="CropperModal.applyCrop()" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold shadow-sm hover:opacity-90" style="background-color: var(--accent); color: #fff;">✅ Áp dụng vùng cắt</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 1: KHO TÀI LIỆU ĐỀ THI DÙNG CHUNG -->
+<div id="docLibraryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-3 sm:p-5 backdrop-blur-sm" onclick="DocLibrary.closeLibrary()">
+  <div class="w-full max-w-5xl max-h-[92vh] rounded-3xl shadow-2xl border flex flex-col overflow-hidden" style="background-color: var(--bg-card); border-color: var(--border-subtle);" onclick="event.stopPropagation()">
+    <div class="px-5 py-4 border-b flex items-center justify-between gap-3 flex-wrap" style="border-color: var(--border-subtle);">
+      <div class="min-w-0">
+        <div class="font-bold text-base sm:text-lg flex items-center gap-2 flex-wrap">
+          <span>📚</span>
+          <span>Kho tài liệu đề thi cộng đồng HN Maths</span>
+          <span id="cloudSyncStatus" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-300">☁️ Đồng bộ trực tuyến</span>
+        </div>
+        <div class="text-xs mt-0.5" style="color: var(--text-muted);">Chia sẻ đề thi &amp; tài liệu giữa các thành viên theo từng khối THCS · THPT · Đại học · ĐGNL</div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="DocLibrary.openContributorsLeaderboard()" class="px-3 py-2 rounded-full border text-xs sm:text-sm font-semibold transition-all hover:opacity-90 flex items-center gap-1.5" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);" title="Xem bảng xếp hạng thành viên đóng góp tài liệu">
+          <span>🏆</span><span>BXH đóng góp</span>
+        </button>
+        <button onclick="DocLibrary.fetchRemoteDocs(true)" class="p-2 rounded-full border text-xs hover:bg-black/5 dark:hover:bg-white/10 transition-colors" style="border-color: var(--border-subtle);" title="Làm mới danh sách từ máy chủ">🔄</button>
+        <button onclick="DocLibrary.openUploadModal()" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all hover:opacity-90 flex items-center gap-1.5 shadow-sm" style="background-color: var(--accent); color: #fff;">
+          <span>📤</span><span>Gửi tài liệu</span>
+        </button>
+        <button onclick="DocLibrary.closeLibrary()" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label="Đóng kho tài liệu">✕</button>
+      </div>
+    </div>
+
+    <div id="docUnlockBanner" class="px-5 py-3 border-b flex items-center justify-between gap-3 flex-wrap text-xs sm:text-sm" style="border-color: var(--border-subtle);"></div>
+
+    <div class="px-5 py-3.5 border-b space-y-3" style="border-color: var(--border-subtle); background-color: var(--bg-surface);">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div id="docLevelTabs" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+        <div class="relative sm:w-64 shrink-0">
+          <input id="docSearchInput" type="text" oninput="DocLibrary.setSearch(this.value)" placeholder="Tìm tên đề thi, môn học..." class="w-full pl-9 pr-3 py-2 rounded-xl border outline-none text-xs sm:text-sm" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);" />
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs opacity-60">🔍</span>
+        </div>
+      </div>
+      <div id="docSubjectPills" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+    </div>
+
+    <div id="docGridContainer" class="flex-1 overflow-y-auto p-4 sm:p-5">
+      <div id="docListGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: GỬI TÀI LIỆU LÊN CLOUD -->
+<div id="docUploadModal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/65 p-3 sm:p-4 backdrop-blur-sm" onclick="DocLibrary.closeUploadModal()">
+  <div class="w-full max-w-lg max-h-[92vh] rounded-3xl shadow-2xl border flex flex-col overflow-hidden" style="background-color: var(--bg-card); border-color: var(--border-subtle);" onclick="event.stopPropagation()">
+    <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
+      <div>
+        <div class="font-bold text-base flex items-center gap-2"><span>📤</span><span>Gửi tài liệu lên kho dùng chung</span></div>
+        <div class="text-xs mt-0.5" style="color: var(--text-muted);">Gửi ít nhất <strong>1 file tài liệu liên quan</strong> để mở khóa xem &amp; tải toàn bộ kho đề thi.</div>
+      </div>
+      <button onclick="DocLibrary.closeUploadModal()" class="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label="Đóng">✕</button>
+    </div>
+
+    <form id="docUploadForm" onsubmit="DocLibrary.handleUploadSubmit(event)" class="p-5 overflow-y-auto space-y-4">
+      <div>
+        <label class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">File tài liệu / đề thi <span class="text-red-500">*</span></label>
+        <input id="docFileInput" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.png,.jpg,.jpeg,.zip,.rar" class="hidden" onchange="DocLibrary.handleFilePicked(event)" />
+        <div id="docDropZone" onclick="document.getElementById('docFileInput').click()" class="doc-dropzone rounded-2xl p-5 text-center cursor-pointer">
+          <div class="text-2xl mb-1.5">📄</div>
+          <div id="docDropTitle" class="text-sm font-semibold">Nhấn để chọn file hoặc kéo thả vào đây</div>
+          <div id="docDropMeta" class="text-xs mt-1" style="color: var(--text-muted);">Hỗ trợ: PDF, DOCX, DOC, PPTX, TXT, PNG/JPG, ZIP (tối đa 25MB)</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="uploadLevelSelect" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Khối học <span class="text-red-500">*</span></label>
+          <select id="uploadLevelSelect" onchange="DocLibrary.syncUploadSubjects()" class="w-full px-3 py-2.5 rounded-xl border outline-none text-sm" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);">
+            <option value="THCS">THCS (Lớp 6–9 / Vào 10)</option>
+            <option value="THPT" selected>THPT (Lớp 10–12 / TN THPT)</option>
+            <option value="DH">Đại học (ĐH)</option>
+            <option value="DGNL">Đánh giá năng lực (ĐGNL)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="uploadSubjectSelect" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Môn học <span class="text-red-500">*</span></label>
+          <select id="uploadSubjectSelect" class="w-full px-3 py-2.5 rounded-xl border outline-none text-sm" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);"></select>
+        </div>
+      </div>
+
+      <div>
+        <label for="uploadDocTitle" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Tên đề thi / tài liệu <span class="text-red-500">*</span></label>
+        <input id="uploadDocTitle" type="text" maxlength="140" required placeholder="Ví dụ: Đề thi thử THPT Quốc Gia môn Toán 2026 — Sở GD..." class="w-full px-3.5 py-2.5 rounded-xl border outline-none text-sm" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);" />
+      </div>
+
+      <div>
+        <label for="uploadDocDesc" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Mô tả ngắn (không bắt buộc)</label>
+        <textarea id="uploadDocDesc" rows="2" maxlength="260" placeholder="Ví dụ: Có kèm đáp án chi tiết, đề chuẩn cấu trúc mới..." class="w-full px-3.5 py-2 rounded-xl border outline-none text-sm resize-none" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);"></textarea>
+      </div>
+
+      <div id="docUploadError" class="hidden text-xs px-3.5 py-2.5 rounded-xl bg-red-500/10 text-red-600 dark:text-red-300 border border-red-500/30"></div>
+
+      <div class="flex items-center justify-end gap-2 pt-2 border-t" style="border-color: var(--border-subtle);">
+        <button type="button" onclick="DocLibrary.closeUploadModal()" class="px-4 py-2 rounded-full text-sm hover:bg-black/5 dark:hover:bg-white/10" style="color: var(--text-secondary);">Hủy</button>
+        <button id="docUploadSubmitBtn" type="submit" class="px-5 py-2 rounded-full text-sm font-semibold transition-all hover:opacity-90 flex items-center gap-1.5 shadow-sm" style="background-color: var(--accent); color: #fff;">
+          <span>🔓</span><span id="docUploadSubmitLabel">Gửi &amp; Mở khóa kho</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL 3: XEM TRƯỚC TÀI LIỆU ĐỀ THI -->
+<div id="docPreviewModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 p-3 sm:p-5 backdrop-blur-sm" onclick="DocLibrary.closePreviewModal()">
+  <div class="w-full max-w-4xl max-h-[92vh] rounded-3xl shadow-2xl border flex flex-col overflow-hidden" style="background-color: var(--bg-card); border-color: var(--border-subtle);" onclick="event.stopPropagation()">
+    <div class="px-5 py-3.5 border-b flex items-center justify-between gap-3 flex-wrap" style="border-color: var(--border-subtle);">
+      <div class="min-w-0">
+        <div id="previewDocTitle" class="font-bold text-sm sm:text-base truncate">Xem tài liệu</div>
+        <div id="previewDocMeta" class="text-xs mt-0.5" style="color: var(--text-muted);"></div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="previewSolveAiBtn" onclick="DocLibrary.sendPreviewDocToAI()" class="hidden px-3 py-1.5 rounded-full text-xs font-semibold transition-all hover:opacity-90" style="background-color: var(--accent-soft); color: var(--accent-text);">
+          🤖 Hỏi AI giải đề này
+        </button>
+        <button id="previewDownloadBtn" onclick="DocLibrary.downloadActivePreview()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 transition-colors">
+          ⬇️ Tải xuống
+        </button>
+        <button onclick="DocLibrary.closePreviewModal()" class="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label="Đóng">✕</button>
+      </div>
+    </div>
+    <div id="previewDocBody" class="flex-1 overflow-y-auto p-5" style="background-color: var(--bg-main);"></div>
+  </div>
+</div>
+
+<!-- Modal: Tên người dùng -->
+<div id="nameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
+  <div class="w-full max-w-sm rounded-3xl p-5 shadow-2xl border" style="background-color: var(--bg-card); border-color: var(--border-subtle);">
+    <div class="font-semibold text-base mb-1">👤 Bạn tên là gì?</div>
+    <div class="text-xs mb-3" style="color: var(--text-muted);">Tên chỉ lưu trên trình duyệt này, dùng để mình gọi bạn và hiển thị tên người đóng góp kiến thức.</div>
+    <input id="nameInput" maxlength="30" placeholder="Nhập tên của bạn..." class="w-full px-4 py-2.5 rounded-xl border outline-none text-sm" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);" onkeydown="if(event.key==='Enter')App.saveName()" />
+    <div class="flex justify-end gap-2 mt-4">
+      <button onclick="App.skipName()" class="px-4 py-2 rounded-full text-sm hover:bg-black/5 dark:hover:bg-white/10" style="color: var(--text-secondary);">Bỏ qua</button>
+      <button onclick="App.saveName()" class="px-4 py-2 rounded-full text-sm font-medium" style="background-color: var(--accent); color: #fff;">Lưu tên</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cá nhân hóa & Thói quen học tập -->
+<div id="habitsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-sm" onclick="UserHabits.closeModal()">
+  <div class="w-full max-w-lg max-h-[88vh] rounded-3xl shadow-2xl border flex flex-col overflow-hidden" style="background-color: var(--bg-card); border-color: var(--border-subtle);" onclick="event.stopPropagation()">
+    <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
+      <div>
+        <div class="font-semibold text-base">✨ Cá nhân hóa &amp; Thói quen của bạn</div>
+        <div class="text-xs mt-0.5" style="color: var(--text-muted);">AI tự học thói quen từ các câu hỏi trước để trả lời đúng gu của riêng bạn (lưu cục bộ trên trình duyệt).</div>
+      </div>
+      <button onclick="UserHabits.closeModal()" class="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label="Đóng">✕</button>
+    </div>
+    <div class="p-5 overflow-y-auto space-y-4 text-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="habitStyleSelect" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Phong cách trả lời ưa thích</label>
+          <select id="habitStyleSelect" onchange="UserHabits.savePreferencesFromModal()" class="w-full px-3 py-2 rounded-xl border outline-none text-xs sm:text-sm" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);">
+            <option value="balanced">⚖️ Cân bằng (mạch lạc, đủ ý)</option>
+            <option value="concise">⚡ Ngắn gọn, đi thẳng trọng tâm</option>
+            <option value="detailed">📖 Chi tiết, giải thích cặn kẽ</option>
+          </select>
+        </div>
+        <div>
+          <label for="habitGradeSelect" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Cấp học / Mục tiêu</label>
+          <select id="habitGradeSelect" onchange="UserHabits.savePreferencesFromModal()" class="w-full px-3 py-2 rounded-xl border outline-none text-xs sm:text-sm" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);">
+            <option value="">🤖 Tự động nhận diện</option>
+            <option value="THCS (Lớp 6–9)">🏫 THCS (Lớp 6–9)</option>
+            <option value="THPT (Lớp 10–12 / Ôn thi TN)">🎓 THPT (Lớp 10–12 / Ôn thi TN)</option>
+            <option value="Ôn thi ĐGNL">🎯 Ôn thi ĐGNL</option>
+            <option value="Đại học">🏛️ Đại học</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="habitCustomNoteInput" class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Ghi chú thói quen / yêu cầu riêng cho AI</label>
+        <textarea id="habitCustomNoteInput" rows="2" maxlength="300" placeholder="Ví dụ: Mình hay nhầm dấu khi giải phương trình, hãy nhắc mình kiểm tra lại ĐKXĐ; khi tóm tắt Sử hãy lập bảng mốc thời gian..." class="w-full px-3.5 py-2 rounded-xl border outline-none text-xs sm:text-sm resize-none" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);"></textarea>
+        <div class="flex justify-end mt-1.5">
+          <button type="button" onclick="UserHabits.savePreferencesFromModal(true)" class="px-3.5 py-1.5 rounded-full text-xs font-semibold" style="background-color: var(--accent); color: #fff;">💾 Lưu cá nhân hóa</button>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-2xl border space-y-2" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+        <div class="text-xs font-semibold" style="color: var(--text-secondary);">📊 Môn học &amp; chủ đề AI đã ghi nhớ từ bạn</div>
+        <div id="habitSubjectsList" class="flex flex-wrap gap-1.5 text-xs"></div>
+        <div class="text-xs font-semibold pt-1" style="color: var(--text-secondary);">🕒 Chủ đề hỏi gần đây</div>
+        <div id="habitRecentTopicsList" class="space-y-1 text-xs" style="color: var(--text-muted);"></div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 border-t" style="border-color: var(--border-subtle);">
+        <button type="button" onclick="UserHabits.reset()" class="text-xs text-red-500 hover:underline">🗑️ Xóa toàn bộ thói quen đã nhớ</button>
+        <button type="button" onclick="UserHabits.closeModal()" class="px-4 py-1.5 rounded-full text-xs border hover:bg-black/5 dark:hover:bg-white/10" style="border-color: var(--border-subtle); color: var(--text-secondary);">Đóng</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Kho kiến thức cộng đồng & tự học -->
+<div id="kbModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-sm" onclick="App.closeKnowledgeModal()">
+  <div class="w-full max-w-lg max-h-[88vh] rounded-3xl shadow-2xl border flex flex-col overflow-hidden" style="background-color: var(--bg-card); border-color: var(--border-subtle);" onclick="event.stopPropagation()">
+    <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
+      <div>
+        <div class="font-semibold text-base">🧠 Dạy kiến thức mới cho AI</div>
+        <div class="text-xs mt-0.5" style="color: var(--text-muted);">Người gửi: <b id="kbOwner">khách</b> · Kiến thức sẽ được gửi Admin duyệt và áp dụng cho toàn bộ người dùng.</div>
+      </div>
+      <button onclick="App.closeKnowledgeModal()" class="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label="Đóng">✕</button>
+    </div>
+    <div class="p-5 overflow-y-auto flex-1">
+      <textarea id="kbInput" rows="3" maxlength="600" placeholder="Ví dụ: Trong chương trình mới, kí hiệu tổ hợp là C(n,k) hoặc C_n^k đều được chấp nhận..." class="w-full px-4 py-2.5 rounded-xl border outline-none text-sm resize-none" style="background-color: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary);"></textarea>
+      <div class="flex items-center justify-between mt-2">
+        <span class="text-[11px]" style="color: var(--text-muted);">Mẹo: gõ "Hãy nhớ rằng ..." ngay trong khung chat cũng gửi duyệt được.</span>
+        <button id="kbSubmitBtn" onclick="App.addKnowledgeFromModal()" class="px-4 py-2 rounded-full text-sm font-medium shrink-0" style="background-color: var(--accent); color: #fff;">📨 Gửi duyệt</button>
+      </div>
+      <div class="mt-5 mb-2 flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Kiến thức đã duyệt toàn hệ thống (<span id="kbCount">0</span>)</span>
+        <button onclick="Memory.fetchGlobalKnowledge(true)" class="text-xs hover:underline" style="color: var(--accent-blue);">🔄 Làm mới</button>
+      </div>
+      <div id="kbList" class="space-y-2"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SVG Zoom Modal -->
+<div id="svgZoomModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm" onclick="App.closeSvgModal()">
+  <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+    <div class="px-5 py-3.5 border-b flex items-center justify-between bg-slate-50">
+      <span class="font-semibold text-slate-800 text-sm">Xem phóng to hình vẽ minh họa</span>
+      <div class="flex items-center gap-2">
+        <button onclick="App.downloadActiveModalSvg()"
