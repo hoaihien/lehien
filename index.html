@@ -679,6 +679,14 @@
     background: #1e293b;
     box-shadow: inset 0 1px 2px rgba(0,0,0,0.6);
   }
+  /* Streak Story 9:16 Exporter (1080x1920 JPG) */
+  .streak-story-btn {
+    background: linear-gradient(135deg, #f97316, #dc2626);
+    color: #ffffff;
+    border: 1px solid rgba(251, 146, 60, 0.55);
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
+  }
+
   .xmas-note-cursor::after {
     content: '▌';
     color: #dc2626;
@@ -864,7 +872,7 @@
             </div>
           </button>
 
-          <button onclick="App.useSamplePrompt('auto', 'Hòa tan hoàn toàn $11,2\\text{ g}$ sắt ($\\ce{Fe}$) vào dung dịch $\\ce{H2SO4}$ loãng dư. Tính thể tích khí $\\ce{H2}$ thu được ở đkc ($25^\\circ\\text{C}, 1\\text{ bar}$) và khối lượng muối tạo thành.')" class="p-4 rounded-2xl border transition-all hover:shadow-md flex items-start gap-3 backdrop-blur-sm" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+          <button onclick="App.useSamplePrompt('auto', 'Hòa tan hoàn toàn $11,2\text{ g}$ sắt ($\ce{Fe}$) vào dung dịch $\ce{H2SO4}$ loãng dư. Tính thể tích khí $\ce{H2}$ thu được ở đkc ($25^\circ\text{C}, 1\text{ bar}$) và khối lượng muối tạo thành.')" class="p-4 rounded-2xl border transition-all hover:shadow-md flex items-start gap-3 backdrop-blur-sm" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
             <span class="text-xl mt-0.5">🧪</span>
             <div>
               <div class="text-sm font-semibold mb-0.5">Hóa Học — Cân bằng &amp; Bảo toàn</div>
@@ -983,17 +991,17 @@
         <!-- Quick Math/Chem Symbol Bar -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-1.5 border-b" style="border-color: var(--border-subtle);">
           <span class="text-[10px] font-semibold uppercase tracking-wider shrink-0 px-1" style="color: var(--text-muted);">Ký hiệu:</span>
-          <button type="button" onclick="App.insertSymbol('\\frac{}{}', 6)" class="symbol-chip" title="Phân số">a/b</button>
-          <button type="button" onclick="App.insertSymbol('\\sqrt{}', 6)" class="symbol-chip" title="Căn bậc hai">√x</button>
+          <button type="button" onclick="App.insertSymbol('\frac{}{}', 6)" class="symbol-chip" title="Phân số">a/b</button>
+          <button type="button" onclick="App.insertSymbol('\sqrt{}', 6)" class="symbol-chip" title="Căn bậc hai">√x</button>
           <button type="button" onclick="App.insertSymbol('^{2}', 4)" class="symbol-chip" title="Bình phương">x²</button>
           <button type="button" onclick="App.insertSymbol('_{}', 2)" class="symbol-chip" title="Chỉ số dưới">xₙ</button>
-          <button type="button" onclick="App.insertSymbol('\\int_{}^{}', 6)" class="symbol-chip" title="Tích phân">∫</button>
-          <button type="button" onclick="App.insertSymbol('\\lim_{x \\to }', 11)" class="symbol-chip" title="Giới hạn">lim</button>
-          <button type="button" onclick="App.insertSymbol('\\vec{}', 5)" class="symbol-chip" title="Vectơ">v⃗</button>
-          <button type="button" onclick="App.insertSymbol('\\pi', 3)" class="symbol-chip" title="Số Pi">π</button>
-          <button type="button" onclick="App.insertSymbol('\\Delta', 6)" class="symbol-chip" title="Delta">Δ</button>
-          <button type="button" onclick="App.insertSymbol('\\ce{ -> }', 4)" class="symbol-chip" title="Phản ứng hóa học">⚗️ →</button>
-          <button type="button" onclick="App.insertSymbol('\\rightleftharpoons', 19)" class="symbol-chip" title="Phản ứng thuận nghịch">⇌</button>
+          <button type="button" onclick="App.insertSymbol('\int_{}^{}', 6)" class="symbol-chip" title="Tích phân">∫</button>
+          <button type="button" onclick="App.insertSymbol('\lim_{x \to }', 11)" class="symbol-chip" title="Giới hạn">lim</button>
+          <button type="button" onclick="App.insertSymbol('\vec{}', 5)" class="symbol-chip" title="Vectơ">v⃗</button>
+          <button type="button" onclick="App.insertSymbol('\pi', 3)" class="symbol-chip" title="Số Pi">π</button>
+          <button type="button" onclick="App.insertSymbol('\Delta', 6)" class="symbol-chip" title="Delta">Δ</button>
+          <button type="button" onclick="App.insertSymbol('\ce{ -> }', 4)" class="symbol-chip" title="Phản ứng hóa học">⚗️ →</button>
+          <button type="button" onclick="App.insertSymbol('\rightleftharpoons', 19)" class="symbol-chip" title="Phản ứng thuận nghịch">⇌</button>
         </div>
 
         <!-- Input Row -->
@@ -1011,7 +1019,7 @@
           </button>
 
           <button onclick="document.getElementById('chatFileInput').click()" class="p-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors shrink-0" style="color: var(--text-secondary);" title="Đính kèm file tài liệu (PDF, DOCX, TXT, CSV, JSON...)">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" /></svg>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 0 018.486 8.486L20.5 13" /></svg>
           </button>
 
           <textarea
@@ -1127,7 +1135,11 @@
         📤 Gửi đề
       </button>
     </div>
-    <div class="text-[10px] flex items-center justify-between gap-2" style="color: var(--text-muted);">
+          <button type="button" onclick="StreakStoryExporter.exportStoryJpg()" class="w-full py-2 px-3 rounded-2xl text-xs font-bold streak-story-btn hover:opacity-95 transition-all flex items-center justify-center gap-1.5" title="Xuất ảnh Story 9:16 (1080 x 1920px) chuẩn JPG">
+        <span>📸</span>
+        <span>Xuất ảnh Story 9:16 (JPG)</span>
+      </button>
+      <div class="text-[10px] flex items-center justify-between gap-2" style="color: var(--text-muted);">
       <span>Chỉ tính tài liệu đã được Admin duyệt</span>
       <button onclick="DocLibrary.openLibrary()" class="underline font-medium hover:opacity-80 shrink-0" style="color: var(--accent-blue);">Mở kho đề</button>
     </div>
@@ -1853,14 +1865,14 @@ const UserHabits = {
     }
 
     const subjectRules = [
-      ['Lịch Sử', /\blịch sử\b|\bsử\b|\bcách mạng\b|\bkháng chiến\b|\bthế chiến\b|\btriều đại\b/i],
-      ['Địa Lý', /\bđịa lý\b|\bđịa\b|\bkhí hậu\b|\bdân số\b|\bvùng kinh tế\b|\batlat\b/i],
-      ['Ngữ Văn', /\bngữ văn\b|\bvăn học\b|\btác phẩm\b|\bnhân vật\b|\bnghị luận\b|\bbài thơ\b/i],
-      ['GDCD / KT&PL', /\bgdcd\b|\bkinh tế và pháp luật\b|\bpháp luật\b|\bhiến pháp\b|\bcông dân\b/i],
-      ['Toán học', /\btoán\b|\bhàm số\b|\bphương trình\b|\btích phân\b|\bhình học\b|\bđạo hàm\b/i],
-      ['Vật Lý', /\bvật lý\b|\blý\b|\bdao động\b|\bmạch điện\b|\bcơ học\b|\bnhiệt học\b/i],
-      ['Hóa Học', /\bhóa học\b|\bhóa\b|\bphản ứng\b|\beste\b|\bmol\b|\baxit\b|\bbazơ\b/i],
-      ['Sinh Học', /\bsinh học\b|\bsinh\b|\bdi truyền\b|\badn\b|\btiến hóa\b|\bquần thể\b/i]
+      ['Lịch Sử', /lịch sử|sử|cách mạng|kháng chiến|thế chiến|triều đại/i],
+      ['Địa Lý', /địa lý|địa|khí hậu|dân số|vùng kinh tế|atlat/i],
+      ['Ngữ Văn', /ngữ văn|văn học|tác phẩm|nhân vật|nghị luận|bài thơ/i],
+      ['GDCD / KT&PL', /gdcd|kinh tế và pháp luật|pháp luật|hiến pháp|công dân/i],
+      ['Toán học', /toán|hàm số|phương trình|tích phân|hình học|đạo hàm/i],
+      ['Vật Lý', /vật lý|lý|dao động|mạch điện|cơ học|nhiệt học/i],
+      ['Hóa Học', /hóa học|hóa|phản ứng|este|mol|axit|bazơ/i],
+      ['Sinh Học', /sinh học|sinh|di truyền|adn|tiến hóa|quần thể/i]
     ];
 
     for (const [subj, rx] of subjectRules) {
@@ -1974,7 +1986,9 @@ const FileExtractor = {
       throw new Error(`Định dạng .${ext || '?'} chưa hỗ trợ đọc trực tiếp. Hãy dùng PDF, DOCX, TXT, MD, CSV hoặc ảnh.`);
     }
 
-    const cleaned = String(rawText || '').replace(/\r\n/g, '\n').trim();
+    const cleaned = String(rawText || '').replace(/
+/g, '
+').trim();
     const truncated = cleaned.length > this.MAX_TEXT_CHARS;
     return {
       id: 'file_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
@@ -1982,7 +1996,8 @@ const FileExtractor = {
       name: file.name,
       ext: ext.toUpperCase(),
       sizeText: DocLibrary.formatBytes(file.size),
-      textContent: truncated ? cleaned.slice(0, this.MAX_TEXT_CHARS) + '\n... [Đã rút gọn do file quá dài]' : cleaned,
+      textContent: truncated ? cleaned.slice(0, this.MAX_TEXT_CHARS) + '
+... [Đã rút gọn do file quá dài]' : cleaned,
       truncated
     };
   },
@@ -2000,7 +2015,9 @@ const FileExtractor = {
       const str = content.items.map(it => it.str).join(' ');
       if (str.trim()) pages.push(`[Trang ${i}] ${str}`);
     }
-    return pages.join('\n\n');
+    return pages.join('
+
+');
   },
 
   async extractDocx(file) {
@@ -2046,18 +2063,18 @@ const DocLibrary = {
       content: `### ĐỀ THI TUYỂN SINH LỚP 10 — MÔN TOÁN (THCS)
 **Thời gian làm bài:** 120 phút
 
-1. **Câu 1 (1,5 điểm):** Cho parabol $(P): y = \\frac{1}{2}x^2$ và đường thẳng $(d): y = x + 4$.
+1. **Câu 1 (1,5 điểm):** Cho parabol $(P): y = \frac{1}{2}x^2$ và đường thẳng $(d): y = x + 4$.
    - a) Vẽ $(P)$ và $(d)$ trên cùng mặt phẳng tọa độ $Oxy$.
    - b) Tìm tọa độ giao điểm của $(P)$ và $(d)$ bằng phép tính.
 
 2. **Câu 2 (1,0 điểm):** Cho phương trình $x^2 - 5x + 3 = 0$ có hai nghiệm phân biệt $x_1, x_2$. Không giải phương trình, hãy tính giá trị biểu thức:
-   $$A = \\frac{x_1^2 + 5x_2}{x_1 x_2}$$
+   $$A = \frac{x_1^2 + 5x_2}{x_1 x_2}$$
 
 3. **Câu 3 (1,5 điểm):** Một phân xưởng theo kế hoạch cần sản xuất $1200$ sản phẩm trong một số ngày quy định. Do cải tiến kỹ thuật nên mỗi ngày phân xưởng làm vượt mức $20$ sản phẩm, vì vậy đã hoàn thành sớm hơn kế hoạch $2$ ngày. Tính số sản phẩm phân xưởng làm mỗi ngày theo kế hoạch.
 
 4. **Câu 4 (3,0 điểm):** Cho tam giác $ABC$ nhọn ($AB < AC$) nội tiếp đường tròn $(O)$. Hai đường cao $BE, CF$ cắt nhau tại $H$.
    - a) Chứng minh tứ giác $BFEC$ nội tiếp.
-   - b) Chứng minh $AE \\cdot AC = AF \\cdot AB$.`
+   - b) Chứng minh $AE \cdot AC = AF \cdot AB$.`
     },
     {
       id: 'sys_thpt_toan_01',
@@ -2072,15 +2089,15 @@ const DocLibrary = {
 **Phần I. Trắc nghiệm nhiều phương án lựa chọn**
 1. **Câu 1:** Cho hàm số $y = x^3 - 3x^2 + 2$. Điểm cực tiểu của đồ thị hàm số là:
    - A. $(0;2)$   B. $(2;-2)$   C. $(-2;2)$   D. $(1;0)$
-2. **Câu 2:** Tính tích phân $I = \\int_0^{\\pi/2} \\sin x \\cdot e^{\\cos x}\\,dx$.
+2. **Câu 2:** Tính tích phân $I = \int_0^{\pi/2} \sin x \cdot e^{\cos x}\,dx$.
 
 **Phần II. Trắc nghiệm Đúng / Sai**
 3. **Câu 3:** Trong không gian $Oxyz$, cho mặt phẳng $(P): 2x - y + 2z - 6 = 0$ và điểm $A(1; 2; -1)$.
-   - a) Một vectơ pháp tuyến của $(P)$ là $\\vec{n} = (2; -1; 2)$.
-   - b) Khoảng cách từ điểm $A$ đến mặt phẳng $(P)$ bằng $\\frac{8}{3}$.
+   - a) Một vectơ pháp tuyến của $(P)$ là $\vec{n} = (2; -1; 2)$.
+   - b) Khoảng cách từ điểm $A$ đến mặt phẳng $(P)$ bằng $\frac{8}{3}$.
 
 **Phần III. Trả lời ngắn**
-4. **Câu 4:** Một bể nước dạng hình hộp chữ nhật không nắp có thể tích $32\\text{ m}^3$, đáy là hình vuông. Tìm kích thước cạnh đáy để diện tích toàn phần cần xây là nhỏ nhất.`
+4. **Câu 4:** Một bể nước dạng hình hộp chữ nhật không nắp có thể tích $32\text{ m}^3$, đáy là hình vuông. Tìm kích thước cạnh đáy để diện tích toàn phần cần xây là nhỏ nhất.`
     },
     {
       id: 'sys_thpt_ly_01',
@@ -2092,8 +2109,8 @@ const DocLibrary = {
       sizeText: '465 KB',
       year: '2026',
       content: `### ĐỀ ÔN THI THPT — MÔN VẬT LÝ (CHƯƠNG TRÌNH MỚI)
-1. **Câu 1 (Vật lý nhiệt):** Cung cấp nhiệt lượng $420\\text{ kJ}$ cho $2\\text{ kg}$ nước ở $20^\\circ\\text{C}$. Biết nhiệt dung riêng của nước $c = 4200\\text{ J/(kg.K)}$. Tính nhiệt độ cuối cùng của nước.
-2. **Câu 2 (Khí lý tưởng):** Một lượng khí lý tưởng có thể tích $10\\text{ L}$ ở áp suất $1\\text{ atm}$ và nhiệt độ $27^\\circ\\text{C}$. Nén đẳng nhiệt khí xuống còn $4\\text{ L}$. Tính áp suất sau khi nén.`
+1. **Câu 1 (Vật lý nhiệt):** Cung cấp nhiệt lượng $420\text{ kJ}$ cho $2\text{ kg}$ nước ở $20^\circ\text{C}$. Biết nhiệt dung riêng của nước $c = 4200\text{ J/(kg.K)}$. Tính nhiệt độ cuối cùng của nước.
+2. **Câu 2 (Khí lý tưởng):** Một lượng khí lý tưởng có thể tích $10\text{ L}$ ở áp suất $1\text{ atm}$ và nhiệt độ $27^\circ\text{C}$. Nén đẳng nhiệt khí xuống còn $4\text{ L}$. Tính áp suất sau khi nén.`
     },
     {
       id: 'sys_thpt_hoa_01',
@@ -2105,8 +2122,8 @@ const DocLibrary = {
       sizeText: '410 KB',
       year: '2026',
       content: `### ĐỀ LUYỆN THI THPT — MÔN HÓA HỌC
-1. **Câu 1 (Ester - Lipid):** Đun nóng $8,8\\text{ g}$ ethyl acetate ($\\ce{CH3COOC2H5}$) với $200\\text{ mL}$ dung dịch $\\ce{NaOH}$ $1\\text{ M}$. Sau khi phản ứng hoàn toàn, cô cạn dung dịch thu được bao nhiêu gam chất rắn khan?
-2. **Câu 2 (Pin điện hóa):** Cho thế điện cực chuẩn $E^\\circ_{\\ce{Zn^{2+}/Zn}} = -0,76\\text{ V}$ và $E^\\circ_{\\ce{Cu^{2+}/Cu}} = +0,34\\text{ V}$. Tính suất điện động chuẩn $E^\\circ_{\\text{pin}}$.`
+1. **Câu 1 (Ester - Lipid):** Đun nóng $8,8\text{ g}$ ethyl acetate ($\ce{CH3COOC2H5}$) với $200\text{ mL}$ dung dịch $\ce{NaOH}$ $1\text{ M}$. Sau khi phản ứng hoàn toàn, cô cạn dung dịch thu được bao nhiêu gam chất rắn khan?
+2. **Câu 2 (Pin điện hóa):** Cho thế điện cực chuẩn $E^\circ_{\ce{Zn^{2+}/Zn}} = -0,76\text{ V}$ và $E^\circ_{\ce{Cu^{2+}/Cu}} = +0,34\text{ V}$. Tính suất điện động chuẩn $E^\circ_{\text{pin}}$.`
     },
     {
       id: 'sys_dh_gt_01',
@@ -2119,9 +2136,9 @@ const DocLibrary = {
       year: '2026',
       content: `### ĐỀ THI CUỐI KỲ ĐẠI HỌC — GIẢI TÍCH 1 (90 phút)
 1. **Câu 1 (2,0 điểm):** Tính giới hạn:
-   $$L = \\lim_{x \\to 0} \\frac{e^{x^2} - \\cos x - \\frac{3}{2}x^2}{x^4}$$
+   $$L = \lim_{x \to 0} \frac{e^{x^2} - \cos x - \frac{3}{2}x^2}{x^4}$$
 2. **Câu 2 (2,5 điểm):** Khảo sát sự hội tụ của tích phân suy rộng:
-   $$I = \\int_1^{+\\infty} \\frac{\\ln x}{x^2}\\,dx$$`
+   $$I = \int_1^{+\infty} \frac{\ln x}{x^2}\,dx$$`
     },
     {
       id: 'sys_dgnl_th_01',
@@ -2250,7 +2267,7 @@ const DocLibrary = {
   slugifyFilename(name) {
     return String(name || 'document')
       .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[̀-ͯ]/g, '')
       .replace(/đ/g, 'd').replace(/Đ/g, 'D')
       .replace(/[^a-zA-Z0-9._-]/g, '_')
       .replace(/_+/g, '_')
@@ -2482,7 +2499,7 @@ const DocLibrary = {
       const active = this.state.activeSubject === sub;
       const label = sub === 'ALL' ? 'Tất cả môn học' : sub;
       return `
-        <button onclick="DocLibrary.setSubject('${Renderer.escapeHtml(sub).replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-full text-xs border transition-all shrink-0 ${active ? 'font-semibold' : ''}" style="background-color: ${active ? 'var(--accent-soft)' : 'var(--bg-main)'}; border-color: ${active ? 'var(--accent)' : 'var(--border-subtle)'}; color: ${active ? 'var(--accent-text)' : 'var(--text-secondary)'};">
+        <button onclick="DocLibrary.setSubject('${Renderer.escapeHtml(sub).replace(/'/g, "\'")}')" class="px-3 py-1 rounded-full text-xs border transition-all shrink-0 ${active ? 'font-semibold' : ''}" style="background-color: ${active ? 'var(--accent-soft)' : 'var(--bg-main)'}; border-color: ${active ? 'var(--accent)' : 'var(--border-subtle)'}; color: ${active ? 'var(--accent-text)' : 'var(--text-secondary)'};">
           ${Renderer.escapeHtml(label)}
         </button>`;
     }).join('');
@@ -2820,7 +2837,9 @@ const DocLibrary = {
     this.closePreviewModal();
     this.closeLibrary();
     App.setMode('direct');
-    App.sendMessage(`Giải chi tiết từng bước đề thi sau giúp mình:\n\n${doc.content}`);
+    App.sendMessage(`Giải chi tiết từng bước đề thi sau giúp mình:
+
+${doc.content}`);
   },
 
   async downloadDoc(docId) {
@@ -2847,9 +2866,9 @@ const DocLibrary = {
     }
 
     const htmlContent = `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>${Renderer.escapeHtml(doc.title)}</title><style>body{font-family:Arial,sans-serif;line-height:1.65;color:#111;max-width:780px;margin:24px auto;}h1,h2,h3{color:#1d4ed8;}blockquote{border-left:3px solid #dc2626;padding-left:12px;color:#333;}</style></head><body><h1>${Renderer.escapeHtml(doc.title)}</h1><p><strong>Khối:</strong> ${Renderer.escapeHtml(this.getLevelLabel(doc.level))} | <strong>Môn:</strong> ${Renderer.escapeHtml(doc.subject)} | <strong>Nguồn:</strong> Kho tài liệu HN Maths</p><hr/>${marked.parse(doc.content || '', { breaks: true, gfm: true })}</body></html>`;
-    const blob = new Blob(['\ufeff' + htmlContent], { type: 'application/msword;charset=utf-8' });
+    const blob = new Blob(['﻿' + htmlContent], { type: 'application/msword;charset=utf-8' });
     const url = URL.createObjectURL(blob);
-    const safeName = doc.title.replace(/[\\/:*?"<>|]+/g, '').trim().slice(0, 80) || 'tai-lieu-hn-maths';
+    const safeName = doc.title.replace(/[\/:*?"<>|]+/g, '').trim().slice(0, 80) || 'tai-lieu-hn-maths';
     const a = document.createElement('a');
     a.href = url;
     a.download = `${safeName}.doc`;
@@ -3242,10 +3261,15 @@ const SilentVerifier = {
     out = out
       .replace(/<thought>[\s\S]*?<\/thought>/gi, '')
       .replace(/<thinking>[\s\S]*?<\/thinking>/gi, '')
-      .replace(/\[KIEM_CHUNG\][\s\S]*?(\[\/KIEM_CHUNG\]|(?=\n###|\n\*\*|$))/gi, '')
+      .replace(/\[KIEM_CHUNG\][\s\S]*?(\[\/KIEM_CHUNG\]|(?=
+###|
+\*\*|$))/gi, '')
       .replace(/\[PYTHON_CHECK\][\s\S]*?```[\s\S]*?```/gi, '')
       .replace(/^\s*\[(PHAN_TICH|LOI_GIAI|KET_QUA_CHUAN|KET_QUA_KIEM_CHUNG)\]\s*/gmi, '')
-      .replace(/\n{3,}/g, '\n\n')
+      .replace(/
+{3,}/g, '
+
+')
       .trim();
     return out;
   }
@@ -3269,7 +3293,7 @@ const Renderer = {
       });
     }
     return svgCode
-      .replace(/<\x73cript[\s\S]*?>[\s\S]*?<\/\x73cript>/gi, '')
+      .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
       .replace(/<foreignObject[\s\S]*?>[\s\S]*?<\/foreignObject>/gi, '')
       .replace(/\son\w+="[^"]*"/gi, '')
       .replace(/\son\w+='[^']*'/gi, '');
@@ -3293,7 +3317,11 @@ const Renderer = {
       `;
       const token = `@@CUSTOM_BLOCK_${customBlocks.length}@@`;
       customBlocks.push({ token, html: cardHtml });
-      return `\n\n${token}\n\n`;
+      return `
+
+${token}
+
+`;
     });
 
     text = text.replace(/```svg\s*([\s\S]*?)```/gi, (_, svgCode) => {
@@ -3317,7 +3345,11 @@ const Renderer = {
       `;
       const token = `@@CUSTOM_BLOCK_${customBlocks.length}@@`;
       customBlocks.push({ token, html: cardHtml });
-      return `\n\n${token}\n\n`;
+      return `
+
+${token}
+
+`;
     });
 
     const mathPlaceholders = [];
@@ -3328,9 +3360,10 @@ const Renderer = {
     };
     text = text
       .replace(/\$\$[\s\S]*?\$\$/g, protectMath)
-      .replace(/\\\[[\s\S]*?\\\]/g, protectMath)
-      .replace(/\\\([\s\S]*?\\\)/g, protectMath)
-      .replace(/\$(?!\s)([^$\n]+?)(?!\s)\$/g, protectMath);
+      .replace(/\\[[\s\S]*?\\]/g, protectMath)
+      .replace(/\\([\s\S]*?\\)/g, protectMath)
+      .replace(/\$(?!\s)([^$
+]+?)(?!\s)\$/g, protectMath);
 
     let html = marked.parse(text, { breaks: true, gfm: true });
 
@@ -3382,8 +3415,8 @@ const Renderer = {
         delimiters: [
           { left: '$$', right: '$$', display: true },
           { left: '$', right: '$', display: false },
-          { left: '\\[', right: '\\]', display: true },
-          { left: '\\(', right: '\\)', display: false }
+          { left: '\[', right: '\]', display: true },
+          { left: '\(', right: '\)', display: false }
         ],
         throwOnError: false
       });
@@ -3401,7 +3434,7 @@ const GeminiEngine = {
 - MỤC TIÊU TỐI THƯỢNG: Trả lời NGAY LẬP TỨC, ngắn gọn nhất có thể nhưng vẫn đảm bảo chính xác 100%.
 - Trình bày súc tích: Nêu thẳng **Đáp án / Kết quả cuối cùng** ngay dòng đầu, sau đó liệt kê tối đa 2–4 gạch đầu dòng công thức & phép tính mấu chốt (bỏ qua mọi lời dẫn, không giải thích dài dòng).
 - Nếu là trắc nghiệm: Chốt ngay phương án đúng + 1 dòng giải thích cốt lõi.
-- Dùng LaTeX ($...$, $$...$$, $\\ce{...}$).
+- Dùng LaTeX ($...$, $$...$$, $\ce{...}$).
 ${Config.FOUNDER_RULE}
 ${this.buildPersonalContext()}`;
     }
@@ -3410,7 +3443,7 @@ ${this.buildPersonalContext()}`;
       return `Bạn là **HN Maths**, trợ lý AI chuyên Toán, Vật Lý, Hóa Học, Sinh Học. Luôn xưng "mình", gọi "bạn".
 - Kiểm tra ngầm thật kỹ phép tính, công thức và đơn vị trong suy nghĩ nội bộ (TUYỆT ĐỐI không in bước nháp hay mục kiểm chứng ra câu trả lời).
 - Chỉ xuất câu trả lời trực tiếp cuối cùng: giải thích rõ ràng, mạch lạc, đúng bản chất từng bước ngắn gọn không sai sót.
-- Dùng LaTeX ($...$, $$...$$, $\\ce{...}$). Không rào đón thừa.
+- Dùng LaTeX ($...$, $$...$$, $\ce{...}$). Không rào đón thừa.
 ${Config.FOUNDER_RULE}
 ${this.buildPersonalContext()}`;
     }
@@ -3429,7 +3462,7 @@ QUY TẮC CHÍNH XÁC & KIỂM CHỨNG NGẦM (BẮT BUỘC):
 3. Chuẩn chuyên môn 4 môn:
 - Toán: Đặt ĐKXĐ, nêu rõ tập số, biến đổi tương đương chặt chẽ, kiểm tra nghiệm ngoại lai.
 - Vật Lý: Đổi về hệ đơn vị chuẩn SI trước khi tính, nêu rõ hệ quy chiếu và thứ nguyên.
-- Hóa Học: Cân bằng chuẩn phương trình (ghi điều kiện nếu có), áp dụng các định luật bảo toàn, kiểm tra chất dư – hết, dùng $\\ce{...}$.
+- Hóa Học: Cân bằng chuẩn phương trình (ghi điều kiện nếu có), áp dụng các định luật bảo toàn, kiểm tra chất dư – hết, dùng $\ce{...}$.
 - Sinh Học: Xác định đúng quy luật/cơ chế, viết sơ đồ lai chuẩn ($P, G, F_1, F_2$) và biện luận rõ ràng.
 4. Trình bày chuẩn:
 - Dùng LaTeX chuẩn ($...$, $$...$$). Không viết lời chào hay kết luận xã giao thừa.`;
@@ -3490,25 +3523,40 @@ CHẾ ĐỘ TÓM TẮT & KIẾN THỨC CÁC MÔN XÃ HỘI (LỊCH SỬ · ĐỊ
 - Nếu người dùng đính kèm file tài liệu hoặc nhiều ảnh chụp sách/vở, hãy tổng hợp và tóm tắt bám sát đúng nội dung trong các file/ảnh đó.`
     };
 
-    return `${coreRules}\n${Config.FOUNDER_RULE}\n${this.buildPersonalContext()}\n${visionDirective}\n${plotGuideline}\n${modeDirectives[mode] || modeDirectives.auto}`;
+    return `${coreRules}
+${Config.FOUNDER_RULE}
+${this.buildPersonalContext()}
+${visionDirective}
+${plotGuideline}
+${modeDirectives[mode] || modeDirectives.auto}`;
   },
 
   buildPersonalContext() {
-    const name = Memory.userName().replace(/["\n\r]/g, ' ').slice(0, 30);
+    const name = Memory.userName().replace(/["
+
+]/g, ' ').slice(0, 30);
     const globalKb = (Memory.globalKnowledge || []).slice(0, 40);
     const localKb = Memory.load().slice(-15);
     let out = '';
-    if (name) out += `\nTHÔNG TIN NGƯỜI DÙNG: Tên là "${name}".`;
+    if (name) out += `
+THÔNG TIN NGƯỜI DÙNG: Tên là "${name}".`;
     if (globalKb.length) {
-      out += `\nKIẾN THỨC CHUNG ĐÃ ĐƯỢC ADMIN DUYỆT (BẮT BUỘC ÁP DỤNG CHO TOÀN BỘ NGƯỜI DÙNG):\n` +
-        globalKb.map((k, i) => `${i + 1}. ${k.content}`).join('\n');
+      out += `
+KIẾN THỨC CHUNG ĐÃ ĐƯỢC ADMIN DUYỆT (BẮT BUỘC ÁP DỤNG CHO TOÀN BỘ NGƯỜI DÙNG):
+` +
+        globalKb.map((k, i) => `${i + 1}. ${k.content}`).join('
+');
     }
     if (localKb.length) {
-      out += `\nGHI CHÚ CÁ NHÂN CỦA NGƯỜI DÙNG:\n` +
-        localKb.map((k, i) => `${i + 1}. ${k.text}`).join('\n');
+      out += `
+GHI CHÚ CÁ NHÂN CỦA NGƯỜI DÙNG:
+` +
+        localKb.map((k, i) => `${i + 1}. ${k.text}`).join('
+');
     }
     if (globalKb.length || localKb.length) {
-      out += `\n- Áp dụng khi liên quan; nếu có mục sai khoa học thì nhẹ nhàng đính chính.`;
+      out += `
+- Áp dụng khi liên quan; nếu có mục sai khoa học thì nhẹ nhàng đính chính.`;
     }
     if (typeof UserHabits !== 'undefined') {
       out += UserHabits.buildPromptBlock();
@@ -3601,7 +3649,8 @@ ${systemInstruction}` }] },
         const { value, done } = await reader.read();
         if (done) break;
         buffer += decoder.decode(value, { stream: true });
-        const lines = buffer.split('\n');
+        const lines = buffer.split('
+');
         buffer = lines.pop() || '';
 
         for (const line of lines) {
@@ -3669,7 +3718,9 @@ ${systemInstruction}` }] },
 
     const combinedErr = new Error(
       attemptLogs.length
-        ? `Đã thử ${candidateModels.length} model nhưng đều thất bại:\n- ${attemptLogs.join('\n- ')}`
+        ? `Đã thử ${candidateModels.length} model nhưng đều thất bại:
+- ${attemptLogs.join('
+- ')}`
         : 'Không thể kết nối tới mô hình AI.'
     );
     combinedErr.isFormatted = true;
@@ -3700,7 +3751,9 @@ const ChristmasGift = {
   buildMessageText(streakCount) {
     const name = Memory.userName() || StreakSystem.getDisplayName();
     const days = Math.max(this.MIN_STREAK, Number(streakCount) || 10);
-    return `Merry Christmas, ${name}! 🎅\nÔng già Noel vừa duyệt sổ danh sách ngoan và chấm bạn điểm tuyệt đối nhờ chuỗi ${days} lửa không nghỉ ngày nào!\nChúc bạn Giáng sinh vui vẻ, học đâu nhớ đó, gặp bài khó cũng giải cái rẹt và luôn đồng hành cùng HN Maths nha! 🔥🎁`;
+    return `Merry Christmas, ${name}! 🎅
+Ông già Noel vừa duyệt sổ danh sách ngoan và chấm bạn điểm tuyệt đối nhờ chuỗi ${days} lửa không nghỉ ngày nào!
+Chúc bạn Giáng sinh vui vẻ, học đâu nhớ đó, gặp bài khó cũng giải cái rẹt và luôn đồng hành cùng HN Maths nha! 🔥🎁`;
   },
 
   triggerInChat(streakCount, isReplay = false) {
@@ -3742,9 +3795,11 @@ const ChristmasGift = {
     const giftId = msg.giftId || `xmas_msg_${idx}`;
     const days = Math.max(10, Number(msg.streakDays) || 10);
     const fullText = msg.text || this.buildMessageText(days);
-    const lines = fullText.split('\n');
+    const lines = fullText.split('
+');
     const titleLine = lines[0] || 'Merry Christmas! 🎅';
-    const bodyText = lines.slice(1).join('\n');
+    const bodyText = lines.slice(1).join('
+');
 
     return `
       <div class="xmas-gift-card my-1" data-xmas-gift="${giftId}" data-xmas-animated="${msg.animated ? '1' : '0'}">
@@ -3813,12 +3868,10 @@ const ChristmasGift = {
   },
 
   buildTreePixels() {
-    // 52x52 LED pixel matrix matching the pixel tree + ribbon + star + gift boxes
     const W = 52, H = 52;
     const pixels = [];
     const centerX = 25.5;
 
-    // 1. Gift boxes at bottom (y: 44..49)
     const gifts = [
       { x0: 8, x1: 14, base: '#dc2626', rib: '#facc15' },
       { x0: 15, x1: 21, base: '#0d9488', rib: '#f97316' },
@@ -3836,7 +3889,6 @@ const ChristmasGift = {
       }
     }
 
-    // 2. Layered pine tree foliage (y: 11..43)
     const tiers = [
       { yStart: 11, yEnd: 18, topW: 1, botW: 7 },
       { yStart: 17, yEnd: 25, topW: 4, botW: 11 },
@@ -3857,10 +3909,8 @@ const ChristmasGift = {
           if (occupied.has(key)) continue;
           occupied.add(key);
 
-          // Diagonal red tinsel garlands
           const diag = (x + y * 2) % 11;
           const isGarland = diag === 0 || diag === 1;
-          // Ornaments
           const hash = (x * 37 + y * 17) % 29;
           let color = '#16a34a';
           let twinkle = false;
@@ -3890,7 +3940,6 @@ const ChristmasGift = {
       }
     }
 
-    // 3. Golden star & halo on top (y: 4..10)
     const starCoords = [
       [25, 5], [26, 5],
       [25, 6], [26, 6],
@@ -3914,7 +3963,6 @@ const ChristmasGift = {
       }
     }
 
-    // Sort bottom-to-top so tree builds upward gradually
     pixels.sort((a, b) => (b.y - a.y) || (Math.abs(a.x - centerX) - Math.abs(b.x - centerX)));
     return { W, H, pixels };
   },
@@ -3930,9 +3978,11 @@ const ChristmasGift = {
     const { W, H, pixels } = this.buildTreePixels();
     const cell = canvas.width / W;
 
-    const lines = fullText.split('\n');
+    const lines = fullText.split('
+');
     const titleLine = lines[0] || 'Merry Christmas! 🎅';
-    const bodyText = lines.slice(1).join('\n');
+    const bodyText = lines.slice(1).join('
+');
 
     let visibleCount = animate ? 0 : pixels.length;
     let phase = 0;
@@ -3949,7 +3999,6 @@ const ChristmasGift = {
       ctx.fillStyle = '#090d16';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Subtle background snow dots
       ctx.fillStyle = 'rgba(255,255,255,0.22)';
       for (let i = 0; i < 18; i++) {
         const sx = ((i * 73 + Math.floor(phase * 3)) % W) * cell + 2;
@@ -3983,7 +4032,6 @@ const ChristmasGift = {
       return;
     }
 
-    // Step 1: Build tree pixel-by-pixel from bottom to top (~2.1s)
     const stepPerTick = Math.max(6, Math.ceil(pixels.length / 55));
     const buildInterval = setInterval(() => {
       if (!document.getElementById(`canvas_${giftId}`)) {
@@ -3997,7 +4045,6 @@ const ChristmasGift = {
       if (visibleCount >= pixels.length) {
         clearInterval(buildInterval);
 
-        // Keep twinkling gently after full tree is drawn
         const twinkleInterval = setInterval(() => {
           if (!document.getElementById(`canvas_${giftId}`)) {
             clearInterval(twinkleInterval);
@@ -4007,7 +4054,6 @@ const ChristmasGift = {
           drawFrame();
         }, 90);
 
-        // Step 2: Reveal note sheet & typewrite greeting character-by-character
         if (noteEl && titleEl && bodyEl) {
           noteEl.classList.remove('note-hidden');
           noteEl.classList.add('note-visible');
@@ -4188,456 +4234,448 @@ const StreakSystem = {
   startAutoSync() {
     if (this.pollTimer) clearInterval(this.pollTimer);
     this.pollTimer = setInterval(() => {
-      if (this.isOpen && !document.hidden) {
+      if (document.hidden) return;
+      if (this.activeTab === 'docs') {
+        DocLibrary?.fetchRemoteDocs(false);
+      } else {
         this.fetchLeaderboard(false);
       }
     }, 15000);
-
-    window.addEventListener('focus', () => {
-      if (this.isOpen) this.fetchLeaderboard(false);
-    });
   },
 
   setTab(tab) {
     this.activeTab = tab === 'docs' ? 'docs' : 'streak';
     this.renderUI();
     if (this.activeTab === 'docs') {
-      DocLibrary.fetchRemoteDocs(false);
+      DocLibrary?.fetchRemoteDocs(false);
     } else {
       this.fetchLeaderboard(false);
     }
   },
 
   async refreshAll() {
+    this.uploadError = '';
+    this.fetchError = '';
     if (this.activeTab === 'docs') {
-      await DocLibrary.fetchRemoteDocs(true);
-      this.renderUI();
+      await DocLibrary?.fetchRemoteDocs(true);
     } else {
-      await this.syncToCloud(true);
+      await this.syncToCloud(false);
       await this.fetchLeaderboard(true);
     }
   },
 
-  togglePanel(forceState = null) {
-    this.isOpen = forceState !== null ? Boolean(forceState) : !this.isOpen;
-    try { localStorage.setItem(this.PANEL_PREF_KEY, this.isOpen ? '1' : '0'); } catch {}
-    this.applyPanelVisibility();
-    if (this.isOpen) {
-      if (this.activeTab === 'docs') DocLibrary.fetchRemoteDocs(false);
-      else this.fetchLeaderboard(false);
-    }
-  },
-
-  applyPanelVisibility() {
-    const panel = document.getElementById('rightLeaderboardPanel');
-    const mainEl = document.getElementById('dropZone');
-    if (panel) {
-      panel.classList.toggle('hidden', !this.isOpen);
-      panel.classList.toggle('flex', this.isOpen);
-    }
-    if (mainEl) {
-      mainEl.classList.toggle('leaderboard-expanded', this.isOpen);
-    }
-  },
-
-  async recordQuestion() {
+  async recordQuestionAsked() {
     this.normalizeDateState();
     const today = this.getDateKey(0);
     const yesterday = this.getDateKey(-1);
 
+    this.state.todayDate = today;
     this.state.todayCount += 1;
     this.state.totalQuestions += 1;
 
-    if (this.state.todayCount >= this.DAILY_TARGET && this.state.lastCompletedDate !== today) {
-      this.state.currentStreak = this.state.lastCompletedDate === yesterday
-        ? this.state.currentStreak + 1
-        : 1;
-      this.state.lastCompletedDate = today;
-      this.state.bestStreak = Math.max(this.state.bestStreak, this.state.currentStreak);
+    let milestoneUnlocked = null;
+    let justCompletedToday = false;
 
-      const hitMilestone = this.MILESTONES.find(m => m.days === this.state.currentStreak);
-      if (ChristmasGift.canUnlock(this.state.currentStreak) && !ChristmasGift.isClaimed()) {
-        setTimeout(() => ChristmasGift.triggerInChat(this.state.currentStreak, false), 650);
-      } else if (hitMilestone) {
-        App.showToast(`🎉 CHÚC MỪNG! Bạn đạt cột mốc chuỗi lửa ${hitMilestone.days} ngày (${hitMilestone.title})!`);
+    if (this.state.todayCount >= this.DAILY_TARGET && this.state.lastCompletedDate !== today) {
+      justCompletedToday = true;
+      const prevStreak = this.state.currentStreak;
+      if (this.state.lastCompletedDate === yesterday) {
+        this.state.currentStreak += 1;
       } else {
-        App.showToast(`🔥 Tuyệt vời! Đã đủ 3 câu hôm nay — Chuỗi lửa: ${this.state.currentStreak} ngày!`);
+        this.state.currentStreak = 1;
       }
-    } else if (this.state.todayCount < this.DAILY_TARGET) {
-      const remain = this.DAILY_TARGET - this.state.todayCount;
-      App.showToast(`🔥 Tiến độ chuỗi hôm nay: ${this.state.todayCount}/3 câu (còn ${remain} câu nữa)!`);
+      this.state.lastCompletedDate = today;
+      if (this.state.currentStreak > this.state.bestStreak) {
+        this.state.bestStreak = this.state.currentStreak;
+      }
+
+      const found = this.MILESTONES.find(m => m.days === this.state.currentStreak);
+      if (found && prevStreak < found.days) {
+        milestoneUnlocked = found;
+      }
     }
 
     this.saveLocal();
     this.renderUI();
     await this.syncToCloud(true);
     await this.fetchLeaderboard(false);
+
+    if (milestoneUnlocked) {
+      App.showToast(`${milestoneUnlocked.icon} Chúc mừng! Bạn đạt mốc chuỗi ${milestoneUnlocked.days} ngày (${milestoneUnlocked.title})!`);
+    } else if (justCompletedToday) {
+      App.showToast(`🔥 Tuyệt vời! Bạn đã hoàn thành ${this.DAILY_TARGET} câu hôm nay — Chuỗi lửa: ${this.state.currentStreak} ngày!`);
+    }
+    if (ChristmasGift.canUnlock(this.state.currentStreak) && !ChristmasGift.isClaimed()) {
+      setTimeout(() => ChristmasGift.triggerInChat(this.state.currentStreak, false), 1100);
+    }
   },
 
-  getHighestMilestone(streakDays) {
-    let best = null;
-    for (const m of this.MILESTONES) {
-      if (streakDays >= m.days) best = m;
-    }
-    return best;
-  },
-
-  getNextMilestone(streakDays) {
-    return this.MILESTONES.find(m => streakDays < m.days) || null;
-  },
-
-  renderUI() {
-    this.normalizeDateState();
-    const { currentStreak, bestStreak, todayCount } = this.state;
-    const completedToday = todayCount >= this.DAILY_TARGET;
-    const clampedToday = Math.min(this.DAILY_TARGET, todayCount);
-
-    const headerStreakText = document.getElementById('headerStreakText');
-    const headerDailyProgress = document.getElementById('headerDailyProgress');
-    const headerFlameIcon = document.getElementById('headerFlameIcon');
-    if (headerStreakText) headerStreakText.textContent = `${currentStreak} ngày`;
-    if (headerDailyProgress) {
-      headerDailyProgress.textContent = completedToday ? '3/3 ✓' : `${todayCount}/3`;
-    }
-    if (headerFlameIcon) headerFlameIcon.classList.toggle('flame-active', completedToday || currentStreak > 0);
-
-    const panelFlame = document.getElementById('panelFlameIcon');
-    if (panelFlame) panelFlame.classList.toggle('flame-active', completedToday || currentStreak > 0);
-
-    const curEl = document.getElementById('panelCurrentStreak');
-    const bestEl = document.getElementById('panelBestStreak');
-    if (curEl) curEl.textContent = `${currentStreak} ngày`;
-    if (bestEl) bestEl.textContent = String(bestStreak);
-
-    const dotsEl = document.getElementById('panelFlameDots');
-    if (dotsEl) {
-      dotsEl.innerHTML = [1, 2, 3]
-        .map(i => `<span>${todayCount >= i ? '🔥' : '⚪'}</span>`)
-        .join('');
+  async syncToCloud(showToastOnFail = false) {
+    const sb = DocLibrary?.supabase;
+    if (!sb) {
+      this.uploadError = 'Chưa khởi tạo Supabase client';
+      return;
     }
 
-    const statusEl = document.getElementById('panelDailyStatus');
-    if (statusEl) {
-      statusEl.innerHTML = completedToday
-        ? `<span class="text-emerald-600 dark:text-emerald-400 font-semibold">✅ Đã giữ lửa hôm nay (${todayCount} câu)</span>`
-        : `Hôm nay: <strong>${todayCount}/3</strong> câu hỏi`;
-    }
+    const clientId = this.getClientId();
+    const payload = {
+      user_id: clientId,
+      display_name: this.getDisplayName(),
+      current_streak: this.state.currentStreak,
+      best_streak: this.state.bestStreak,
+      today_date: this.state.todayDate || this.getDateKey(0),
+      today_count: this.state.todayCount,
+      total_questions: this.state.totalQuestions,
+      last_completed_date: this.state.lastCompletedDate || null,
+      updated_at: new Date().toISOString()
+    };
 
-    const nextM = this.getNextMilestone(currentStreak);
-    const nextEl = document.getElementById('panelNextMilestone');
-    if (nextEl) {
-      nextEl.textContent = nextM ? `Mốc tiếp: ${nextM.days} ngày` : '🏆 Đã chạm đỉnh 1000d!';
-    }
-
-    const barEl = document.getElementById('panelDailyBar');
-    if (barEl) {
-      barEl.style.width = `${Math.round((clampedToday / this.DAILY_TARGET) * 100)}%`;
-    }
-
-    const gridEl = document.getElementById('panelMilestonesGrid');
-    if (gridEl) {
-      const refStreak = Math.max(currentStreak, bestStreak);
-      gridEl.innerHTML = this.MILESTONES.map(m => {
-        const unlocked = refStreak >= m.days;
-        return `
-          <div class="milestone-chip ${unlocked ? 'unlocked' : 'opacity-65'} rounded-xl py-1 px-0.5 flex flex-col items-center justify-center" title="${m.title}${unlocked ? ' (Đã đạt)' : ' (Chưa đạt)'}">
-            <span class="text-xs leading-none mb-0.5">${unlocked ? m.icon : '🔒'}</span>
-            <span>${m.days}</span>
-          </div>`;
-      }).join('');
-    }
-
-    const xmasBtn = document.getElementById('panelXmasGiftBtn');
-    if (xmasBtn) {
-      xmasBtn.classList.toggle('hidden', !ChristmasGift.canUnlock(currentStreak));
-    }
-
-    this.renderLeaderboardList();
-  },
-
-  async syncToCloud(notifyOnError = false) {
-    if (!DocLibrary?.supabase) return;
     try {
-      const payload = {
-        user_id: this.getClientId(),
-        user_name: this.getDisplayName(),
-        current_streak: this.state.currentStreak,
-        best_streak: this.state.bestStreak,
-        today_count: this.state.todayCount,
-        total_questions: this.state.totalQuestions,
-        last_completed_date: this.state.lastCompletedDate || null,
-        updated_at: new Date().toISOString()
-      };
-
-      const { error } = await DocLibrary.supabase
-        .from('user_streaks')
-        .upsert(payload, { onConflict: 'user_id' });
-
-      if (error) {
-        if (error.code === '42P10' || /ON CONFLICT/i.test(error.message || '')) {
-          const { data: existing } = await DocLibrary.supabase
-            .from('user_streaks')
-            .select('user_id')
-            .eq('user_id', payload.user_id)
-            .maybeSingle();
-
-          const res2 = existing
-            ? await DocLibrary.supabase.from('user_streaks').update(payload).eq('user_id', payload.user_id)
-            : await DocLibrary.supabase.from('user_streaks').insert([payload]);
-
-          if (res2.error) throw res2.error;
-        } else {
-          throw error;
-        }
-      }
+      const { data, error } = await sb
+        .from('study_streaks')
+        .upsert(payload, { onConflict: 'user_id' })
+        .select();
+      if (error) throw error;
 
       this.uploadError = '';
-    } catch (err) {
-      this.uploadError = err?.message || 'Lỗi lưu dữ liệu lên Supabase';
-      this.renderLeaderboardList();
-      if (notifyOnError) {
-        App.showToast(`⚠️ Chưa lưu được lên BXH: ${this.uploadError}`);
+      if (Array.isArray(data) && data[0]) {
+        const row = data[0];
+        this.state.currentStreak = Math.max(this.state.currentStreak, Number(row.current_streak) || 0);
+        this.state.bestStreak = Math.max(this.state.bestStreak, Number(row.best_streak) || 0);
+        this.state.totalQuestions = Math.max(this.state.totalQuestions, Number(row.total_questions) || 0);
+        this.saveLocal();
       }
+    } catch (err) {
+      this.uploadError = err?.message || 'Lỗi ghi dữ liệu lên máy chủ';
+      if (showToastOnFail && App.showToast) {
+        App.showToast(`⚠️ Chưa đồng bộ được lên BXH: ${this.uploadError}`);
+      }
+    } finally {
+      this.renderUI();
     }
   },
 
   async fetchLeaderboard(notify = false) {
-    if (!DocLibrary?.supabase) {
-      this.renderLeaderboardList();
-      return;
-    }
+    const sb = DocLibrary?.supabase;
+    if (!sb) return;
+    this.normalizeDateState();
+
     try {
-      const { data, error } = await DocLibrary.supabase
-        .from('user_streaks')
-        .select('*')
-        .limit(100);
+      const { data, error } = await sb
+        .from('study_streaks')
+        .select('user_id, display_name, current_streak, best_streak, today_date, today_count, total_questions, last_completed_date, updated_at')
+        .order('current_streak', { ascending: false })
+        .order('best_streak', { ascending: false })
+        .order('total_questions', { ascending: false })
+        .limit(30);
+
       if (error) throw error;
+
+      const today = this.getDateKey(0);
+      const yesterday = this.getDateKey(-1);
+
+      this.leaderboard = (data || []).map(item => {
+        const isCompletedToday = item.last_completed_date === today;
+        const isActiveChain = isCompletedToday || item.last_completed_date === yesterday;
+        const effectiveStreak = isActiveChain ? (Number(item.current_streak) || 0) : 0;
+        const effectiveTodayCount = item.today_date === today ? (Number(item.today_count) || 0) : 0;
+        return {
+          ...item,
+          effectiveStreak,
+          effectiveTodayCount,
+          isCompletedToday
+        };
+      });
+
+      this.leaderboard.sort((a, b) =>
+        (b.effectiveStreak - a.effectiveStreak) ||
+        ((Number(b.best_streak) || 0) - (Number(a.best_streak) || 0)) ||
+        ((Number(b.total_questions) || 0) - (Number(a.total_questions) || 0))
+      );
+
       this.fetchError = '';
-      this.leaderboard = Array.isArray(data) ? data : [];
-
-      const subEl = document.getElementById('leaderboardSyncSubtitle');
-      if (subEl && this.activeTab === 'streak') {
-        subEl.textContent = `Đã đồng bộ ${this.leaderboard.length} học viên · ≥ 3 câu/ngày`;
-      }
-
-      const myId = this.getClientId();
-      const cloudMe = this.leaderboard.find(r => r.user_id === myId);
-
-      if (cloudMe && (
-        (Number(cloudMe.total_questions) || 0) > this.state.totalQuestions ||
-        (Number(cloudMe.best_streak) || 0) > this.state.bestStreak
-      )) {
-        this.state.currentStreak = Math.max(this.state.currentStreak, Number(cloudMe.current_streak) || 0);
-        this.state.bestStreak = Math.max(this.state.best_streak, Number(cloudMe.best_streak) || 0);
-        this.state.totalQuestions = Math.max(this.state.totalQuestions, Number(cloudMe.total_questions) || 0);
-        if (cloudMe.last_completed_date) this.state.lastCompletedDate = cloudMe.last_completed_date;
-        this.normalizeDateState();
-        this.saveLocal();
-      }
-
-      this.renderLeaderboardList();
-      if (notify) App.showToast(`🏆 Đã đồng bộ ${this.leaderboard.length} học viên trên BXH!`);
+      this.renderUI();
+      if (notify) App.showToast('🏆 Đã cập nhật bảng xếp hạng chuỗi lửa!');
     } catch (err) {
-      this.fetchError = err?.message || 'Lỗi tải BXH';
-      this.renderLeaderboardList();
-      if (notify) App.showToast(`⚠️ Lỗi tải BXH: ${this.fetchError}`);
+      this.fetchError = err?.message || 'Lỗi tải bảng xếp hạng';
+      this.renderUI();
+      if (notify) App.showToast(`⚠️ Không tải được BXH: ${this.fetchError}`);
     }
   },
 
   subscribeRealtime() {
-    if (!DocLibrary?.supabase?.channel) return;
+    const sb = DocLibrary?.supabase;
+    if (!sb || typeof sb.channel !== 'function') return;
     try {
-      DocLibrary.supabase
-        .channel('public:user_streaks')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'user_streaks' }, () => {
+      sb.channel('hn-maths-streaks-realtime')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'study_streaks' }, () => {
           this.fetchLeaderboard(false);
-        })
-        .subscribe();
-      DocLibrary.supabase
-        .channel('public:documents_leaderboard')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'documents' }, () => {
-          DocLibrary.fetchRemoteDocs(false);
-        })
-        .subscribe();
-      DocLibrary.supabase
-        .channel('public:ai_knowledge_live')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'ai_knowledge' }, () => {
-          Memory.fetchGlobalKnowledge(false);
         })
         .subscribe();
     } catch {}
   },
 
-  getContributorTier(count) {
-    if (count >= 20) return { icon: '👑', label: 'Huyền thoại kho đề' };
-    if (count >= 10) return { icon: '💎', label: 'Đại sứ tri thức' };
-    if (count >= 5) return { icon: '🏅', label: 'Học giả chia sẻ' };
-    if (count >= 3) return { icon: '📘', label: 'Cộng tác viên tích cực' };
-    if (count >= 1) return { icon: '🌱', label: 'Người tiên phong' };
-    return { icon: '📚', label: 'Gửi đề đầu tiên để lên hạng' };
+  togglePanel(force = null) {
+    this.isOpen = typeof force === 'boolean' ? force : !this.isOpen;
+    try { localStorage.setItem(this.PANEL_PREF_KEY, this.isOpen ? '1' : '0'); } catch {}
+    this.applyPanelVisibility();
   },
 
-  updateTabHeaderAndSummary() {
-    const isDocs = this.activeTab === 'docs';
-    document.getElementById('lbTabStreak')?.classList.toggle('active', !isDocs);
-    document.getElementById('lbTabDocs')?.classList.toggle('active', isDocs);
-    document.getElementById('streakSummaryBox')?.classList.toggle('hidden', isDocs);
-    document.getElementById('docsContribSummaryBox')?.classList.toggle('hidden', !isDocs);
+  applyPanelVisibility() {
+    const panel = document.getElementById('rightLeaderboardPanel');
+    const mainEl = document.querySelector('main');
+    if (panel) panel.classList.toggle('hidden', !this.isOpen);
+    if (mainEl) mainEl.classList.toggle('leaderboard-expanded', this.isOpen);
+  },
 
-    const iconEl = document.getElementById('leaderboardHeaderIcon');
-    const titleEl = document.getElementById('leaderboardHeaderTitle');
-    const subEl = document.getElementById('leaderboardSyncSubtitle');
+  getMilestoneBadge(days) {
+    const unlocked = [...this.MILESTONES].reverse().find(m => days >= m.days);
+    return unlocked || null;
+  },
 
-    if (isDocs) {
-      const rows = DocLibrary.getContributorsLeaderboard();
-      const myRow = rows.find(r => r.isMe);
-      const myApproved = myRow ? myRow.count : 0;
-      const tier = this.getContributorTier(myApproved);
+  renderUI() {
+    this.normalizeDateState();
+    const { currentStreak, bestStreak, todayCount, totalQuestions } = this.state;
+    const isHotToday = todayCount >= this.DAILY_TARGET;
 
-      if (iconEl) iconEl.textContent = '📚';
-      if (titleEl) titleEl.textContent = 'BXH Đóng góp tài liệu';
-      if (subEl) subEl.textContent = `${rows.length} thành viên · ${DocLibrary.state.remoteDocs.length} tài liệu đã duyệt`;
+    const hFlame = document.getElementById('headerFlameIcon');
+    const hStreak = document.getElementById('headerStreakText');
+    const hProg = document.getElementById('headerDailyProgress');
+    if (hFlame) {
+      hFlame.textContent = currentStreak > 0 ? '🔥' : '🕯️';
+      hFlame.className = currentStreak > 0 ? 'flame-active' : '';
+    }
+    if (hStreak) hStreak.textContent = `${currentStreak} ngày`;
+    if (hProg) {
+      hProg.textContent = `${Math.min(todayCount, this.DAILY_TARGET)}/${this.DAILY_TARGET}`;
+      hProg.className = isHotToday
+        ? 'text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold'
+        : 'text-[10px] px-1.5 py-0.5 rounded-full bg-orange-500/20 text-orange-600 dark:text-orange-300';
+    }
 
-      const cntEl = document.getElementById('contribMyApprovedCount');
-      const tierIconEl = document.getElementById('contribTierIcon');
-      const tierLblEl = document.getElementById('contribMyTierLabel');
-      if (cntEl) cntEl.textContent = `${myApproved} tài liệu`;
-      if (tierIconEl) tierIconEl.textContent = tier.icon;
-      if (tierLblEl) tierLblEl.textContent = tier.label;
-    } else {
-      if (iconEl) iconEl.textContent = '🏆';
-      if (titleEl) titleEl.textContent = 'Bảng xếp hạng Chuỗi lửa';
-      if (subEl) {
-        subEl.textContent = this.leaderboard.length
-          ? `Đã đồng bộ ${this.leaderboard.length} học viên · ≥ 3 câu/ngày`
-          : 'Hỏi AI ≥ 3 câu/ngày để giữ lửa';
+    const isDocsTab = this.activeTab === 'docs';
+    document.getElementById('lbTabStreak')?.classList.toggle('active', !isDocsTab);
+    document.getElementById('lbTabDocs')?.classList.toggle('active', isDocsTab);
+
+    const lbTitle = document.getElementById('leaderboardHeaderTitle');
+    const lbSub = document.getElementById('leaderboardSyncSubtitle');
+    if (lbTitle) {
+      lbTitle.textContent = isDocsTab ? 'BXH Đóng góp tài liệu' : 'Bảng xếp hạng Chuỗi lửa';
+    }
+    if (lbSub) {
+      if (isDocsTab) {
+        lbSub.textContent = 'Xếp hạng theo số tài liệu được duyệt';
+      } else if (this.uploadError) {
+        lbSub.textContent = `⚠️ ${this.uploadError}`;
+      } else {
+        lbSub.textContent = `Hỏi AI ≥ ${this.DAILY_TARGET} câu/ngày · Tổng ${totalQuestions} câu`;
       }
     }
-  },
 
-  renderDocsLeaderboardList() {
-    const box = document.getElementById('leaderboardList');
-    if (!box) return;
+    document.getElementById('streakSummaryBox')?.classList.toggle('hidden', isDocsTab);
+    document.getElementById('docsContribSummaryBox')?.classList.toggle('hidden', !isDocsTab);
 
-    if (DocLibrary.state.isLoadingRemote && !DocLibrary.state.remoteDocs.length) {
-      box.innerHTML = `<div class="text-xs text-center py-6" style="color: var(--text-muted);">⏳ Đang tổng hợp đóng góp tài liệu...</div>`;
+    if (isDocsTab) {
+      this.renderDocsLeaderboardTab();
       return;
     }
 
-    const rows = DocLibrary.getContributorsLeaderboard();
-    if (!rows.length) {
-      box.innerHTML = `
-        <div class="text-center py-6 px-3 space-y-2.5">
-          <div class="text-2xl">🌟</div>
-          <div class="text-xs font-semibold">Chưa có tài liệu cộng đồng nào được duyệt</div>
-          <div class="text-[11px]" style="color: var(--text-muted);">Hãy gửi tài liệu đầu tiên để ghi tên ở hạng 🥇 trên bảng xếp hạng!</div>
-          <button onclick="DocLibrary.openUploadModal()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold" style="background-color: var(--accent); color: #fff;">📤 Gửi tài liệu ngay</button>
+    const pFlame = document.getElementById('panelFlameIcon');
+    if (pFlame) {
+      pFlame.textContent = currentStreak > 0 ? '🔥' : '🕯️';
+      pFlame.className = currentStreak > 0 ? 'flame-active' : '';
+    }
+    const pCur = document.getElementById('panelCurrentStreak');
+    if (pCur) pCur.textContent = `${currentStreak} ngày`;
+    const pBest = document.getElementById('panelBestStreak');
+    if (pBest) pBest.textContent = String(bestStreak);
+
+    const xmasGiftBtn = document.getElementById('panelXmasGiftBtn');
+    if (xmasGiftBtn) {
+      xmasGiftBtn.classList.toggle('hidden', !ChristmasGift.canUnlock(currentStreak));
+    }
+
+    const pDots = document.getElementById('panelFlameDots');
+    if (pDots) {
+      const lit = Math.min(this.DAILY_TARGET, todayCount);
+      pDots.innerHTML = Array.from({ length: this.DAILY_TARGET }, (_, i) =>
+        `<span>${i < lit ? '🔥' : '⚪'}</span>`
+      ).join('');
+    }
+
+    const pStatus = document.getElementById('panelDailyStatus');
+    if (pStatus) {
+      pStatus.innerHTML = isHotToday
+        ? `Hôm nay: <strong class="text-emerald-600 dark:text-emerald-400">Đã giữ lửa (${todayCount} câu)</strong>`
+        : `Hôm nay: <strong>${todayCount}/${this.DAILY_TARGET}</strong> câu hỏi`;
+    }
+
+    const nextM = this.MILESTONES.find(m => currentStreak < m.days);
+    const pNext = document.getElementById('panelNextMilestone');
+    if (pNext) {
+      pNext.textContent = nextM ? `Mốc tiếp: ${nextM.days} ngày` : '🏆 Đạt đỉnh 1000d!';
+    }
+
+    const pBar = document.getElementById('panelDailyBar');
+    if (pBar) {
+      const pct = Math.min(100, Math.round((todayCount / this.DAILY_TARGET) * 100));
+      pBar.style.width = `${pct}%`;
+    }
+
+    const mGrid = document.getElementById('panelMilestonesGrid');
+    if (mGrid) {
+      const refStreak = Math.max(currentStreak, bestStreak);
+      mGrid.innerHTML = this.MILESTONES.map(m => {
+        const unlocked = refStreak >= m.days;
+        return `
+          <div class="milestone-chip ${unlocked ? 'unlocked' : ''} py-1.5 px-0.5 rounded-lg flex flex-col items-center justify-center leading-tight" title="${Renderer.escapeHtml(m.title)}">
+            <span class="text-xs">${unlocked ? m.icon : '🔒'}</span>
+            <span class="mt-0.5 font-semibold">${m.days}</span>
+          </div>`;
+      }).join('');
+    }
+
+    this.renderLeaderboardList();
+  },
+
+  renderDocsLeaderboardTab() {
+    const contributors = DocLibrary?.getContributorsLeaderboard ? DocLibrary.getContributorsLeaderboard() : [];
+    const myUid = DocLibrary?.anonUserId ? String(DocLibrary.anonUserId) : '';
+    const myNameLower = Memory.userName().trim().toLowerCase();
+    const myEntry = contributors.find(c => c.isMe);
+    const myApprovedCount = myEntry
+      ? myEntry.count
+      : (DocLibrary?.state?.remoteDocs || []).filter(d =>
+          (myUid && String(d.uploaderUid) === myUid) ||
+          (myNameLower && String(d.uploader || '').trim().toLowerCase() === myNameLower)
+        ).length;
+
+    const countEl = document.getElementById('contribMyApprovedCount');
+    const tierLabelEl = document.getElementById('contribMyTierLabel');
+    const tierIconEl = document.getElementById('contribTierIcon');
+
+    if (countEl) countEl.textContent = `${myApprovedCount} tài liệu`;
+
+    let tierTitle = 'Chia sẻ đề thi để lên hạng';
+    let tierIcon = '📚';
+    if (myApprovedCount >= 15) { tierTitle = '🏅 Đại sứ Kho đề HN Maths'; tierIcon = '🏅'; }
+    else if (myApprovedCount >= 6) { tierTitle = '🌟 Nhà sưu tầm xuất sắc'; tierIcon = '🌟'; }
+    else if (myApprovedCount >= 3) { tierTitle = '⚡ Người đóng góp tích cực'; tierIcon = '⚡'; }
+    else if (myApprovedCount >= 1) { tierTitle = '✅ Đã có tài liệu được duyệt'; tierIcon = '✅'; }
+
+    if (tierLabelEl) tierLabelEl.textContent = tierTitle;
+    if (tierIconEl) tierIconEl.textContent = tierIcon;
+
+    const listEl = document.getElementById('leaderboardList');
+    if (!listEl) return;
+
+    if (!contributors.length) {
+      listEl.innerHTML = `
+        <div class="text-center py-6 px-3 space-y-2">
+          <div class="text-2xl">📚</div>
+          <div class="text-xs font-semibold" style="color: var(--text-secondary);">Chưa có thành viên nào có tài liệu được duyệt</div>
+          <div class="text-[11px]" style="color: var(--text-muted);">Gửi tài liệu ngay — sau khi Admin duyệt, tên bạn sẽ xuất hiện tại đây!</div>
+          <button onclick="DocLibrary.openUploadModal()" class="mt-1 px-3.5 py-1.5 rounded-full text-xs font-semibold" style="background-color: var(--accent); color: #fff;">📤 Gửi tài liệu</button>
         </div>`;
       return;
     }
 
-    box.innerHTML = rows.slice(0, 30).map((row, idx) => {
-      const rank = idx + 1;
-      const rankBadge = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
-      const tier = this.getContributorTier(row.count);
+    const medals = ['🥇', '🥈', '🥉'];
+    listEl.innerHTML = contributors.map((row, idx) => {
+      const rankBadge = idx < 3 ? `<span class="text-sm">${medals[idx]}</span>` : `<span class="text-[11px] font-bold w-5 text-center" style="color: var(--text-muted);">#${idx + 1}</span>`;
+      const meStyle = row.isMe ? 'border-color: #3b82f6; background-color: rgba(59, 130, 246, 0.1);' : 'border-color: var(--border-subtle); background-color: var(--bg-surface);';
 
       return `
-        <div class="px-3 py-2 rounded-2xl border flex items-center justify-between gap-2 transition-colors" style="background-color: ${row.isMe ? 'var(--accent-soft)' : 'var(--bg-surface)'}; border-color: ${row.isMe ? 'var(--accent)' : 'var(--border-subtle)'};">
+        <div class="px-3 py-2 rounded-2xl border flex items-center justify-between gap-2 text-xs transition-all" style="${meStyle}">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="w-6 text-center text-xs font-bold shrink-0">${rankBadge}</span>
+            <div class="w-5 flex items-center justify-center shrink-0">${rankBadge}</div>
             <div class="min-w-0">
-              <div class="text-xs font-semibold truncate flex items-center gap-1">
+              <div class="font-semibold truncate flex items-center gap-1">
                 <span class="truncate">${Renderer.escapeHtml(row.name)}</span>
-                ${row.isMe ? '<span class="text-[10px] px-1.5 py-0.2 rounded-full bg-red-500/15 text-red-600 dark:text-red-300 shrink-0">Bạn</span>' : ''}
+                ${row.isMe ? `<span class="text-[9px] px-1.5 py-0.2 rounded-full bg-blue-500/20 text-blue-600 dark:text-blue-300 shrink-0">Bạn</span>` : ''}
               </div>
-              <div class="text-[10px] flex items-center gap-1 truncate" style="color: var(--text-muted);">
-                <span>${tier.icon} ${tier.label}</span>
-                ${row.subjectCount > 1 ? `<span>· ${row.subjectCount} môn</span>` : ''}
+              <div class="text-[10px] truncate" style="color: var(--text-muted);">
+                ${row.subjectCount > 0 ? `${row.subjectCount} môn học · ` : ''}Tài liệu đã duyệt
               </div>
             </div>
           </div>
-          <div class="px-2.5 py-1 rounded-full text-xs font-bold shrink-0 flex items-center gap-1 bg-blue-500/15 text-blue-600 dark:text-blue-300">
-            <span>📄</span>
-            <span>${row.count}</span>
+          <div class="text-right shrink-0">
+            <div class="font-bold text-blue-600 dark:text-blue-400 flex items-center justify-end gap-1">
+              <span>📄 ${row.count}</span>
+            </div>
+            <div class="text-[10px]" style="color: var(--text-muted);">đề/tài liệu</div>
           </div>
         </div>`;
     }).join('');
   },
 
   renderLeaderboardList() {
-    this.updateTabHeaderAndSummary();
-    if (this.activeTab === 'docs') {
-      this.renderDocsLeaderboardList();
+    const listEl = document.getElementById('leaderboardList');
+    if (!listEl) return;
+
+    const myId = this.getClientId();
+    const myRow = {
+      user_id: myId,
+      display_name: this.getDisplayName(),
+      effectiveStreak: this.state.currentStreak,
+      best_streak: this.state.bestStreak,
+      effectiveTodayCount: this.state.todayCount,
+      total_questions: this.state.totalQuestions,
+      isCompletedToday: this.state.todayCount >= this.DAILY_TARGET,
+      isSelf: true
+    };
+
+    const mergedMap = new Map();
+    for (const item of this.leaderboard) {
+      if (item.user_id === myId) continue;
+      mergedMap.set(item.user_id, { ...item, isSelf: false });
+    }
+    if (myRow.total_questions > 0 || myRow.effectiveStreak > 0 || myRow.best_streak > 0 || Memory.userName()) {
+      mergedMap.set(myId, myRow);
+    }
+
+    const rows = Array.from(mergedMap.values()).sort((a, b) =>
+      (b.effectiveStreak - a.effectiveStreak) ||
+      ((Number(b.best_streak) || 0) - (Number(a.best_streak) || 0)) ||
+      ((Number(b.total_questions) || 0) - (Number(a.total_questions) || 0))
+    );
+
+    if (!rows.length) {
+      listEl.innerHTML = `
+        <div class="text-center py-6 px-3 space-y-1.5">
+          <div class="text-2xl">🔥</div>
+          <div class="text-xs font-semibold" style="color: var(--text-secondary);">Chưa có ai thắp chuỗi lửa hôm nay</div>
+          <div class="text-[11px]" style="color: var(--text-muted);">Hỏi AI đủ ${this.DAILY_TARGET} câu để mở chuỗi đầu tiên nhé!</div>
+        </div>`;
       return;
     }
 
-    const box = document.getElementById('leaderboardList');
-    if (!box) return;
-
-    const myId = this.getClientId();
-    const today = this.getDateKey(0);
-    const yesterday = this.getDateKey(-1);
-
-    let rows = this.leaderboard.map(r => {
-      const valid = r.last_completed_date === today || r.last_completed_date === yesterday;
-      return {
-        ...r,
-        effective_streak: valid ? (Number(r.current_streak) || 0) : 0
-      };
-    });
-
-    const hasMe = rows.some(r => r.user_id === myId);
-    if (!hasMe) {
-      rows.push({
-        user_id: myId,
-        user_name: this.getDisplayName(),
-        effective_streak: this.state.currentStreak,
-        best_streak: this.state.bestStreak,
-        total_questions: this.state.totalQuestions
-      });
-    }
-
-    rows.sort((a, b) =>
-      (b.effective_streak - a.effective_streak) ||
-      ((b.total_questions || 0) - (a.total_questions || 0)) ||
-      ((b.best_streak || 0) - (a.best_streak || 0))
-    );
-
-    const activeError = this.uploadError || this.fetchError;
-    const errBanner = activeError
-      ? `<div class="mb-2 px-2.5 py-1.5 rounded-xl text-[11px] bg-red-500/10 text-red-600 dark:text-red-300 border border-red-500/30">⚠️ Đồng bộ Supabase: ${Renderer.escapeHtml(activeError)}</div>`
-      : '';
-
-    box.innerHTML = errBanner + rows.slice(0, 30).map((row, idx) => {
-      const rank = idx + 1;
-      const isMe = row.user_id === myId;
-      const rankBadge = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
-      const milestone = this.getHighestMilestone(Math.max(row.effective_streak, row.best_streak || 0));
-      const totalQ = Number(row.total_questions) || 0;
+    const medals = ['🥇', '🥈', '🥉'];
+    listEl.innerHTML = rows.map((row, idx) => {
+      const rankBadge = idx < 3 ? `<span class="text-sm">${medals[idx]}</span>` : `<span class="text-[11px] font-bold w-5 text-center" style="color: var(--text-muted);">#${idx + 1}</span>`;
+      const badge = this.getMilestoneBadge(row.effectiveStreak);
+      const meStyle = row.isSelf ? 'border-color: #f97316; background-color: rgba(249, 115, 22, 0.09);' : 'border-color: var(--border-subtle); background-color: var(--bg-surface);';
 
       return `
-        <div class="px-3 py-2 rounded-2xl border flex items-center justify-between gap-2 transition-colors" style="background-color: ${isMe ? 'var(--accent-soft)' : 'var(--bg-surface)'}; border-color: ${isMe ? 'var(--accent)' : 'var(--border-subtle)'};">
+        <div class="px-3 py-2 rounded-2xl border flex items-center justify-between gap-2 text-xs transition-all" style="${meStyle}">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="w-6 text-center text-xs font-bold shrink-0">${rankBadge}</span>
+            <div class="w-5 flex items-center justify-center shrink-0">${rankBadge}</div>
             <div class="min-w-0">
-              <div class="text-xs font-semibold truncate flex items-center gap-1">
-                <span class="truncate">${Renderer.escapeHtml(row.user_name || 'Học viên')}</span>
-                ${isMe ? '<span class="text-[10px] px-1.5 py-0.2 rounded-full bg-red-500/15 text-red-600 dark:text-red-300 shrink-0">Bạn</span>' : ''}
+              <div class="font-semibold truncate flex items-center gap-1">
+                <span class="truncate">${Renderer.escapeHtml(row.display_name || 'Học viên')}</span>
+                ${row.isSelf ? `<span class="text-[9px] px-1.5 py-0.2 rounded-full bg-orange-500/20 text-orange-600 dark:text-orange-300 shrink-0">Bạn</span>` : ''}
               </div>
-              <div class="text-[10px] flex items-center gap-1.5" style="color: var(--text-muted);">
-                <span>Kỷ lục: ${row.best_streak || 0}d</span>
-                ${milestone ? `<span>· ${milestone.icon} ${milestone.days}d</span>` : ''}
+              <div class="text-[10px] truncate" style="color: var(--text-muted);">
+                ${badge ? `${badge.icon} ${Renderer.escapeHtml(badge.title)} · ` : ''}Hôm nay ${Math.min(row.effectiveTodayCount, this.DAILY_TARGET)}/${this.DAILY_TARGET}
               </div>
             </div>
           </div>
-          <div class="flex flex-col items-end shrink-0">
-            <div class="px-2.5 py-0.5 rounded-full text-xs font-bold flex items-center gap-1 bg-orange-500/15 text-orange-600 dark:text-orange-300">
-              <span>🔥</span>
-              <span>${row.effective_streak}</span>
+          <div class="text-right shrink-0">
+            <div class="font-bold text-orange-600 dark:text-orange-400 flex items-center justify-end gap-1">
+              <span>${row.effectiveStreak > 0 ? '🔥' : '🕯️'}</span>
+              <span>${row.effectiveStreak}d</span>
             </div>
-            <div class="text-[10px] font-medium mt-0.5 pr-1" style="color: var(--text-muted);">
-              📝 ${totalQ} câu
-            </div>
+            <div class="text-[10px]" style="color: var(--text-muted);">Kỷ lục ${Number(row.best_streak) || 0}d</div>
           </div>
         </div>`;
     }).join('');
@@ -4645,904 +4683,756 @@ const StreakSystem = {
 };
 
 /* ============================================================
+   8.6. XUẤT ẢNH STORY 9:16 (1080 x 1920px) CHUẨN JPG CHO CHUỖI LỬA
+   ============================================================ */
+const StreakStoryExporter = {
+  async generateStreakStoryJpg(customData = null) {
+    const W = 1080;
+    const H = 1920;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const st = customData || (typeof StreakSystem !== 'undefined' ? StreakSystem.state : {});
+    const streakDays = Math.max(0, Number(st.currentStreak) || 0);
+    const bestStreak = Math.max(streakDays, Number(st.bestStreak) || 0);
+    const todayCount = Math.max(0, Number(st.todayCount) || 0);
+    const totalQuestions = Math.max(0, Number(st.totalQuestions) || 0);
+    const userName = (typeof Memory !== 'undefined' && Memory.userName())
+      || (typeof StreakSystem !== 'undefined' && StreakSystem.getDisplayName())
+      || 'Học viên HN Maths';
+
+    const bgGrad = ctx.createLinearGradient(0, 0, W * 0.25, H);
+    bgGrad.addColorStop(0, '#070d1b');
+    bgGrad.addColorStop(0.52, '#111b33');
+    bgGrad.addColorStop(1, '#1a1026');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    const glowTop = ctx.createRadialGradient(W * 0.5, 430, 30, W * 0.5, 430, 520);
+    glowTop.addColorStop(0, 'rgba(249, 115, 22, 0.34)');
+    glowTop.addColorStop(0.55, 'rgba(220, 38, 38, 0.14)');
+    glowTop.addColorStop(1, 'rgba(220, 38, 38, 0)');
+    ctx.fillStyle = glowTop;
+    ctx.fillRect(0, 0, W, H);
+
+    const glowBot = ctx.createRadialGradient(W * 0.8, 1520, 20, W * 0.8, 1520, 460);
+    glowBot.addColorStop(0, 'rgba(59, 130, 246, 0.18)');
+    glowBot.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = glowBot;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+    ctx.lineWidth = 2;
+    const step = 90;
+    for (let x = step; x < W; x += step) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
+      ctx.stroke();
+    }
+    for (let y = step; y < H; y += step) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+      ctx.stroke();
+    }
+
+    const starPositions = [
+      [140, 180, 3], [920, 210, 4], [210, 620, 2.5], [880, 690, 3.5],
+      [160, 1180, 3], [930, 1240, 2.5], [250, 1680, 3], [840, 1740, 3.5]
+    ];
+    for (const [sx, sy, sr] of starPositions) {
+      ctx.fillStyle = 'rgba(254, 240, 138, 0.55)';
+      ctx.beginPath();
+      ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    const fontSans = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+    ctx.lineWidth = 2;
+    this._roundRect(ctx, 290, 118, 500, 64, 32);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = `700 28px ${fontSans}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('🔥 HN MATHS AI · CHUỖI LỬA', W / 2, 151);
+
+    ctx.fillStyle = 'rgba(249, 115, 22, 0.16)';
+    ctx.beginPath();
+    ctx.arc(W / 2, 365, 132, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.font = `136px ${fontSans}`;
+    ctx.fillText('🔥', W / 2, 372);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `800 132px ${fontSans}`;
+    ctx.fillText(`${streakDays}`, W / 2, 575);
+
+    ctx.fillStyle = '#fdba74';
+    ctx.font = `700 42px ${fontSans}`;
+    ctx.fillText('NGÀY HỌC LIÊN TIẾP', W / 2, 672);
+
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = `600 36px ${fontSans}`;
+    ctx.fillText(`👤 ${userName}`, W / 2, 752);
+
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+    ctx.lineWidth = 2.5;
+    this._roundRect(ctx, 84, 825, W - 168, 430, 40);
+    ctx.fill();
+    ctx.stroke();
+
+    const cols = [
+      { label: 'KỶ LỤC CHUỖI', value: `${bestStreak} ngày`, accent: '#fbbf24' },
+      { label: 'HÔM NAY', value: `${todayCount}/3 câu`, accent: '#4ade80' },
+      { label: 'TỔNG CÂU HỎI', value: `${totalQuestions} câu`, accent: '#60a5fa' }
+    ];
+    const colW = (W - 168) / 3;
+    cols.forEach((c, idx) => {
+      const cx = 84 + colW * (idx + 0.5);
+      if (idx > 0) {
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+        ctx.beginPath();
+        ctx.moveTo(84 + colW * idx, 865);
+        ctx.lineTo(84 + colW * idx, 1030);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = `600 22px ${fontSans}`;
+      ctx.fillText(c.label, cx, 892);
+
+      ctx.fillStyle = c.accent;
+      ctx.font = `800 44px ${fontSans}`;
+      ctx.fillText(c.value, cx, 962);
+    });
+
+    const target = 3;
+    const ratio = Math.min(1, todayCount / target);
+    const barX = 136;
+    const barY = 1085;
+    const barW = W - 272;
+    const barH = 26;
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = `600 25px ${fontSans}`;
+    ctx.textAlign = 'left';
+    ctx.fillText(todayCount >= target ? '✅ Đã hoàn thành mục tiêu giữ lửa hôm nay!' : `Mục tiêu giữ lửa hôm nay (${todayCount}/${target} câu)`, barX, barY - 24);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#fdba74';
+    ctx.fillText(`${Math.round(ratio * 100)}%`, barX + barW, barY - 24);
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+    this._roundRect(ctx, barX, barY, barW, barH, 13);
+    ctx.fill();
+
+    if (ratio > 0) {
+      const barGrad = ctx.createLinearGradient(barX, 0, barX + barW, 0);
+      barGrad.addColorStop(0, '#f59e0b');
+      barGrad.addColorStop(1, '#ef4444');
+      ctx.fillStyle = barGrad;
+      this._roundRect(ctx, barX, barY, Math.max(barH, barW * ratio), barH, 13);
+      ctx.fill();
+    }
+
+    const milestones = (typeof StreakSystem !== 'undefined' && StreakSystem.MILESTONES)
+      ? StreakSystem.MILESTONES
+      : [
+          { days: 3, icon: '🔥' }, { days: 7, icon: '⚡' }, { days: 10, icon: '✨' },
+          { days: 30, icon: '🌟' }, { days: 100, icon: '💎' }, { days: 500, icon: '👑' }, { days: 1000, icon: '🏆' }
+        ];
+    const refStreak = Math.max(streakDays, bestStreak);
+    const chipGap = 14;
+    const chipW = Math.floor((barW - chipGap * (milestones.length - 1)) / milestones.length);
+    const chipY = 1142;
+
+    ctx.textAlign = 'center';
+    milestones.forEach((m, i) => {
+      const x0 = barX + i * (chipW + chipGap);
+      const unlocked = refStreak >= m.days;
+      ctx.fillStyle = unlocked ? 'rgba(249, 115, 22, 0.24)' : 'rgba(255, 255, 255, 0.05)';
+      ctx.strokeStyle = unlocked ? '#f97316' : 'rgba(148, 163, 184, 0.2)';
+      ctx.lineWidth = 2;
+      this._roundRect(ctx, x0, chipY, chipW, 78, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = `24px ${fontSans}`;
+      ctx.fillText(unlocked ? m.icon : '🔒', x0 + chipW / 2, chipY + 26);
+
+      ctx.fillStyle = unlocked ? '#ffffff' : '#94a3b8';
+      ctx.font = `700 20px ${fontSans}`;
+      ctx.fillText(`${m.days}d`, x0 + chipW / 2, chipY + 58);
+    });
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+    this._roundRect(ctx, 84, 1310, W - 168, 175, 32);
+    ctx.fill();
+
+    ctx.fillStyle = '#f1f5f9';
+    ctx.font = `600 30px ${fontSans}`;
+    ctx.fillText('“Mỗi ngày một chút bứt phá — vững kiến thức, chắc tương lai.”', W / 2, 1378);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = `500 24px ${fontSans}`;
+    ctx.fillText('Toán · Lý · Hóa · Sinh · Khoa học Xã hội', W / 2, 1432);
+
+    const todayStr = new Date().toLocaleDateString('vi-VN');
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = `700 28px ${fontSans}`;
+    ctx.fillText('hnmaths.id.vn', W / 2, 1745);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = `500 22px ${fontSans}`;
+    ctx.fillText(`Cập nhật ngày ${todayStr} · Story 9:16 (1080×1920)`, W / 2, 1790);
+
+    return canvas.toDataURL('image/jpeg', 0.92);
+  },
+
+  async exportStoryJpg(customData = null) {
+    try {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      const dataUrl = await this.generateStreakStoryJpg(customData);
+      const days = Math.max(0, Number((customData || StreakSystem?.state || {}).currentStreak) || 0);
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `hn-maths-chuoi-${days}-ngay-story.jpg`;
+      a.click();
+      if (typeof App !== 'undefined' && App.showToast) {
+        App.showToast('📸 Đã xuất ảnh Story 9:16 (1080×1920px) chuẩn JPG!');
+      }
+      return dataUrl;
+    } catch {
+      if (typeof App !== 'undefined' && App.showToast) {
+        App.showToast('⚠️ Không thể xuất ảnh Story lúc này, bạn thử lại nhé.');
+      }
+      return null;
+    }
+  },
+
+  _roundRect(ctx, x, y, w, h, r) {
+    const radius = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + w, y, x + w, y + h, radius);
+    ctx.arcTo(x + w, y + h, x, y + h, radius);
+    ctx.arcTo(x, y + h, x, y, radius);
+    ctx.arcTo(x, y, x + w, y, radius);
+    ctx.closePath();
+  }
+};
+
+/* ============================================================
+   8.6. XUẤT ẢNH STORY 9:16 (1080 x 1920px) CHUẨN JPG CHO CHUỖI LỬA
+   ============================================================ */
+const StreakStoryExporter = {
+  async generateStreakStoryJpg(customData = null) {
+    const W = 1080;
+    const H = 1920;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const st = customData || (typeof StreakSystem !== 'undefined' ? StreakSystem.state : {});
+    const streakDays = Math.max(0, Number(st.currentStreak) || 0);
+    const bestStreak = Math.max(streakDays, Number(st.bestStreak) || 0);
+    const todayCount = Math.max(0, Number(st.todayCount) || 0);
+    const totalQuestions = Math.max(0, Number(st.totalQuestions) || 0);
+    const userName = (typeof Memory !== 'undefined' && Memory.userName())
+      || (typeof StreakSystem !== 'undefined' && StreakSystem.getDisplayName())
+      || 'Học viên HN Maths';
+
+    const bgGrad = ctx.createLinearGradient(0, 0, W * 0.25, H);
+    bgGrad.addColorStop(0, '#070d1b');
+    bgGrad.addColorStop(0.52, '#111b33');
+    bgGrad.addColorStop(1, '#1a1026');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    const glowTop = ctx.createRadialGradient(W * 0.5, 430, 30, W * 0.5, 430, 520);
+    glowTop.addColorStop(0, 'rgba(249, 115, 22, 0.34)');
+    glowTop.addColorStop(0.55, 'rgba(220, 38, 38, 0.14)');
+    glowTop.addColorStop(1, 'rgba(220, 38, 38, 0)');
+    ctx.fillStyle = glowTop;
+    ctx.fillRect(0, 0, W, H);
+
+    const glowBot = ctx.createRadialGradient(W * 0.8, 1520, 20, W * 0.8, 1520, 460);
+    glowBot.addColorStop(0, 'rgba(59, 130, 246, 0.18)');
+    glowBot.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = glowBot;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+    ctx.lineWidth = 2;
+    const step = 90;
+    for (let x = step; x < W; x += step) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
+      ctx.stroke();
+    }
+    for (let y = step; y < H; y += step) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+      ctx.stroke();
+    }
+
+    const starPositions = [
+      [140, 180, 3], [920, 210, 4], [210, 620, 2.5], [880, 690, 3.5],
+      [160, 1180, 3], [930, 1240, 2.5], [250, 1680, 3], [840, 1740, 3.5]
+    ];
+    for (const [sx, sy, sr] of starPositions) {
+      ctx.fillStyle = 'rgba(254, 240, 138, 0.55)';
+      ctx.beginPath();
+      ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    const fontSans = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+    ctx.lineWidth = 2;
+    this._roundRect(ctx, 290, 118, 500, 64, 32);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = `700 28px ${fontSans}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('🔥 HN MATHS AI · CHUỖI LỬA', W / 2, 151);
+
+    ctx.fillStyle = 'rgba(249, 115, 22, 0.16)';
+    ctx.beginPath();
+    ctx.arc(W / 2, 365, 132, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.font = `136px ${fontSans}`;
+    ctx.fillText('🔥', W / 2, 372);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `800 132px ${fontSans}`;
+    ctx.fillText(`${streakDays}`, W / 2, 575);
+
+    ctx.fillStyle = '#fdba74';
+    ctx.font = `700 42px ${fontSans}`;
+    ctx.fillText('NGÀY HỌC LIÊN TIẾP', W / 2, 672);
+
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = `600 36px ${fontSans}`;
+    ctx.fillText(`👤 ${userName}`, W / 2, 752);
+
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+    ctx.lineWidth = 2.5;
+    this._roundRect(ctx, 84, 825, W - 168, 430, 40);
+    ctx.fill();
+    ctx.stroke();
+
+    const cols = [
+      { label: 'KỶ LỤC CHUỖI', value: `${bestStreak} ngày`, accent: '#fbbf24' },
+      { label: 'HÔM NAY', value: `${todayCount}/3 câu`, accent: '#4ade80' },
+      { label: 'TỔNG CÂU HỎI', value: `${totalQuestions} câu`, accent: '#60a5fa' }
+    ];
+    const colW = (W - 168) / 3;
+    cols.forEach((c, idx) => {
+      const cx = 84 + colW * (idx + 0.5);
+      if (idx > 0) {
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+        ctx.beginPath();
+        ctx.moveTo(84 + colW * idx, 865);
+        ctx.lineTo(84 + colW * idx, 1030);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = `600 22px ${fontSans}`;
+      ctx.fillText(c.label, cx, 892);
+
+      ctx.fillStyle = c.accent;
+      ctx.font = `800 44px ${fontSans}`;
+      ctx.fillText(c.value, cx, 962);
+    });
+
+    const target = 3;
+    const ratio = Math.min(1, todayCount / target);
+    const barX = 136;
+    const barY = 1085;
+    const barW = W - 272;
+    const barH = 26;
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = `600 25px ${fontSans}`;
+    ctx.textAlign = 'left';
+    ctx.fillText(todayCount >= target ? '✅ Đã hoàn thành mục tiêu giữ lửa hôm nay!' : `Mục tiêu giữ lửa hôm nay (${todayCount}/${target} câu)`, barX, barY - 24);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#fdba74';
+    ctx.fillText(`${Math.round(ratio * 100)}%`, barX + barW, barY - 24);
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+    this._roundRect(ctx, barX, barY, barW, barH, 13);
+    ctx.fill();
+
+    if (ratio > 0) {
+      const barGrad = ctx.createLinearGradient(barX, 0, barX + barW, 0);
+      barGrad.addColorStop(0, '#f59e0b');
+      barGrad.addColorStop(1, '#ef4444');
+      ctx.fillStyle = barGrad;
+      this._roundRect(ctx, barX, barY, Math.max(barH, barW * ratio), barH, 13);
+      ctx.fill();
+    }
+
+    const milestones = (typeof StreakSystem !== 'undefined' && StreakSystem.MILESTONES)
+      ? StreakSystem.MILESTONES
+      : [
+          { days: 3, icon: '🔥' }, { days: 7, icon: '⚡' }, { days: 10, icon: '✨' },
+          { days: 30, icon: '🌟' }, { days: 100, icon: '💎' }, { days: 500, icon: '👑' }, { days: 1000, icon: '🏆' }
+        ];
+    const refStreak = Math.max(streakDays, bestStreak);
+    const chipGap = 14;
+    const chipW = Math.floor((barW - chipGap * (milestones.length - 1)) / milestones.length);
+    const chipY = 1142;
+
+    ctx.textAlign = 'center';
+    milestones.forEach((m, i) => {
+      const x0 = barX + i * (chipW + chipGap);
+      const unlocked = refStreak >= m.days;
+      ctx.fillStyle = unlocked ? 'rgba(249, 115, 22, 0.24)' : 'rgba(255, 255, 255, 0.05)';
+      ctx.strokeStyle = unlocked ? '#f97316' : 'rgba(148, 163, 184, 0.2)';
+      ctx.lineWidth = 2;
+      this._roundRect(ctx, x0, chipY, chipW, 78, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = `24px ${fontSans}`;
+      ctx.fillText(unlocked ? m.icon : '🔒', x0 + chipW / 2, chipY + 26);
+
+      ctx.fillStyle = unlocked ? '#ffffff' : '#94a3b8';
+      ctx.font = `700 20px ${fontSans}`;
+      ctx.fillText(`${m.days}d`, x0 + chipW / 2, chipY + 58);
+    });
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+    this._roundRect(ctx, 84, 1310, W - 168, 175, 32);
+    ctx.fill();
+
+    ctx.fillStyle = '#f1f5f9';
+    ctx.font = `600 30px ${fontSans}`;
+    ctx.fillText('“Mỗi ngày một chút bứt phá — vững kiến thức, chắc tương lai.”', W / 2, 1378);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = `500 24px ${fontSans}`;
+    ctx.fillText('Toán · Lý · Hóa · Sinh · Khoa học Xã hội', W / 2, 1432);
+
+    const todayStr = new Date().toLocaleDateString('vi-VN');
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = `700 28px ${fontSans}`;
+    ctx.fillText('hnmaths.id.vn', W / 2, 1745);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = `500 22px ${fontSans}`;
+    ctx.fillText(`Cập nhật ngày ${todayStr} · Story 9:16 (1080×1920)`, W / 2, 1790);
+
+    return canvas.toDataURL('image/jpeg', 0.92);
+  },
+
+  async exportStoryJpg(customData = null) {
+    try {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      const dataUrl = await this.generateStreakStoryJpg(customData);
+      const days = Math.max(0, Number((customData || StreakSystem?.state || {}).currentStreak) || 0);
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `hn-maths-chuoi-${days}-ngay-story.jpg`;
+      a.click();
+      if (typeof App !== 'undefined' && App.showToast) {
+        App.showToast('📸 Đã xuất ảnh Story 9:16 (1080×1920px) chuẩn JPG!');
+      }
+      return dataUrl;
+    } catch {
+      if (typeof App !== 'undefined' && App.showToast) {
+        App.showToast('⚠️ Không thể xuất ảnh Story lúc này, bạn thử lại nhé.');
+      }
+      return null;
+    }
+  },
+
+  _roundRect(ctx, x, y, w, h, r) {
+    const radius = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + w, y, x + w, y + h, radius);
+    ctx.arcTo(x + w, y + h, x, y + h, radius);
+    ctx.arcTo(x, y + h, x, y, radius);
+    ctx.arcTo(x, y, x + w, y, radius);
+    ctx.closePath();
+  }
+};
+
+/* ============================================================
    9. MAIN APPLICATION CONTROLLER
    ============================================================ */
 const App = {
-  streamRenderPending: false,
-
-  async init() {
+  init() {
     this.initTheme();
-    SnowEffect.init();
-    await Storage.loadChats();
-    await DocLibrary.init();
-    await Memory.fetchGlobalKnowledge(false);
-    await StreakSystem.init();
-    this.setupDragAndDrop();
-    this.setupPasteHandler();
-    this.renderSidebarHistory();
-    this.renderCurrentChat();
-    this.updateMascotSlots();
-    this.setMode('auto');
-    this.updateUserUI();
-    UserHabits.updateBadge();
-    if (!Memory.hasAskedName()) setTimeout(() => this.openNameModal(), 450);
+    this.initMascot();
+    this.renderContactMenu();
+    this.bindGlobalEvents();
+    this.setMode('auto', false);
+
+    Promise.all([Storage.loadChats(), Memory.fetchGlobalKnowledge(false)]).then(async () => {
+      if (typeof UserHabits !== 'undefined') UserHabits.updateBadge();
+      this.updateUserUI();
+      this.renderSidebarHistory();
+      if (State.activeChatId) {
+        this.openChat(State.activeChatId);
+      } else {
+        this.showWelcomeScreen();
+      }
+      if (!Memory.hasAskedName()) {
+        setTimeout(() => this.openNameModal(), 500);
+      }
+      if (typeof DocLibrary !== 'undefined') {
+        await DocLibrary.init();
+      }
+      if (typeof StreakSystem !== 'undefined') {
+        await StreakSystem.init();
+      }
+    });
+  },
+
+  initMascot() {
+    const slots = document.querySelectorAll('.mascot-slot');
+    slots.forEach(slot => {
+      slot.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = Config.MASCOT_URL;
+      img.alt = 'Nhân vật HN Maths';
+      img.className = 'mascot-photo';
+      img.decoding = 'async';
+      img.onerror = () => {
+        if (img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = '1';
+        img.src = Config.MASCOT_FALLBACK_SVG;
+      };
+      slot.appendChild(img);
+    });
+  },
+
+  greetFromMascot(el) {
+    const greetings = [
+      'Merry Christmas! Hôm nay mình cùng chinh phục bài tập nhé 🎄✨',
+      'Xin chào! Mình là HN Maths — cần giải Toán, Lý, Hóa, Sinh hay tóm tắt môn Xã hội cứ nhắn mình nha!',
+      'Chúc bạn học thật mượt, làm bài chuẩn xác và giữ chuỗi lửa rực rỡ 🔥📚',
+      'Bạn có thể dán ảnh đề bài bằng Ctrl+V hoặc bấm biểu tượng camera/cắt ảnh để quét từng câu!'
+    ];
+    const bubble = document.getElementById('mascotGreetingBubble');
+    const textEl = document.getElementById('mascotGreetingText');
+    if (!bubble || !textEl) return;
+
+    const name = Memory.userName();
+    let msg = greetings[State.greetIndex % greetings.length];
+    if (name && State.greetIndex % 2 === 0) {
+      msg = `Chào ${name}! 🎄 Sẵn sàng cùng HN Maths giải bài chưa nào?`;
+    }
+    State.greetIndex++;
+
+    textEl.textContent = msg;
+    bubble.classList.remove('bubble-hidden');
+    bubble.classList.add('bubble-visible');
+
+    if (el) {
+      el.classList.remove('mascot-greeting-active');
+      void el.offsetWidth;
+      el.classList.add('mascot-greeting-active');
+    }
+
+    clearTimeout(State.greetTimer);
+    State.greetTimer = setTimeout(() => {
+      bubble.classList.remove('bubble-visible');
+      bubble.classList.add('bubble-hidden');
+    }, 4200);
+  },
+
+  renderContactMenu() {
+    const menu = document.getElementById('contactMenu');
+    if (!menu) return;
+    menu.innerHTML = Config.ADMINS.map(a =>
+      `<a href="${a.zalo}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap hover:bg-black/5 dark:hover:bg-white/10 transition-colors flex items-center gap-1.5"><span>💬</span><span>${this.escapeAttr(a.name)}</span></a>`
+    ).join('');
+  },
+
+  toggleContactMenu() {
+    document.getElementById('contactMenu')?.classList.toggle('hidden');
+    document.getElementById('contactMenu')?.classList.toggle('flex');
   },
 
   initTheme() {
     const saved = localStorage.getItem(Config.STORAGE_KEYS.THEME);
-    const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     this.applyTheme(saved ? saved === 'dark' : prefersDark);
   },
+
   toggleTheme() {
-    const isDark = !document.documentElement.classList.contains('dark');
-    this.applyTheme(isDark);
-    localStorage.setItem(Config.STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+    this.applyTheme(!document.documentElement.classList.contains('dark'));
   },
+
   applyTheme(isDark) {
     document.documentElement.classList.toggle('dark', isDark);
-    const icon = isDark ? '☀️' : '🌙';
-    document.getElementById('themeIcon').textContent = icon;
-    document.getElementById('headerThemeIcon').textContent = icon;
+    localStorage.setItem(Config.STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+    document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+    document.getElementById('headerThemeIcon').textContent = isDark ? '☀️' : '🌙';
     document.getElementById('themeLabel').textContent = isDark ? 'Giao diện Sáng' : 'Giao diện Tối';
     document.getElementById('themeBadge').textContent = isDark ? 'Tối' : 'Sáng';
   },
 
-  getMascotHtml() {
-    return `<img src="${Config.MASCOT_URL}" onerror="this.onerror=null;this.src='${Config.MASCOT_FALLBACK_SVG}'" alt="HN Maths AI" class="mascot-photo" loading="eager" decoding="async" />`;
-  },
-  updateMascotSlots() {
-    document.querySelectorAll('.mascot-slot').forEach(el => { el.innerHTML = this.getMascotHtml(); });
-  },
-  greetFromMascot(triggerEl) {
-    if (triggerEl) {
-      triggerEl.classList.remove('mascot-greeting-active');
-      void triggerEl.offsetWidth;
-      triggerEl.classList.add('mascot-greeting-active');
-      setTimeout(() => triggerEl.classList.remove('mascot-greeting-active'), 700);
-    }
-
-    const userName = Memory.userName();
-    const who = userName ? ` ${userName}` : ' bạn';
-    const greetings = [
-      `Xin chào${who}! Mình là HN Maths — hôm nay mình cùng giải Toán · Lý · Hóa · Sinh nhé! 👋✨`,
-      `Chào${who}! Có bài nào khó cứ chụp ảnh, khoanh vùng câu hỏi rồi gửi cho mình nha! ✂️📸`,
-      `Hé lô${who}! Sẵn sàng phân tích siêu tốc và vẽ đồ thị tương tác cùng bạn rồi đây! 🚀📈`
-    ];
-    const msg = greetings[State.greetIndex % greetings.length];
-    State.greetIndex++;
-
-    const welcomeVisible = !document.getElementById('welcomeScreen')?.classList.contains('hidden');
-    const bubble = document.getElementById('mascotGreetingBubble');
-    const textEl = document.getElementById('mascotGreetingText');
-
-    if (welcomeVisible && bubble && textEl) {
-      textEl.textContent = msg;
-      bubble.classList.remove('bubble-hidden');
-      bubble.classList.add('bubble-visible');
-      clearTimeout(State.greetTimer);
-      State.greetTimer = setTimeout(() => {
-        bubble.classList.remove('bubble-visible');
-        bubble.classList.add('bubble-hidden');
-      }, 4200);
-    } else {
-      this.showToast(msg);
-    }
-  },
-
-  insertSymbol(snippet, cursorOffset) {
-    const input = document.getElementById('promptInput');
-    if (!input) return;
-    const start = input.selectionStart ?? input.value.length;
-    const end = input.selectionEnd ?? input.value.length;
-    const before = input.value.slice(0, start);
-    const after = input.value.slice(end);
-    input.value = before + snippet + after;
-    const nextPos = start + (typeof cursorOffset === 'number' ? cursorOffset : snippet.length);
-    input.focus();
-    input.setSelectionRange(nextPos, nextPos);
-    this.autoResizeTextarea(input);
-  },
-
-  setMode(mode) {
-    State.currentMode = mode;
-    const isDropdownMode = ['auto', 'fast', 'direct'].includes(mode);
-    document.getElementById('solveDropdownBtn')?.classList.toggle('active', isDropdownMode);
-    if (isDropdownMode) {
-      const dropdownMeta = {
-        auto: { icon: '🤖', label: 'Tự động' },
-        fast: { icon: '⚡', label: 'Giải nhanh' },
-        direct: { icon: '🧠', label: 'Suy nghĩ sâu' }
-      };
-      const meta = dropdownMeta[mode];
-      if (meta) {
-        const iconEl = document.getElementById('solveCurrentIcon');
-        const labelEl = document.getElementById('solveCurrentLabel');
-        if (iconEl) iconEl.textContent = meta.icon;
-        if (labelEl) labelEl.textContent = meta.label;
-      }
-      ['auto', 'fast', 'deep', 'direct'].forEach(m => {
-        document.getElementById('tick-' + m)?.classList.toggle('hidden', m !== mode);
-      });
-    }
-    ['mcq', 'hint', 'draw', 'social'].forEach(m => {
-      document.getElementById(`mode-${m}`)?.classList.toggle('active', m === mode);
-    });
-    document.getElementById('activeModeBadge').textContent = Config.MODE_META[mode].label;
-    document.getElementById('promptInput').placeholder = Config.MODE_META[mode].placeholder;
-  },
-  triggerQuickMcqCamera() {
-    this.setMode('mcq');
-    document.getElementById('mathImageInput').click();
-  },
-  useSamplePrompt(mode, text) {
-    this.setMode(mode);
-    const input = document.getElementById('promptInput');
-    input.value = text;
-    this.autoResizeTextarea(input);
-    this.sendMessage();
-  },
-
-  setupDragAndDrop() {
-    const dz = document.getElementById('dropZone');
-    ['dragenter', 'dragover'].forEach(evt => dz.addEventListener(evt, e => { e.preventDefault(); dz.classList.add('drop-active'); }));
-    ['dragleave', 'drop'].forEach(evt => dz.addEventListener(evt, e => { e.preventDefault(); dz.classList.remove('drop-active'); }));
-    dz.addEventListener('drop', async e => {
+  bindGlobalEvents() {
+    const dropZone = document.getElementById('dropZone');
+    ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
+      e.preventDefault();
+      e.stopPropagation();
+      dropZone.classList.add('drop-active');
+    }));
+    ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => {
+      e.preventDefault();
+      e.stopPropagation();
+      dropZone.classList.remove('drop-active');
+    }));
+    dropZone.addEventListener('drop', e => {
       const files = Array.from(e.dataTransfer?.files || []);
-      for (const file of files) {
-        if (file.type.startsWith('image/')) await this.addMathImageFile(file);
-        else await this.addChatDocFile(file);
-      }
+      const imgs = files.filter(f => f.type.startsWith('image/'));
+      const docs = files.filter(f => !f.type.startsWith('image/'));
+      if (imgs.length) this.addPendingImages(imgs);
+      if (docs.length) this.addPendingFiles(docs);
     });
-  },
-  setupPasteHandler() {
-    window.addEventListener('paste', async e => {
-      let pastedCount = 0;
-      for (const item of (e.clipboardData?.items || [])) {
+
+    document.addEventListener('paste', e => {
+      const items = Array.from(e.clipboardData?.items || []);
+      const imgFiles = [];
+      for (const item of items) {
         if (item.type.startsWith('image/')) {
           const file = item.getAsFile();
-          if (file) {
-            await this.addMathImageFile(file);
-            pastedCount++;
-          }
+          if (file) imgFiles.push(file);
         }
       }
-      if (pastedCount > 0) {
-        this.showToast(`Đã dán ${pastedCount} ảnh từ khay nhớ tạm!`);
+      if (imgFiles.length) {
+        this.addPendingImages(imgFiles);
+        this.showToast(`📋 Đã dán ${imgFiles.length} ảnh vào khung nhập!`);
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        this.closeSvgModal();
+        this.closeKnowledgeModal();
+        if (typeof UserHabits !== 'undefined') UserHabits.closeModal();
+        if (typeof DocLibrary !== 'undefined') {
+          DocLibrary.closePreviewModal();
+          DocLibrary.closeUploadModal();
+          DocLibrary.closeLibrary();
+        }
+        if (typeof CropperModal !== 'undefined') CropperModal.close();
       }
     });
   },
-  async handleImageFileSelect(event, fromCamera = false) {
-    const files = Array.from(event.target.files || []);
-    if (files.length) {
-      if (fromCamera && State.currentMode === 'auto') this.setMode('mcq');
-      for (const file of files) {
-        await this.addMathImageFile(file);
-      }
-    }
-    event.target.value = '';
-  },
-  async handleDocFileSelect(event) {
-    const files = Array.from(event.target.files || []);
-    for (const file of files) {
-      await this.addChatDocFile(file);
-    }
-    event.target.value = '';
-  },
-  async addMathImageFile(file) {
-    if (State.pendingImages.length >= 10) {
-      this.showToast('Tối đa 10 ảnh mỗi lượt gửi nhé!');
-      return;
-    }
-    try {
-      const filterMode = document.getElementById('cvFilterSelect')?.value || 'smart_ocr';
-      const result = await ImagePipeline.process(file, filterMode, null);
-      State.pendingImages.push({
-        ...result,
-        id: 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)
-      });
-      this.renderAttachmentPreview();
-    } catch (err) {
-      this.showToast(err.message || 'Lỗi xử lý ảnh.');
-    }
-  },
-  async replacePendingImage(imageId, file, cropRect = null) {
-    const idx = State.pendingImages.findIndex(img => img.id === imageId);
-    if (idx === -1) return;
-    try {
-      const filterMode = document.getElementById('cvFilterSelect')?.value || 'smart_ocr';
-      const result = await ImagePipeline.process(file, filterMode, cropRect);
-      State.pendingImages[idx] = { ...result, id: imageId };
-      this.renderAttachmentPreview();
-    } catch (err) {
-      this.showToast(err.message || 'Lỗi xử lý ảnh.');
-    }
-  },
-  async reprocessAllPendingImages() {
-    const filterMode = document.getElementById('cvFilterSelect')?.value || 'smart_ocr';
-    for (let i = 0; i < State.pendingImages.length; i++) {
-      const item = State.pendingImages[i];
-      if (!item.file) continue;
-      try {
-        const result = await ImagePipeline.process(item.file, filterMode, null);
-        State.pendingImages[i] = { ...result, id: item.id };
-      } catch {}
-    }
-    this.renderAttachmentPreview();
-  },
-  async addChatDocFile(file) {
-    if (State.pendingFiles.length >= 5) {
-      this.showToast('Tối đa 5 file tài liệu mỗi lượt gửi nhé!');
-      return;
-    }
-    try {
-      this.showToast(`⏳ Đang đọc nội dung "${file.name}"...`);
-      const extracted = await FileExtractor.extract(file);
-      State.pendingFiles.push(extracted);
-      this.renderAttachmentPreview();
-      this.showToast(`📎 Đã đính kèm "${file.name}"`);
-    } catch (err) {
-      this.showToast(err.message || 'Không thể đọc file này.');
-    }
-  },
-  removePendingImage(id) {
-    State.pendingImages = State.pendingImages.filter(img => img.id !== id);
-    this.renderAttachmentPreview();
-  },
-  removePendingFile(id) {
-    State.pendingFiles = State.pendingFiles.filter(f => f.id !== id);
-    this.renderAttachmentPreview();
-  },
-  clearAllAttachments() {
-    State.pendingImages = [];
-    State.pendingFiles = [];
-    this.renderAttachmentPreview();
-  },
-  renderAttachmentPreview() {
-    const bar = document.getElementById('attachmentPreviewBar');
-    const list = document.getElementById('attachmentItemsList');
-    const summary = document.getElementById('attachmentSummaryText');
-    const filterSel = document.getElementById('cvFilterSelect');
-    const imgCount = State.pendingImages.length;
-    const fileCount = State.pendingFiles.length;
 
-    if (!imgCount && !fileCount) {
-      bar.classList.add('hidden');
-      list.innerHTML = '';
-      return;
-    }
-
-    bar.classList.remove('hidden');
-    if (filterSel) filterSel.classList.toggle('hidden', imgCount === 0);
-
-    const parts = [];
-    if (imgCount) parts.push(`${imgCount} ảnh`);
-    if (fileCount) parts.push(`${fileCount} file tài liệu`);
-    summary.textContent = `📎 Đã đính kèm: ${parts.join(' · ')}`;
-
-    const imgHtml = State.pendingImages.map((img, i) => `
-      <div class="relative group shrink-0">
-        <img src="${img.dataUrl}" alt="Ảnh ${i + 1}" class="h-16 w-16 object-cover rounded-xl border shadow-sm" style="border-color: var(--border-subtle);" />
-        <button type="button" onclick="App.removePendingImage('${img.id}')" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-red-500 text-white text-[11px] flex items-center justify-center shadow hover:bg-red-600" title="Xóa ảnh">✕</button>
-        <button type="button" onclick="CropperModal.open('${img.id}')" class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-md bg-black/70 text-white text-[10px] hover:bg-black" title="Cắt vùng ảnh này">✂️</button>
-      </div>
-    `).join('');
-
-    const fileHtml = State.pendingFiles.map(f => `
-      <div class="flex items-center gap-2 px-3 py-2 rounded-xl border text-xs max-w-[220px]" style="background-color: var(--bg-card); border-color: var(--border-subtle);">
-        <span class="text-base shrink-0">📄</span>
-        <div class="min-w-0 flex-1">
-          <div class="font-medium truncate" title="${Renderer.escapeHtml(f.name)}">${Renderer.escapeHtml(f.name)}</div>
-          <div class="text-[10px]" style="color: var(--text-muted);">${Renderer.escapeHtml(f.ext)} · ${Renderer.escapeHtml(f.sizeText)}</div>
-        </div>
-        <button type="button" onclick="App.removePendingFile('${f.id}')" class="p-0.5 rounded-full hover:bg-red-500/15 text-red-500 shrink-0" title="Xóa file">✕</button>
-      </div>
-    `).join('');
-
-    list.innerHTML = imgHtml + fileHtml;
+  toggleSidebar(show) {
+    const sb = document.getElementById('sidebar');
+    const bd = document.getElementById('sidebarBackdrop');
+    const open = typeof show === 'boolean' ? show : sb.classList.contains('-translate-x-full');
+    sb.classList.toggle('-translate-x-full', !open);
+    bd.classList.toggle('hidden', !open);
   },
 
-  createNewChat() {
-    if (State.isGenerating) this.stopGeneration();
-    State.activeChatId = null;
-    this.clearAllAttachments();
-    this.renderSidebarHistory();
-    this.renderCurrentChat();
-    this.toggleSidebar(false);
-    document.getElementById('promptInput').focus();
-  },
-  selectChat(id) {
-    if (State.isGenerating) this.stopGeneration();
-    State.activeChatId = id;
-    Storage.saveChats();
-    this.renderSidebarHistory();
-    this.renderCurrentChat();
-    this.toggleSidebar(false);
-  },
-  deleteChat(event, id) {
-    event.stopPropagation();
-    State.chats = State.chats.filter(c => c.id !== id);
-    if (State.activeChatId === id) State.activeChatId = State.chats[0]?.id || null;
-    Storage.saveChats();
-    this.renderSidebarHistory();
-    this.renderCurrentChat();
-    this.showToast('Đã xóa cuộc trò chuyện.');
-  },
-  santaProgress: 0,
-  santaLabel: 'Ông già Noel đang nhận đề & xuất phát...',
-  santaTimer: null,
-  santaStartTime: 0,
-
-  getSantaTrackerHtml() {
-    const pct = Math.max(0, Math.min(100, Math.round(this.santaProgress)));
-    const leftPct = (pct * 0.82).toFixed(1);
-    const labelSafe = Renderer.escapeHtml(this.santaLabel || 'Ông già Noel đang giải bài...');
-    return `
-      <div id="santaLoadingBar" class="mb-2.5 rounded-2xl p-2.5 backdrop-blur-md santa-loading-wrap">
-        <div class="flex items-center justify-between gap-2 mb-1.5 px-1">
-          <div class="flex items-center gap-1.5 min-w-0">
-            <span class="text-sm shrink-0">🎅</span>
-            <span id="santaLoadingText" class="text-xs font-semibold truncate" style="color: var(--text-primary);">${labelSafe}</span>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <span id="santaProgressPercent" class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-300">${pct}%</span>
-            <button type="button" onclick="App.stopGeneration()" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border hover:opacity-85 transition-opacity" style="background-color: var(--bg-card); border-color: var(--border-subtle); color: var(--accent);">⏹ Dừng</button>
-          </div>
-        </div>
-        <div class="santa-track" aria-label="Tiến độ giải bài">
-          <div class="santa-track-stars"></div>
-          <div id="santaTrackFill" class="santa-track-progress" style="width: ${pct}%;"></div>
-          <div id="santaSleighRunner" class="santa-sleigh-runner" style="left: ${leftPct}%;">
-            <svg class="santa-sleigh-svg" viewBox="0 0 165 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="8" cy="20" r="1.5" fill="#fde047" opacity="0.85"/>
-              <circle cx="16" cy="14" r="1.2" fill="#fef08a" opacity="0.7"/>
-              <circle cx="22" cy="23" r="1.4" fill="#fbbf24" opacity="0.8"/>
-              <path d="M26 30 H76 Q83 30 85 24" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/>
-              <line x1="36" y1="25" x2="34" y2="30" stroke="#facc15" stroke-width="1.8"/>
-              <line x1="65" y1="25" x2="67" y2="30" stroke="#facc15" stroke-width="1.8"/>
-              <rect x="30" y="12" width="11" height="10" rx="1.5" fill="#22c55e"/>
-              <rect x="34.5" y="12" width="2" height="10" fill="#fde047"/>
-              <rect x="30" y="16" width="11" height="2" fill="#fde047"/>
-              <rect x="42" y="10" width="10" height="12" rx="1.5" fill="#3b82f6"/>
-              <rect x="46" y="10" width="2" height="12" fill="#ffffff"/>
-              <rect x="37" y="6" width="8" height="7" rx="1.2" fill="#f59e0b"/>
-              <rect x="40.2" y="6" width="1.6" height="7" fill="#dc2626"/>
-              <circle cx="62" cy="12" r="4.2" fill="#fde6d2"/>
-              <path d="M58 13 Q62 18 66 13 Z" fill="#ffffff"/>
-              <path d="M57.5 10 Q62 3 67 10 Z" fill="#dc2626"/>
-              <circle cx="57" cy="8.5" r="1.6" fill="#ffffff"/>
-              <rect x="57.5" y="9.2" width="9" height="1.8" rx="0.9" fill="#ffffff"/>
-              <path d="M55 23 C55 16, 69 16, 69 23 Z" fill="#dc2626"/>
-              <path d="M26 19 C28 26, 35 27, 72 27 C76 27, 79 23, 80 18 L69 20 C67 23, 56 23, 53 20 L26 19 Z" fill="#dc2626" stroke="#facc15" stroke-width="1.2"/>
-              <path d="M77 20 Q96 22 115 17" stroke="#fde047" stroke-width="1.1" stroke-dasharray="2 1"/>
-              <g transform="translate(96, 10)">
-                <ellipse cx="12" cy="12" rx="8" ry="4.2" fill="#92400e"/>
-                <path d="M17 10 L21 5 L25 6 L23 10 Z" fill="#b45309"/>
-                <path d="M21 5 L20 1 M21 3 L23 2" stroke="#fde68a" stroke-width="1.1" stroke-linecap="round"/>
-                <line x1="7" y1="15" x2="4" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="11" y1="15" x2="10" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="15" y1="15" x2="17" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="18" y1="15" x2="21" y2="20" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
-                <circle cx="25.2" cy="6.6" r="1.2" fill="#1e293b"/>
-              </g>
-              <g transform="translate(126, 9)">
-                <ellipse cx="12" cy="12" rx="8.2" ry="4.4" fill="#a16207"/>
-                <path d="M17 10 L22 4.5 L26.5 6 L23.5 10.5 Z" fill="#b45309"/>
-                <path d="M22 4.5 L21 0.5 M22 2.5 L24.5 1.5" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/>
-                <line x1="7" y1="15" x2="4" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="11" y1="15" x2="10" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="16" y1="15" x2="18" y2="21" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="19" y1="14.5" x2="23" y2="19.5" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
-                <circle cx="26.8" cy="6.4" r="1.9" fill="#ef4444"/>
-                <circle cx="26.8" cy="6.4" r="3.4" fill="#ef4444" opacity="0.35"/>
-              </g>
-            </svg>
-          </div>
-        </div>
-      </div>`;
-  },
-
-  updateSantaProgress(pct, label = null) {
-    const clamped = Math.max(0, Math.min(100, Math.round(pct)));
-    this.santaProgress = clamped;
-    if (label) this.santaLabel = label;
-
-    const runner = document.getElementById('santaSleighRunner');
-    const fill = document.getElementById('santaTrackFill');
-    const pctEl = document.getElementById('santaProgressPercent');
-    const txtEl = document.getElementById('santaLoadingText');
-
-    if (runner) runner.style.left = `${(clamped * 0.82).toFixed(1)}%`;
-    if (fill) fill.style.width = `${clamped}%`;
-    if (pctEl) pctEl.textContent = `${clamped}%`;
-    if (label && txtEl) txtEl.textContent = label;
-  },
-
-  setGeneratingUI(active, statusLabel = null) {
-    State.isGenerating = active;
-    document.getElementById('sendIcon').classList.toggle('hidden', active);
-    document.getElementById('stopIcon').classList.toggle('hidden', !active);
-    document.getElementById('sendBtn').title = active ? 'Dừng tạo câu trả lời' : 'Gửi bài';
-
-    clearInterval(this.santaTimer);
-
-    if (active) {
-      this.santaStartTime = performance.now();
-      this.santaProgress = 5;
-      this.santaLabel = statusLabel || 'Ông già Noel đang nhận đề & xuất phát...';
-      this.santaTimer = setInterval(() => {
-        if (!State.isGenerating) return;
-        const elapsedSec = (performance.now() - this.santaStartTime) / 1000;
-        const timeTarget = Math.min(99, Math.round(5 + 94 * (1 - Math.exp(-elapsedSec / 2.2))));
-        if (timeTarget > this.santaProgress) {
-          const dynamicLabel = timeTarget < 45
-            ? 'Ông già Noel đang phân tích đề bài...'
-            : timeTarget < 85
-              ? `Ông già Noel đang tăng tốc giải bài (${timeTarget}%)... 🎁`
-              : `Sắp hoàn tất lời giải (${timeTarget}%)... ✨`;
-          this.updateSantaProgress(timeTarget, dynamicLabel);
-        }
-      }, 120);
-    } else {
-      this.updateSantaProgress(100, '🎁 Đã giao xong lời giải!');
-    }
-  },
-  stopGeneration() {
-    if (State.abortController) {
-      State.abortController.abort();
-      State.abortController = null;
-    }
-  },
-  handlePrimaryAction() {
-    if (State.isGenerating) this.stopGeneration();
-    else this.sendMessage();
-  },
-
-  lastStreamRenderTime: 0,
-  scheduleStreamRender(msgIndex) {
-    if (this.streamRenderPending) return;
-    this.streamRenderPending = true;
-    const now = performance.now();
-    const delay = Math.max(0, 75 - (now - this.lastStreamRenderTime));
-
-    setTimeout(() => {
-      requestAnimationFrame(() => {
-        this.streamRenderPending = false;
-        this.lastStreamRenderTime = performance.now();
-        const activeChat = State.chats.find(c => c.id === State.activeChatId);
-        const msg = activeChat?.messages?.[msgIndex];
-        const targetEl = document.getElementById(`streamMsgContent_${msgIndex}`);
-        if (msg && targetEl) {
-          targetEl.innerHTML = Renderer.parseMarkdown(msg.text, msgIndex);
-          this.scheduleScrollToBottom();
-        }
-      });
-    }, delay);
-  },
-
-  async sendMessage(overrideText = null) {
-    if (State.isGenerating) return;
+  setMode(mode, notify = false) {
+    const valid = ['auto', 'fast', 'direct', 'mcq', 'hint', 'draw', 'social'];
+    State.currentMode = valid.includes(mode) ? mode : 'auto';
+    document.querySelectorAll('.mode-pill').forEach(el => el.classList.remove('active'));
+    document.getElementById(`mode-${State.currentMode}`)?.classList.add('active');
+    const meta = Config.MODE_META[State.currentMode] || Config.MODE_META.auto;
+    const badge = document.getElementById('activeModeBadge');
+    if (badge) badge.textContent = meta.label;
     const input = document.getElementById('promptInput');
-    const text = overrideText !== null ? overrideText.trim() : input.value.trim();
-    const attachedImages = State.pendingImages.map(img => ({
-      preview: img.dataUrl,
-      base64: img.base64,
-      mime: img.mime || 'image/jpeg'
-    }));
-    const attachedFiles = State.pendingFiles.map(f => ({
-      name: f.name,
-      ext: f.ext,
-      sizeText: f.sizeText,
-      textContent: f.textContent
-    }));
-    const hasImage = attachedImages.length > 0;
-    const hasFiles = attachedFiles.length > 0;
-    if (!text && !hasImage && !hasFiles) return;
-
-    const taught = (!hasImage && !hasFiles) ? Memory.extractTeachCommand(text) : null;
-    if (taught) {
-      await this.handleTeachCommand(text, taught, overrideText === null);
-      return;
-    }
-
-    const msgMode = State.currentMode;
-    const complexity = ComplexityRouter.classify(text, hasImage, msgMode, hasFiles);
-    const defaultUserPrompt = msgMode === 'social'
-      ? 'Hãy đọc và tóm tắt trọng tâm, dễ nhớ nội dung các tài liệu/hình ảnh đính kèm giúp mình.'
-      : msgMode === 'mcq'
-        ? 'Giải nhanh tất cả các câu trắc nghiệm trong các ảnh/tài liệu đính kèm này.'
-        : 'Đọc kỹ nội dung các ảnh/file đính kèm và giải quyết chi tiết từng bước giúp mình.';
-
-    if (!State.activeChatId) {
-      const fallbackTitle = hasFiles
-        ? `Tài liệu: ${attachedFiles[0].name.slice(0, 32)}`
-        : (msgMode === 'mcq' ? 'Giải trắc nghiệm qua ảnh' : 'Giải bài tập qua ảnh');
-      const newChat = {
-        id: 'chat_' + Date.now(),
-        title: text ? text.slice(0, 42) : fallbackTitle,
-        createdAt: Date.now(),
-        messages: []
-      };
-      State.chats.unshift(newChat);
-      State.activeChatId = newChat.id;
-    }
-
-    const activeChat = State.chats.find(c => c.id === State.activeChatId);
-    activeChat.messages.push({
-      role: 'user',
-      text: text || defaultUserPrompt,
-      mode: msgMode,
-      images: attachedImages,
-      files: attachedFiles
-    });
-    UserHabits.observePrompt(text || defaultUserPrompt, msgMode);
-    StreakSystem.recordQuestion();
-
-    if (overrideText === null) {
-      input.value = '';
-      this.autoResizeTextarea(input);
-    }
-    this.clearAllAttachments();
-
-    State.abortController = new AbortController();
-    this.setGeneratingUI(true);
-    this.renderSidebarHistory();
-    this.renderCurrentChat(true);
-
-    const historyWindow = (msgMode === 'fast' || complexity === 'low') ? -2 : (complexity === 'deep' ? -6 : -4);
-    const apiContents = activeChat.messages.slice(historyWindow).map(m => {
-      const parts = [];
-      let fullText = m.text || '';
-      if (Array.isArray(m.files) && m.files.length) {
-        const fileBlocks = m.files.map((f, i) =>
-          `[Tài liệu đính kèm ${i + 1}: ${f.name} (${f.sizeText})]\n${f.textContent || '(Không có nội dung văn bản)'}`
-        ).join('\n\n---\n\n');
-        fullText = `${fullText}\n\n${fileBlocks}`.trim();
-      }
-      if (fullText) parts.push({ text: fullText });
-      if (Array.isArray(m.images) && m.images.length) {
-        m.images.forEach(img => {
-          if (img.base64) parts.push({ inlineData: { mimeType: img.mime || 'image/jpeg', data: img.base64 } });
-        });
-      } else if (m.imageBase64) {
-        parts.push({ inlineData: { mimeType: m.imageMime || 'image/jpeg', data: m.imageBase64 } });
-      }
-      return { role: m.role === 'user' ? 'user' : 'model', parts };
-    });
-
-    let streamMsgIndex = -1;
-
-    try {
-      const sysInst = GeminiEngine.buildSystemInstruction(msgMode, hasImage, complexity);
-      const aiText = await GeminiEngine.generate(
-        apiContents,
-        sysInst,
-        msgMode,
-        complexity,
-        State.abortController.signal,
-        (partialText) => {
-          const expectedLen = msgMode === 'mcq' ? 260 : (complexity === 'low' ? 420 : 1200);
-          const charRatio = Math.min(1, partialText.length / expectedLen);
-          const streamPct = Math.min(99, Math.max(this.santaProgress, Math.round(25 + charRatio * 74)));
-          this.updateSantaProgress(streamPct, `Ông già Noel đang viết lời giải (${streamPct}%)... 🎁`);
-
-          if (streamMsgIndex === -1) {
-            activeChat.messages.push({ role: 'model', text: partialText, mode: msgMode, isStreaming: true });
-            streamMsgIndex = activeChat.messages.length - 1;
-            this.renderCurrentChat(false);
-          } else {
-            activeChat.messages[streamMsgIndex].text = partialText;
-            this.scheduleStreamRender(streamMsgIndex);
-          }
-        }
-      );
-
-      if (streamMsgIndex === -1) {
-        activeChat.messages.push({ role: 'model', text: aiText, mode: msgMode });
-      } else {
-        activeChat.messages[streamMsgIndex].text = aiText;
-        delete activeChat.messages[streamMsgIndex].isStreaming;
-      }
-    } catch (err) {
-      if (streamMsgIndex !== -1) {
-        delete activeChat.messages[streamMsgIndex].isStreaming;
-      }
-      if (err.message === 'ABORTED') {
-        if (streamMsgIndex === -1) {
-          activeChat.messages.push({
-            role: 'model',
-            text: '*Đã dừng tạo phản hồi theo yêu cầu của bạn.*',
-            mode: msgMode,
-            isError: true
-          });
-        }
-      } else {
-        console.error('Lỗi API:', err.status, err.message);
-        const detailText = err?.isFormatted
-          ? err.message
-          : GeminiEngine.formatApiError(err, Config.DEFAULT_MODEL);
-        activeChat.messages.push({
-          role: 'model',
-          text: `${detailText}\n\nBạn có thể kiểm tra lại cấu hình/key và thử gửi lại nhé.`,
-          mode: msgMode,
-          isError: true
-        });
-      }
-    } finally {
-      State.abortController = null;
-      this.setGeneratingUI(false);
-      await Storage.saveChats();
-      this.renderCurrentChat(false);
-    }
+    if (input) input.placeholder = meta.placeholder;
+    if (typeof syncSolveDropdownUI === 'function') syncSolveDropdownUI(State.currentMode);
+    if (notify) this.showToast(`Chế độ: ${meta.label}`);
   },
 
-  renderSidebarHistory() {
-    const list = document.getElementById('historyList');
-    if (!State.chats.length) {
-      list.innerHTML = `<div class="px-3 py-4 text-xs text-center" style="color: var(--text-muted);">Chưa có bài học nào được lưu.</div>`;
-      return;
-    }
-    list.innerHTML = State.chats.map(chat => {
-      const active = chat.id === State.activeChatId;
-      return `
-        <div onclick="App.selectChat('${chat.id}')" class="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl cursor-pointer text-sm transition-colors ${active ? 'font-medium' : ''}" style="background-color: ${active ? 'var(--accent-soft)' : 'transparent'}; color: ${active ? 'var(--accent-text)' : 'var(--text-primary)'};">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="text-xs opacity-70">💬</span>
-            <span class="truncate">${Renderer.escapeHtml(chat.title)}</span>
-          </div>
-          <button onclick="App.deleteChat(event, '${chat.id}')" class="opacity-0 group-hover:opacity-100 p-1 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 text-xs transition-opacity" title="Xóa">🗑️</button>
-        </div>`;
-    }).join('');
+  insertSymbol(snippet, cursorOffset = 0) {
+    const ta = document.getElementById('promptInput');
+    if (!ta) return;
+    const start = ta.selectionStart ?? ta.value.length;
+    const end = ta.selectionEnd ?? ta.value.length;
+    ta.value = ta.value.slice(0, start) + snippet + ta.value.slice(end);
+    const pos = Math.max(0, start + snippet.length - cursorOffset);
+    ta.focus();
+    ta.setSelectionRange(pos, pos);
+    this.autoResizeTextarea(ta);
   },
 
-  scheduleScrollToBottom() {
-    if (State.scrollScheduled) return;
-    State.scrollScheduled = true;
-    requestAnimationFrame(() => {
-      const container = document.getElementById('chatContainer');
-      container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
-      State.scrollScheduled = false;
-    });
+  triggerQuickMcqCamera() {
+    this.setMode('mcq', true);
+    document.getElementById('cameraCaptureInput')?.click();
   },
 
-  renderCurrentChat(showTyping = false) {
-    const welcome = document.getElementById('welcomeScreen');
-    const list = document.getElementById('messagesList');
-    const activeChat = State.chats.find(c => c.id === State.activeChatId);
-
-    if (!activeChat || !activeChat.messages.length) {
-      welcome.classList.remove('hidden');
-      list.classList.add('hidden');
-      list.innerHTML = '';
-      Renderer.renderMath(welcome);
-      return;
-    }
-
-    welcome.classList.add('hidden');
-    list.classList.remove('hidden');
-
-    let html = activeChat.messages.map((msg, idx) => {
-      if (msg.role === 'user') {
-        const imgs = Array.isArray(msg.images) && msg.images.length
-          ? msg.images.map(im => im.preview).filter(Boolean)
-          : (msg.imagePreview ? [msg.imagePreview] : []);
-        const imgsHtml = imgs.length
-          ? `<div class="flex flex-wrap gap-2 mb-2.5">${imgs.map((src, i) => `<img src="${src}" alt="Ảnh ${i + 1}" class="${imgs.length > 1 ? 'h-32 w-32 object-cover' : 'max-h-60'} rounded-2xl border" style="border-color: var(--border-subtle);" />`).join('')}</div>`
-          : '';
-        const filesHtml = Array.isArray(msg.files) && msg.files.length
-          ? `<div class="flex flex-wrap gap-1.5 mb-2.5">${msg.files.map(f => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs border" style="background-color: var(--bg-card); border-color: var(--border-subtle);"><span>📄</span><span class="max-w-[180px] truncate font-medium">${Renderer.escapeHtml(f.name)}</span><span style="color: var(--text-muted);">(${Renderer.escapeHtml(f.sizeText || '')})</span></span>`).join('')}</div>`
-          : '';
-        return `
-          <div class="flex justify-end">
-            <div class="max-w-[85%] sm:max-w-[78%] rounded-3xl rounded-tr-md px-4 py-3 text-sm sm:text-base shadow-sm" style="background-color: var(--bg-user-bubble);">
-              ${imgsHtml}
-              ${filesHtml}
-              <div class="whitespace-pre-wrap leading-relaxed">${Renderer.escapeHtml(msg.text)}</div>
-            </div>
-          </div>`;
-      }
-
-      if (msg.type === 'christmas_gift') {
-        return `
-          <div class="flex items-start gap-3 sm:gap-4">
-            <div onclick="App.greetFromMascot(this)" class="w-9 h-9 mascot-interactive shrink-0 mt-0.5" title="Nhấn để chào HN Maths!">
-              <div class="w-full h-full mascot-frame ring-2 ring-red-500/30 mascot-slot bg-slate-900 flex items-center justify-center">${this.getMascotHtml()}</div>
-            </div>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center gap-2 mb-1">
-                <span class="text-xs font-semibold">HN Maths</span>
-                <span class="text-[11px] px-2 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-300 font-medium">🎄 Quà Giáng sinh</span>
-              </div>
-              ${ChristmasGift.renderCardHtml(msg, idx)}
-            </div>
-          </div>`;
-      }
-
-      const isLast = idx === activeChat.messages.length - 1;
-      const isFinished = isLast && !msg.isStreaming && !msg.isError && !showTyping;
-      const showNextHint = isFinished && msg.mode === 'hint';
-      const showFullExplainFromMcq = isFinished && msg.mode === 'mcq';
-      const showSmartFollowUps = isFinished && ['auto', 'fast', 'direct', 'draw', 'social'].includes(msg.mode || 'auto');
-      const modeBadge = Config.MODE_META[msg.mode || 'auto']?.label || Config.MODE_META.auto.label;
-
-      return `
-        <div class="flex items-start gap-3 sm:gap-4">
-          <div onclick="App.greetFromMascot(this)" class="w-9 h-9 mascot-interactive shrink-0 mt-0.5" title="Nhấn để chào HN Maths!">
-            <div class="w-full h-full mascot-frame ring-2 ring-red-500/30 mascot-slot bg-slate-900 flex items-center justify-center">${this.getMascotHtml()}</div>
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-xs font-semibold">HN Maths</span>
-              <span class="text-[11px] px-2 py-0.5 rounded-full" style="background-color: var(--bg-surface); color: var(--text-muted);">${modeBadge}</span>
-            </div>
-
-            ${msg.isStreaming ? this.getSantaTrackerHtml() : ''}
-
-            <div id="streamMsgContent_${idx}" class="prose-math ${msg.isStreaming ? 'streaming-cursor' : ''} ${msg.isError ? 'p-3.5 rounded-2xl border border-red-300 dark:border-red-900/60 bg-red-50/70 dark:bg-red-950/30' : ''}">
-              ${Renderer.parseMarkdown(msg.text, idx)}
-            </div>
-
-            ${!msg.isStreaming ? `
-              <div class="flex flex-wrap items-center gap-2 mt-3">
-                <button onclick="App.copyMessage(${idx})" class="text-xs px-3 py-1 rounded-full border hover:bg-black/5 dark:hover:bg-white/5 transition-colors backdrop-blur-sm" style="border-color: var(--border-subtle); color: var(--text-secondary);">📋 Sao chép</button>
-
-                ${showFullExplainFromMcq ? `
-                  <button onclick="App.explainMcqInDetail()" class="text-xs px-3 py-1 rounded-full font-medium transition-colors" style="background-color: var(--accent-soft); color: var(--accent-text);">📖 Giải thích chi tiết câu này</button>
-                ` : ''}
-
-                ${showNextHint ? `
-                  <button onclick="App.askNextHint()" class="text-xs px-3 py-1 rounded-full font-medium transition-colors" style="background-color: var(--accent-soft); color: var(--accent-text);">💡 Gợi ý bước tiếp theo</button>
-                  <button onclick="App.revealFullSolution()" class="text-xs px-3 py-1 rounded-full border hover:bg-black/5 dark:hover:bg-white/5 transition-colors" style="border-color: var(--border-subtle); color: var(--text-secondary);">⚡ Xem lời giải kỹ lưỡng</button>
-                ` : ''}
-
-                ${showSmartFollowUps ? `
-                  <button onclick="App.askSimilarExercise()" class="text-xs px-3 py-1 rounded-full font-medium transition-colors" style="background-color: var(--accent-soft); color: var(--accent-text);">🎯 Cho bài tương tự luyện tập</button>
-                  <button onclick="App.askShorterSolution()" class="text-xs px-3 py-1 rounded-full border hover:bg-black/5 dark:hover:bg-white/5 transition-colors" style="border-color: var(--border-subtle); color: var(--text-secondary);">⚡ Tóm tắt cách giải nhanh</button>
-                ` : ''}
-              </div>
-            ` : ''}
-          </div>
-        </div>`;
-    }).join('');
-
-    if (showTyping) {
-      html += `
-        <div class="flex items-start gap-3 sm:gap-4">
-          <div class="w-9 h-9 rounded-full overflow-hidden ring-2 ring-red-500/30 shrink-0 mt-0.5 mascot-slot bg-slate-900 flex items-center justify-center">${this.getMascotHtml()}</div>
-          <div class="flex-1 min-w-0 pt-0.5">
-            ${this.getSantaTrackerHtml()}
-          </div>
-        </div>`;
-    }
-
-    list.innerHTML = html;
-    Renderer.renderMath(list);
-    ChristmasGift.mountAll(list);
-    this.scheduleScrollToBottom();
-  },
-
-  explainMcqInDetail() {
-    this.setMode('direct');
-    this.sendMessage('Hãy giải thích chi tiết từng bước câu trắc nghiệm vừa rồi để mình hiểu rõ bản chất nhé.');
-  },
-  askNextHint() {
-    this.setMode('hint');
-    this.sendMessage('Cho mình xin gợi ý bước tiếp theo nhé (vẫn chưa giải hết đáp án cuối cùng).');
-  },
-  revealFullSolution() {
-    this.setMode('direct');
-    this.sendMessage('Mình đã suy nghĩ rồi, hãy trình bày lời giải kỹ lưỡng đầy đủ từng bước cho bài này nhé.');
-  },
-  askSimilarExercise() {
-    this.setMode('hint');
-    this.sendMessage('Hãy ra cho mình 1 bài tập tương tự (có đổi số liệu) kèm gợi ý bước đầu để mình tự luyện tập nhé!');
-  },
-  askShorterSolution() {
-    this.setMode('fast');
-    this.sendMessage('Hãy tóm tắt lại phương pháp và các bước giải nhanh nhất (mẹo làm trắc nghiệm nếu có) cho bài vừa rồi.');
-  },
-
-  copyMessage(idx) {
-    const activeChat = State.chats.find(c => c.id === State.activeChatId);
-    const text = activeChat?.messages[idx]?.text;
-    if (!text) return;
-    navigator.clipboard.writeText(SilentVerifier.cleanFinalOutput(text))
-      .then(() => this.showToast('Đã sao chép lời giải!'))
-      .catch(() => this.showToast('Không thể sao chép tự động.'));
-  },
-  resetPlot(plotId) {
-    const el = document.getElementById(plotId);
-    if (el) Renderer.renderPlots(el.parentElement);
-  },
-  openSvgModal(svgId) {
-    const svg = State.svgStore[svgId];
-    if (!svg) return;
-    State.activeModalSvg = svg;
-    document.getElementById('svgZoomContent').innerHTML = svg;
-    document.getElementById('svgZoomModal').classList.replace('hidden', 'flex');
-  },
-  closeSvgModal() {
-    document.getElementById('svgZoomModal').classList.replace('flex', 'hidden');
-  },
-  downloadSvgById(svgId) {
-    const svg = State.svgStore[svgId];
-    if (svg) this.triggerSvgDownload(svg);
-  },
-  downloadActiveModalSvg() {
-    if (State.activeModalSvg) this.triggerSvgDownload(State.activeModalSvg);
-  },
-  triggerSvgDownload(svgCode) {
-    const blob = new Blob([svgCode], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `hn-maths-diagram-${Date.now()}.svg`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  },
-  toggleSidebar(open) {
-    document.getElementById('sidebar').classList.toggle('-translate-x-full', !open);
-    document.getElementById('sidebarBackdrop').classList.toggle('hidden', !open);
-  },
-  autoResizeTextarea(el) {
-    el.style.height = 'auto';
-    el.style.height = Math.min(el.scrollHeight, 160) + 'px';
-  },
-  handleInputKeydown(event) {
-    if (event.key === 'Enter' && !event.shiftKey) {
-      event.preventDefault();
-      this.sendMessage();
-    }
-  },
-  showToast(message) {
-    const toast = document.getElementById('toast');
-    toast.textContent = message;
-    toast.classList.remove('opacity-0', 'translate-y-2');
-    clearTimeout(State.toastTimer);
-    State.toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-2'), 3200);
-  },
-
-  scrollChat(dir) {
-    const el = document.getElementById('chatContainer');
-    el.scrollTo({ top: dir === 'top' ? 0 : el.scrollHeight, behavior: 'smooth' });
-  },
-  toggleContactMenu() {
-    const menu = document.getElementById('contactMenu');
-    if (!menu.innerHTML) {
-      menu.innerHTML = Config.ADMINS.map(a =>
-        `<a href="${a.zalo}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap hover:bg-black/5 dark:hover:bg-white/10 transition-colors" style="color: var(--text-primary);">💬 ${Renderer.escapeHtml(a.name)} (Zalo)</a>`
-      ).join('');
-    }
-    menu.classList.toggle('hidden');
-    menu.classList.toggle('flex');
-  },
-  openNameModal() {
-    const input = document.getElementById('nameInput');
-    input.value = Memory.userName();
-    document.getElementById('nameModal').classList.replace('hidden', 'flex');
-    setTimeout(() => input.focus(), 50);
-  },
-  saveName() {
-    const clean = document.getElementById('nameInput').value.replace(/\s+/g, ' ').trim().slice(0, 30);
-    Memory.setUserName(clean);
-    document.getElementById('nameModal').classList.replace('flex', 'hidden');
-    this.updateUserUI();
-    StreakSystem.renderUI();
-    StreakSystem.syncToCloud(true);
-    this.showToast(clean ? `Chào ${clean}!` : 'Đã bỏ qua nhập tên.');
-  },
-  skipName() {
-    if (!Memory.userName()) Memory.setUserName('');
-    document.getElementById('nameModal').classList.replace('flex', 'hidden');
-    this.updateUserUI();
-  },
   updateUserUI() {
     const name = Memory.userName();
-    const totalKb = (Memory.globalKnowledge?.length || 0) + Memory.load().length;
+    const globalCount = (Memory.globalKnowledge || []).length;
+    const localCount = Memory.load().length;
+    const totalKb = globalCount + localCount;
     document.getElementById('userNameLabel').textContent = name || 'Nhập tên của bạn';
-    document.getElementById('kbBadge').textContent = totalKb;
-    const owner = document.getElementById('kbOwner');
-    if (owner) owner.textContent = name || 'khách';
+    document.getElementById('kbOwner').textContent = name || 'khách';
+    document.getElementById('kbBadge').textContent = String(totalKb);
+    const kbCountEl = document.getElementById('kbCount');
+    if (kbCountEl) kbCountEl.textContent = String(totalKb);
+    if (typeof StreakSystem !== 'undefined') {
+      StreakSystem.renderUI();
+      StreakSystem.syncToCloud(false);
+    }
   },
+
+  openNameModal() {
+    document.getElementById('nameInput').value = Memory.userName();
+    document.getElementById('nameModal').classList.replace('hidden', 'flex');
+    setTimeout(() => document.getElementById('nameInput').focus(), 50);
+    this.toggleSidebar(false);
+  },
+
+  closeNameModal() {
+    document.getElementById('nameModal').classList.replace('flex', 'hidden');
+  },
+
+  saveName() {
+    const name = document.getElementById('nameInput').value.replace(/\s+/g, ' ').trim().slice(0, 30);
+    Memory.setUserName(name);
+    this.closeNameModal();
+    this.updateUserUI();
+    this.showToast(name ? `Xin chào ${name}!` : 'Đã lưu');
+  },
+
+  skipName() {
+    if (!Memory.hasAskedName()) Memory.setUserName('');
+    this.closeNameModal();
+    this.updateUserUI();
+  },
+
   openKnowledgeModal() {
     this.updateUserUI();
     this.renderKnowledge();
@@ -5550,128 +5440,825 @@ const App = {
     this.toggleSidebar(false);
     Memory.fetchGlobalKnowledge(false);
   },
+
   closeKnowledgeModal() {
     document.getElementById('kbModal').classList.replace('flex', 'hidden');
   },
+
   async addKnowledgeFromModal() {
     const input = document.getElementById('kbInput');
     const btn = document.getElementById('kbSubmitBtn');
-    if (btn) { btn.disabled = true; btn.textContent = '⏳ Đang gửi...'; }
-    const res = await Memory.submitForApproval(input.value);
-    if (btn) { btn.disabled = false; btn.textContent = '📨 Gửi duyệt'; }
+    const raw = input.value.trim();
+    if (!raw) return this.showToast('Bạn hãy nhập kiến thức muốn gửi duyệt nhé.');
+
+    btn.disabled = true;
+    const origLabel = btn.textContent;
+    btn.textContent = '⏳ Đang gửi...';
+    const res = await Memory.submitForApproval(raw);
+    btn.disabled = false;
+    btn.textContent = origLabel;
 
     if (!res.ok) {
-      const msgMap = {
-        short: 'Kiến thức quá ngắn (tối thiểu 5 ký tự).',
-        dup: 'Kiến thức này đã có trong hệ thống.',
-        network: 'Lỗi kết nối khi gửi duyệt. Bạn thử lại nhé!'
-      };
-      this.showToast(msgMap[res.reason] || 'Không thể gửi kiến thức.');
-      return;
+      if (res.reason === 'short') return this.showToast('Kiến thức quá ngắn (cần ít nhất 5 ký tự).');
+      if (res.reason === 'dup') return this.showToast('Kiến thức này đã có trong hệ thống.');
+      return this.showToast('⚠️ Không gửi được yêu cầu duyệt lúc này, bạn thử lại nhé.');
     }
+
     input.value = '';
-    this.showToast('📨 Đã gửi kiến thức cho Admin duyệt trên Telegram! Khi duyệt sẽ áp dụng cho toàn hệ thống.');
+    this.showToast('📨 Đã gửi kiến thức tới Admin duyệt qua Telegram! Khi được duyệt sẽ áp dụng cho toàn bộ người dùng.');
   },
-  async handleTeachCommand(rawMsg, taughtText, clearComposer) {
-    if (!State.activeChatId) {
-      const c = { id: 'chat_' + Date.now(), title: 'Dạy kiến thức cho AI', createdAt: Date.now(), messages: [] };
-      State.chats.unshift(c);
-      State.activeChatId = c.id;
-    }
-    const chat = State.chats.find(c => c.id === State.activeChatId);
-    chat.messages.push({ role: 'user', text: rawMsg, mode: State.currentMode });
-    if (clearComposer) {
-      const input = document.getElementById('promptInput');
-      input.value = '';
-      this.autoResizeTextarea(input);
-    }
-    this.renderSidebarHistory();
-    this.renderCurrentChat(true);
 
-    const res = await Memory.submitForApproval(taughtText);
-    const reply = res.ok
-      ? `📨 Mình đã gửi kiến thức **"${res.text}"** tới Admin để xét duyệt!\n\nSau khi Admin bấm duyệt, kiến thức này sẽ được lưu lên hệ thống và áp dụng tự động cho **toàn bộ người dùng** HN Maths.`
-      : (res.reason === 'dup'
-          ? 'Kiến thức này đã tồn tại trong kho hệ thống rồi bạn nhé!'
-          : 'Không thể gửi kiến thức lúc này (lỗi kết nối). Bạn thử mở mục **🧠 Dạy AI** để gửi lại nhé!');
-
-    chat.messages.push({ role: 'model', text: reply, mode: State.currentMode });
-    await Storage.saveChats();
-    this.renderCurrentChat();
+  removeKnowledge(i) {
+    Memory.remove(i);
+    this.updateUserUI();
+    this.renderKnowledge();
   },
+
   renderKnowledge() {
     const globalList = Memory.globalKnowledge || [];
     const localList = Memory.load();
-    document.getElementById('kbCount').textContent = globalList.length;
     const box = document.getElementById('kbList');
+    const total = globalList.length + localList.length;
+    const kbCountEl = document.getElementById('kbCount');
+    if (kbCountEl) kbCountEl.textContent = String(total);
 
-    if (!globalList.length && !localList.length) {
-      box.innerHTML = `<div class="text-xs text-center py-6" style="color: var(--text-muted);">Chưa có kiến thức chung nào được duyệt. Hãy đóng góp kiến thức hữu ích ở ô phía trên nhé!</div>`;
+    if (!total) {
+      box.innerHTML = `<div class="text-xs text-center py-6 rounded-2xl border" style="color: var(--text-muted); border-color: var(--border-subtle);">Chưa có kiến thức nào. Hãy nhập kiến thức để gửi Admin duyệt!</div>`;
       return;
     }
 
     let html = '';
     if (globalList.length) {
-      html += globalList.map(k => `
-        <div class="p-3 rounded-2xl border flex items-start justify-between gap-2 text-xs" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-          <div class="leading-relaxed">
-            <div class="mb-1">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">🌐 Toàn hệ thống</span>
-              <span class="text-[11px] ml-1" style="color: var(--text-muted);">Đóng góp bởi <b>${Renderer.escapeHtml(k.author || 'Thành viên')}</b></span>
-            </div>
-            <div>${Renderer.escapeHtml(k.content)}</div>
+      html += globalList.map(item => `
+        <div class="p-3 rounded-2xl border text-xs" style="background-color: var(--bg-surface); border-color: rgba(16, 185, 129, 0.35);">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">✅ Đã duyệt toàn hệ thống</span>
+            <span style="color: var(--text-muted);">Bởi <b>${Renderer.escapeHtml(item.author || 'Cộng đồng')}</b></span>
           </div>
-        </div>
-      `).join('');
+          <div class="leading-relaxed">${Renderer.escapeHtml(item.content)}</div>
+        </div>`).join('');
     }
 
     if (localList.length) {
-      html += `<div class="pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Ghi chú cá nhân cũ trên máy này (${localList.length})</div>`;
-      html += localList.map((k, i) => `
+      html += localList.map((item, i) => `
         <div class="p-3 rounded-2xl border flex items-start justify-between gap-2 text-xs" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-          <div class="leading-relaxed">${Renderer.escapeHtml(k.text)}</div>
-          <button onclick="App.deleteKnowledge(${i})" class="text-red-500 hover:underline shrink-0">Xóa</button>
-        </div>
-      `).join('');
+          <div class="min-w-0 flex-1">
+            <div class="leading-relaxed break-words">${Renderer.escapeHtml(item.text)}</div>
+            <div class="text-[11px] mt-1" style="color: var(--text-muted);">Ghi chú riêng · ${Renderer.escapeHtml(item.by || 'Bạn')}</div>
+          </div>
+          <button onclick="App.removeKnowledge(${i})" class="px-2 py-1 rounded-lg hover:bg-red-500/10 text-red-500 shrink-0" title="Xóa">✕</button>
+        </div>`).join('');
     }
+
     box.innerHTML = html;
   },
-  deleteKnowledge(i) {
-    Memory.remove(i);
-    this.updateUserUI();
-    this.renderKnowledge();
+
+  async handleTeachCommand(rawText) {
+    const content = Memory.extractTeachCommand(rawText);
+    if (!content) return false;
+
+    this.ensureActiveChat(rawText);
+    const chat = State.chats.find(c => c.id === State.activeChatId);
+    chat.messages.push({ role: 'user', text: rawText, mode: State.currentMode });
+    this.renderCurrentChat(true);
+
+    const res = await Memory.submitForApproval(content);
+    let reply = '';
+    if (res.ok) {
+      reply = `📨 Mình đã chuyển kiến thức *"${res.text}"* tới **Admin** để kiểm duyệt.
+
+Ngay khi được duyệt, kiến thức này sẽ được cập nhật và áp dụng cho toàn bộ người dùng HN Maths AI nhé!`;
+    } else if (res.reason === 'dup') {
+      reply = `ℹ️ Kiến thức *"${content}"* đã có trong hệ thống HN Maths AI rồi.`;
+    } else {
+      reply = `⚠️ Mình chưa gửi được yêu cầu duyệt lúc này do lỗi kết nối. Bạn có thể mở **Dạy AI** ở góc trên và thử lại nhé.`;
+    }
+
+    chat.messages.push({ role: 'model', text: reply, mode: State.currentMode });
+    Storage.saveChats();
+    this.renderSidebarHistory();
+    this.renderCurrentChat(true);
+    return true;
   },
-  clearKnowledge() {
-    Memory.clear();
-    this.updateUserUI();
-    this.renderKnowledge();
-    this.showToast('Đã xóa ghi chú cá nhân.');
+
+  showWelcomeScreen() {
+    document.getElementById('welcomeScreen').classList.remove('hidden');
+    document.getElementById('messagesList').classList.add('hidden');
+  },
+
+  showMessagesView() {
+    document.getElementById('welcomeScreen').classList.add('hidden');
+    document.getElementById('messagesList').classList.remove('hidden');
+  },
+
+  createNewChat() {
+    if (State.isGenerating) this.stopGeneration();
+    State.activeChatId = null;
+    try { localStorage.removeItem(Config.STORAGE_KEYS.ACTIVE_CHAT); } catch {}
+    this.clearAllAttachments();
+    document.getElementById('promptInput').value = '';
+    this.autoResizeTextarea(document.getElementById('promptInput'));
+    this.showWelcomeScreen();
+    this.renderSidebarHistory();
+    this.toggleSidebar(false);
+  },
+
+  openChat(chatId) {
+    if (State.isGenerating) this.stopGeneration();
+    const chat = State.chats.find(c => c.id === chatId);
+    if (!chat) return;
+    State.activeChatId = chat.id;
+    Storage.saveChats();
+    this.showMessagesView();
+    this.renderSidebarHistory();
+    this.renderCurrentChat(true);
+    this.toggleSidebar(false);
+  },
+
+  deleteChat(e, chatId) {
+    e.stopPropagation();
+    if (State.isGenerating && State.activeChatId === chatId) this.stopGeneration();
+    State.chats = State.chats.filter(c => c.id !== chatId);
+    if (State.activeChatId === chatId) {
+      State.activeChatId = State.chats[0]?.id || null;
+    }
+    Storage.saveChats();
+    this.renderSidebarHistory();
+    if (State.activeChatId) this.openChat(State.activeChatId);
+    else this.showWelcomeScreen();
+    this.showToast('Đã xóa cuộc trò chuyện');
+  },
+
+  renderSidebarHistory() {
+    const list = document.getElementById('historyList');
+    if (!State.chats.length) {
+      list.innerHTML = `<div class="px-3 py-6 text-center text-xs" style="color: var(--text-muted);">Chưa có lịch sử học tập</div>`;
+      return;
+    }
+    list.innerHTML = State.chats.map(c => {
+      const active = c.id === State.activeChatId;
+      return `
+        <div onclick="App.openChat('${c.id}')" class="group flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer text-sm transition-colors ${active ? 'font-medium' : ''}" style="background-color: ${active ? 'var(--bg-surface-hover)' : 'transparent'}; color: ${active ? 'var(--text-primary)' : 'var(--text-secondary)'};">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <span class="text-xs opacity-70">💬</span>
+            <span class="truncate">${Renderer.escapeHtml(c.title)}</span>
+          </div>
+          <button onclick="App.deleteChat(event, '${c.id}')" class="opacity-60 hover:opacity-100 p-1 rounded-lg hover:bg-red-500/10 hover:text-red-500 transition-opacity" title="Xóa" aria-label="Xóa">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+          </button>
+        </div>`;
+    }).join('');
+  },
+
+  async handleImageFileSelect(event, fromCamera = false) {
+    const files = Array.from(event.target.files || []).filter(f => f.type.startsWith('image/'));
+    event.target.value = '';
+    if (!files.length) return;
+    await this.addPendingImages(files);
+    if (fromCamera && files.length === 1 && State.currentMode === 'mcq') {
+      const last = State.pendingImages[State.pendingImages.length - 1];
+      if (last) CropperModal.open(last.id);
+    }
+  },
+
+  async addPendingImages(files) {
+    const mode = document.getElementById('cvFilterSelect')?.value || 'smart_ocr';
+    for (const file of files) {
+      const id = 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      try {
+        const processed = await ImagePipeline.process(file, mode, null);
+        State.pendingImages.push({
+          id,
+          file,
+          cropRect: null,
+          dataUrl: processed.dataUrl,
+          base64: processed.base64,
+          mime: processed.mime
+        });
+      } catch {
+        this.showToast(`Không thể xử lý ảnh "${file.name}".`);
+      }
+    }
+    this.renderAttachmentBar();
+  },
+
+  async replacePendingImage(imageId, file, cropRect) {
+    const mode = document.getElementById('cvFilterSelect')?.value || 'smart_ocr';
+    const processed = await ImagePipeline.process(file, mode, cropRect);
+    const idx = State.pendingImages.findIndex(i => i.id === imageId);
+    if (idx !== -1) {
+      State.pendingImages[idx] = {
+        ...State.pendingImages[idx],
+        file,
+        cropRect,
+        dataUrl: processed.dataUrl,
+        base64: processed.base64,
+        mime: processed.mime
+      };
+    }
+    this.renderAttachmentBar();
+  },
+
+  removePendingImage(imageId) {
+    State.pendingImages = State.pendingImages.filter(i => i.id !== imageId);
+    this.renderAttachmentBar();
+  },
+
+  async reprocessAllPendingImages() {
+    if (!State.pendingImages.length) return;
+    const mode = document.getElementById('cvFilterSelect')?.value || 'smart_ocr';
+    for (let i = 0; i < State.pendingImages.length; i++) {
+      const item = State.pendingImages[i];
+      const processed = await ImagePipeline.process(item.file, mode, item.cropRect);
+      State.pendingImages[i] = {
+        ...item,
+        dataUrl: processed.dataUrl,
+        base64: processed.base64,
+        mime: processed.mime
+      };
+    }
+    this.renderAttachmentBar();
+  },
+
+  async handleDocFileSelect(event) {
+    const files = Array.from(event.target.files || []);
+    event.target.value = '';
+    if (!files.length) return;
+    await this.addPendingFiles(files);
+  },
+
+  async addPendingFiles(files) {
+    for (const f of files) {
+      try {
+        const parsed = await FileExtractor.extract(f);
+        State.pendingFiles.push(parsed);
+        this.showToast(`📄 Đã đọc file "${f.name}"`);
+      } catch (err) {
+        this.showToast(err.message || `Không đọc được file "${f.name}".`);
+      }
+    }
+    this.renderAttachmentBar();
+  },
+
+  removePendingFile(fileId) {
+    State.pendingFiles = State.pendingFiles.filter(f => f.id !== fileId);
+    this.renderAttachmentBar();
+  },
+
+  clearAllAttachments() {
+    State.pendingImages = [];
+    State.pendingFiles = [];
+    this.renderAttachmentBar();
+  },
+
+  renderAttachmentBar() {
+    const bar = document.getElementById('attachmentPreviewBar');
+    const summary = document.getElementById('attachmentSummaryText');
+    const list = document.getElementById('attachmentItemsList');
+    const filterSel = document.getElementById('cvFilterSelect');
+
+    const imgCount = State.pendingImages.length;
+    const fileCount = State.pendingFiles.length;
+
+    if (!imgCount && !fileCount) {
+      bar.classList.add('hidden');
+      filterSel.classList.add('hidden');
+      list.innerHTML = '';
+      return;
+    }
+
+    bar.classList.remove('hidden');
+    filterSel.classList.toggle('hidden', imgCount === 0);
+
+    const parts = [];
+    if (imgCount) parts.push(`${imgCount} ảnh`);
+    if (fileCount) parts.push(`${fileCount} tài liệu`);
+    summary.textContent = `Đã đính kèm: ${parts.join(' · ')}`;
+
+    const imgCards = State.pendingImages.map((img, idx) => `
+      <div class="relative group rounded-xl border overflow-hidden shrink-0 w-20 h-20" style="border-color: var(--border-subtle); background-color: var(--bg-main);">
+        <img src="${img.dataUrl}" alt="Ảnh ${idx + 1}" class="w-full h-full object-cover" />
+        <button type="button" onclick="CropperModal.open('${img.id}')" class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-black/75 text-white hover:bg-black" title="Cắt vùng câu hỏi">✂️</button>
+        <button type="button" onclick="App.removePendingImage('${img.id}')" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white text-[11px] font-bold flex items-center justify-center shadow" title="Xóa ảnh">✕</button>
+      </div>
+    `).join('');
+
+    const fileCards = State.pendingFiles.map(f => `
+      <div class="relative flex items-center gap-2 px-3 py-2 rounded-xl border text-xs shrink-0 max-w-[220px]" style="border-color: var(--border-subtle); background-color: var(--bg-main);">
+        <span class="text-base">📄</span>
+        <div class="min-w-0">
+          <div class="font-semibold truncate">${Renderer.escapeHtml(f.name)}</div>
+          <div class="text-[10px]" style="color: var(--text-muted);">${Renderer.escapeHtml(f.ext)} · ${Renderer.escapeHtml(f.sizeText)}</div>
+        </div>
+        <button type="button" onclick="App.removePendingFile('${f.id}')" class="ml-1 text-red-500 hover:bg-red-500/10 rounded-full w-5 h-5 flex items-center justify-center shrink-0" title="Xóa file">✕</button>
+      </div>
+    `).join('');
+
+    list.innerHTML = imgCards + fileCards;
+  },
+
+  useSamplePrompt(mode, promptText) {
+    this.setMode(mode, false);
+    const input = document.getElementById('promptInput');
+    input.value = promptText;
+    this.autoResizeTextarea(input);
+    this.sendMessage();
+  },
+
+  autoResizeTextarea(el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 160) + 'px';
+  },
+
+  handleInputKeydown(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      if (!State.isGenerating) this.sendMessage();
+    }
+  },
+
+  handlePrimaryAction() {
+    if (State.isGenerating) this.stopGeneration();
+    else this.sendMessage();
+  },
+
+  stopGeneration() {
+    if (State.abortController) {
+      State.abortController.abort();
+      State.abortController = null;
+    }
+  },
+
+  setGeneratingUI(generating) {
+    State.isGenerating = generating;
+    const btn = document.getElementById('sendBtn');
+    const sendIcon = document.getElementById('sendIcon');
+    const stopIcon = document.getElementById('stopIcon');
+    btn.disabled = false;
+    btn.title = generating ? 'Dừng trả lời' : 'Gửi bài';
+    sendIcon.classList.toggle('hidden', generating);
+    stopIcon.classList.toggle('hidden', !generating);
+  },
+
+  ensureActiveChat(firstPrompt) {
+    if (!State.activeChatId) {
+      const cleanTitle = (firstPrompt || 'Bài toán mới').replace(/\s+/g, ' ').trim();
+      const newChat = {
+        id: 'chat_' + Date.now(),
+        title: cleanTitle.slice(0, 46) + (cleanTitle.length > 46 ? '...' : ''),
+        createdAt: Date.now(),
+        messages: []
+      };
+      State.chats.unshift(newChat);
+      State.activeChatId = newChat.id;
+    }
+  },
+
+  buildContents(chatMessages, currentText, currentImages, currentFiles) {
+    const contents = [];
+    const historySlice = chatMessages.slice(-6);
+
+    for (const msg of historySlice) {
+      if (msg.type === 'christmas_gift') continue;
+      if (msg.role === 'user') {
+        const parts = [];
+        const imgs = Array.isArray(msg.images) && msg.images.length
+          ? msg.images
+          : (msg.imageBase64 ? [{ base64: msg.imageBase64, mime: msg.imageMime || 'image/jpeg' }] : []);
+        for (const im of imgs) {
+          if (im.base64) parts.push({ inlineData: { mimeType: im.mime || 'image/jpeg', data: im.base64 } });
+        }
+        let bodyText = msg.text || '';
+        if (Array.isArray(msg.files) && msg.files.length) {
+          const fileBlock = msg.files.map(f => `
+
+--- NỘI DUNG FILE: ${f.name} ---
+${f.textContent || ''}`).join('');
+          bodyText += fileBlock;
+        }
+        if (bodyText.trim()) parts.push({ text: bodyText });
+        else if (parts.length) parts.push({ text: 'Hãy giải chi tiết bài tập trong ảnh này giúp mình.' });
+        if (parts.length) contents.push({ role: 'user', parts });
+      } else if (msg.role === 'model' && msg.text) {
+        contents.push({ role: 'model', parts: [{ text: SilentVerifier.cleanFinalOutput(msg.text) }] });
+      }
+    }
+
+    const currentParts = [];
+    for (const im of currentImages) {
+      if (im.base64) currentParts.push({ inlineData: { mimeType: im.mime || 'image/jpeg', data: im.base64 } });
+    }
+
+    let finalUserText = currentText;
+    if (currentFiles.length) {
+      const docsText = currentFiles
+        .map(f => `
+
+=== TÀI LIỆU ĐÍNH KÈM: ${f.name} (${f.ext}) ===
+${f.textContent || '(File không có text trích xuất được)'}`)
+        .join('');
+      finalUserText = (finalUserText || 'Hãy phân tích và tóm tắt/giải các nội dung chính trong tài liệu đính kèm giúp mình.') + docsText;
+    }
+
+    if (finalUserText.trim()) {
+      currentParts.push({ text: finalUserText });
+    } else if (currentParts.length) {
+      currentParts.push({ text: 'Hãy giải chi tiết bài tập trong ảnh này giúp mình.' });
+    }
+
+    contents.push({ role: 'user', parts: currentParts });
+    return contents;
+  },
+
+  async sendMessage(overrideText = null) {
+    if (State.isGenerating) return;
+
+    const inputEl = document.getElementById('promptInput');
+    const text = (overrideText !== null ? overrideText : inputEl.value).trim();
+    const imagesSnapshot = State.pendingImages.map(i => ({
+      id: i.id,
+      dataUrl: i.dataUrl,
+      base64: i.base64,
+      mime: i.mime
+    }));
+    const filesSnapshot = State.pendingFiles.map(f => ({
+      id: f.id,
+      name: f.name,
+      ext: f.ext,
+      sizeText: f.sizeText,
+      textContent: f.textContent
+    }));
+
+    if (!text && !imagesSnapshot.length && !filesSnapshot.length) {
+      return this.showToast('Bạn hãy nhập đề bài, chọn file hoặc đính kèm ảnh nhé.');
+    }
+
+    if (overrideText === null) {
+      inputEl.value = '';
+      this.autoResizeTextarea(inputEl);
+    }
+    this.clearAllAttachments();
+
+    if (!imagesSnapshot.length && !filesSnapshot.length && await this.handleTeachCommand(text)) {
+      return;
+    }
+
+    if (typeof UserHabits !== 'undefined') {
+      UserHabits.observePrompt(text, State.currentMode);
+    }
+    if (typeof StreakSystem !== 'undefined') {
+      await StreakSystem.recordQuestionAsked();
+    }
+
+    this.ensureActiveChat(text || (filesSnapshot[0]?.name ? `Tài liệu: ${filesSnapshot[0].name}` : 'Giải bài tập qua ảnh'));
+    const activeChat = State.chats.find(c => c.id === State.activeChatId);
+    const activeMode = State.currentMode;
+
+    const userMsg = {
+      role: 'user',
+      text,
+      images: imagesSnapshot,
+      imagePreview: imagesSnapshot[0]?.dataUrl || null,
+      imageBase64: imagesSnapshot[0]?.base64 || null,
+      imageMime: imagesSnapshot[0]?.mime || 'image/jpeg',
+      files: filesSnapshot.map(({ id, name, ext, sizeText, textContent }) => ({ id, name, ext, sizeText, textContent })),
+      mode: activeMode
+    };
+    activeChat.messages.push(userMsg);
+
+    const modelMsg = {
+      role: 'model',
+      text: '',
+      mode: activeMode,
+      isStreaming: true
+    };
+    activeChat.messages.push(modelMsg);
+
+    this.showMessagesView();
+    this.renderSidebarHistory();
+    this.renderCurrentChat(true);
+    this.setGeneratingUI(true);
+
+    const abortController = new AbortController();
+    State.abortController = abortController;
+
+    const complexity = ComplexityRouter.classify(text, imagesSnapshot.length > 0, activeMode, filesSnapshot.length > 0);
+    const contents = this.buildContents(
+      activeChat.messages.slice(0, -2),
+      text,
+      imagesSnapshot,
+      filesSnapshot
+    );
+    const systemInstruction = GeminiEngine.buildSystemInstruction(activeMode, imagesSnapshot.length > 0, complexity);
+
+    let lastStreamRender = 0;
+
+    try {
+      const finalReply = await GeminiEngine.generate(
+        contents,
+        systemInstruction,
+        activeMode,
+        complexity,
+        abortController.signal,
+        (partialText) => {
+          modelMsg.text = partialText;
+          const now = Date.now();
+          if (now - lastStreamRender > 55) {
+            lastStreamRender = now;
+            this.updateStreamingBubble(activeChat.messages.length - 1, partialText, true);
+          }
+        }
+      );
+
+      modelMsg.text = finalReply;
+      modelMsg.isStreaming = false;
+      Storage.saveChats();
+      this.renderCurrentChat(false);
+    } catch (err) {
+      modelMsg.isStreaming = false;
+      if (err.message === 'ABORTED') {
+        modelMsg.text = modelMsg.text
+          ? `${modelMsg.text}
+
+*(Đã dừng trả lời)*`
+          : '*(Đã dừng trả lời)*';
+      } else if (err.isFormatted && err.message) {
+        modelMsg.text = err.message;
+      } else {
+        modelMsg.text = `⚠️ **Lỗi kết nối tới máy chủ AI:** ${err.message || 'Không rõ nguyên nhân'}.`;
+      }
+      Storage.saveChats();
+      this.renderCurrentChat(false);
+    } finally {
+      State.abortController = null;
+      this.setGeneratingUI(false);
+    }
+  },
+
+  updateStreamingBubble(msgIdx, text, streaming) {
+    const el = document.getElementById(`stream_body_${msgIdx}`);
+    const loadingCard = document.getElementById(`santa_loading_${msgIdx}`);
+    if (loadingCard && text.trim()) {
+      loadingCard.classList.add('hidden');
+    }
+    if (!el) return;
+    el.classList.remove('hidden');
+    el.innerHTML = Renderer.parseMarkdown(text, msgIdx);
+    el.classList.toggle('streaming-cursor', streaming);
+    Renderer.renderMath(el);
+    this.scheduleScrollToBottom();
+  },
+
+  renderCurrentChat(scrollBottom = true) {
+    const list = document.getElementById('messagesList');
+    const chat = State.chats.find(c => c.id === State.activeChatId);
+    if (!chat) return;
+
+    State.svgStore = {};
+    State.plotStore = {};
+
+    list.innerHTML = chat.messages.map((m, idx) => {
+      if (m.role === 'user') {
+        const imgs = Array.isArray(m.images) && m.images.length
+          ? m.images
+          : (m.imagePreview ? [{ dataUrl: m.imagePreview }] : []);
+
+        const imgsHtml = imgs.length ? `
+          <div class="mb-2 flex items-center gap-2 flex-wrap ${imgs.length === 1 ? 'justify-end' : 'justify-end'}">
+            ${imgs.map((im, i) => `
+              <img src="${im.dataUrl}" alt="Ảnh đề bài ${i + 1}" class="${imgs.length === 1 ? 'max-h-64' : 'w-32 h-32 object-cover'} rounded-2xl border shadow-sm" style="border-color: var(--border-subtle);" />
+            `).join('')}
+          </div>` : '';
+
+        const filesHtml = Array.isArray(m.files) && m.files.length ? `
+          <div class="mb-2 flex items-center gap-1.5 flex-wrap justify-end">
+            ${m.files.map(f => `
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border text-xs font-medium" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+                <span>📄</span><span>${Renderer.escapeHtml(f.name)}</span>
+              </span>
+            `).join('')}
+          </div>` : '';
+
+        return `
+          <div class="flex justify-end">
+            <div class="max-w-[88%] sm:max-w-[78%] rounded-3xl rounded-tr-md px-4 py-3 shadow-sm" style="background-color: var(--bg-user-bubble);">
+              ${imgsHtml}
+              ${filesHtml}
+              ${m.text ? `<div class="prose-math text-sm sm:text-base">${Renderer.parseMarkdown(m.text, idx)}</div>` : ''}
+            </div>
+          </div>`;
+      }
+
+      if (m.type === 'christmas_gift') {
+        return `
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full shrink-0 overflow-hidden border shadow-sm mt-1 mascot-slot bg-slate-900" style="border-color: var(--border-subtle);"></div>
+            <div class="flex-1 min-w-0 max-w-md">
+              ${ChristmasGift.renderCardHtml(m, idx)}
+            </div>
+          </div>`;
+      }
+
+      const modeBadge = Config.MODE_META[m.mode]?.label || '🤖 Tự động';
+      const hasText = Boolean(m.text && m.text.trim());
+      const showSantaCard = Boolean(m.isStreaming && !hasText);
+
+      const santaLoadingHtml = `
+        <div id="santa_loading_${idx}" class="${showSantaCard ? '' : 'hidden'} santa-loading-wrap rounded-2xl p-3 max-w-md mb-1">
+          <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-2">
+            <span class="flex items-center gap-1.5">
+              <span>🎅</span>
+              <span id="santa_status_${idx}" class="gemini-gradient-text">Ông già Noel đang chở đáp án tới...</span>
+            </span>
+            <span id="santa_pct_${idx}" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-300">12%</span>
+          </div>
+          <div class="santa-track" aria-hidden="true">
+            <div class="santa-track-stars"></div>
+            <div id="santa_bar_${idx}" class="santa-track-progress" style="width: 12%;"></div>
+            <div id="santa_sleigh_${idx}" class="santa-sleigh-runner" style="left: 12%;">
+              <svg class="santa-sleigh-svg" viewBox="0 0 136 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M84 18 Q95 14 105 17" stroke="#facc15" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round"/>
+                <g transform="translate(104, 4)">
+                  <ellipse cx="14" cy="14" rx="8" ry="5" fill="#92400e"/>
+                  <circle cx="23" cy="10" r="4" fill="#92400e"/>
+                  <path d="M21 6 L19 1 M24 6 L27 1" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round"/>
+                  <circle cx="27" cy="10" r="1.8" fill="#ef4444"/>
+                  <path d="M10 18 L8 24 M18 18 L20 24" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+                </g>
+                <g transform="translate(8, 5)">
+                  <path d="M4 21 H48 Q56 21 58 14" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M12 21 V18 M44 21 V18" stroke="#cbd5e1" stroke-width="2"/>
+                  <path d="M8 10 H46 L42 18 H12 Z" fill="#dc2626"/>
+                  <path d="M6 10 H48" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+                  <rect x="14" y="5" width="9" height="5" rx="1" fill="#22c55e"/>
+                  <rect x="25" y="6" width="8" height="4" rx="1" fill="#3b82f6"/>
+                  <circle cx="38" cy="8" r="3.5" fill="#fed7aa"/>
+                  <path d="M34 7 L38 2 L42 7 Z" fill="#ef4444"/>
+                  <circle cx="42" cy="4" r="1.6" fill="#ffffff"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      `;
+
+      return `
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-full shrink-0 overflow-hidden border shadow-sm mt-1 mascot-slot bg-slate-900" style="border-color: var(--border-subtle);"></div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="text-xs font-semibold">HN Maths</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full" style="background-color: var(--bg-surface); color: var(--text-muted);">${Renderer.escapeHtml(modeBadge)}</span>
+            </div>
+            ${santaLoadingHtml}
+            <div id="stream_body_${idx}" class="${hasText ? '' : 'hidden'} prose-math ${m.isStreaming ? 'streaming-cursor' : ''}">${hasText ? Renderer.parseMarkdown(m.text, idx) : ''}</div>
+            ${!m.isStreaming && hasText ? `
+              <div class="mt-2 flex items-center gap-2">
+                <button onclick="App.copyMessage(${idx})" class="text-xs px-2.5 py-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors inline-flex items-center gap-1" style="color: var(--text-muted);">
+                  <span>📋</span><span>Sao chép</span>
+                </button>
+              </div>` : ''}
+          </div>
+        </div>`;
+    }).join('');
+
+    this.initMascot();
+    list.querySelectorAll('.prose-math').forEach(el => Renderer.renderMath(el));
+    if (typeof ChristmasGift !== 'undefined') ChristmasGift.mountAll(list);
+    if (scrollBottom) this.scrollChat('bottom');
+  },
+
+  copyMessage(idx) {
+    const chat = State.chats.find(c => c.id === State.activeChatId);
+    const text = chat?.messages?.[idx]?.text || '';
+    if (!text) return;
+    navigator.clipboard?.writeText(text)
+      .then(() => this.showToast('Đã sao chép lời giải'))
+      .catch(() => this.showToast('Không thể sao chép'));
+  },
+
+  openSvgModal(svgId) {
+    const svgCode = State.svgStore[svgId];
+    if (!svgCode) return;
+    State.activeModalSvg = svgCode;
+    document.getElementById('svgZoomContent').innerHTML = `<div class="w-full max-w-3xl">${svgCode}</div>`;
+    document.getElementById('svgZoomModal').classList.replace('hidden', 'flex');
+  },
+
+  closeSvgModal() {
+    document.getElementById('svgZoomModal').classList.replace('flex', 'hidden');
+    State.activeModalSvg = '';
+  },
+
+  downloadSvgById(svgId) {
+    const svgCode = State.svgStore[svgId];
+    if (svgCode) this.triggerSvgDownload(svgCode);
+  },
+
+  downloadActiveModalSvg() {
+    if (State.activeModalSvg) this.triggerSvgDownload(State.activeModalSvg);
+  },
+
+  triggerSvgDownload(svgCode) {
+    const blob = new Blob([svgCode], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `hn-maths-hinh-ve-${Date.now()}.svg`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    this.showToast('Đã tải file hình vẽ SVG');
+  },
+
+  resetPlot(plotId) {
+    const container = document.getElementById(plotId);
+    if (container) Renderer.renderPlots(container.parentElement);
+  },
+
+  scheduleScrollToBottom() {
+    if (State.scrollScheduled) return;
+    State.scrollScheduled = true;
+    requestAnimationFrame(() => {
+      State.scrollScheduled = false;
+      this.scrollChat('bottom');
+    });
+  },
+
+  scrollChat(pos) {
+    const c = document.getElementById('chatContainer');
+    if (!c) return;
+    c.scrollTo({ top: pos === 'top' ? 0 : c.scrollHeight, behavior: 'smooth' });
+  },
+
+  showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.remove('opacity-0', 'translate-y-2');
+    t.classList.add('opacity-100', 'translate-y-0');
+    clearTimeout(State.toastTimer);
+    State.toastTimer = setTimeout(() => {
+      t.classList.remove('opacity-100', 'translate-y-0');
+      t.classList.add('opacity-0', 'translate-y-2');
+    }, 2600);
+  },
+
+  escapeAttr(s) {
+    return String(s).replace(/"/g, '&quot;');
   }
 };
-function toggleSolveDropdown(e) {
-  e.stopPropagation();
-  const menu = document.getElementById('solveDropdownMenu');
-  menu.classList.toggle('hidden');
-}
 
-function chooseSolveMode(mode, icon, label) {
-  if (typeof App !== 'undefined' && App.setMode) {
-    App.setMode(mode);
-  }
-  document.getElementById('solveCurrentIcon').textContent = icon;
-  document.getElementById('solveCurrentLabel').textContent = label;
-  document.getElementById('solveDropdownMenu').classList.add('hidden');
-}
-
-// Bấm ra ngoài thì tự đóng menu
-document.addEventListener('click', function(e) {
-  const wrapper = document.getElementById('solveDropdownWrapper');
-  const menu = document.getElementById('solveDropdownMenu');
-  if (wrapper && menu && !wrapper.contains(e.target)) {
-    menu.classList.add('hidden');
-  }
+document.addEventListener('DOMContentLoaded', () => {
+  SnowEffect.init();
+  App.init();
 });
-document.addEventListener('DOMContentLoaded', () => App.init());
+</script>
+<script>
+  function toggleSolveDropdown(event) {
+    if (event) event.stopPropagation();
+    const menu = document.getElementById('solveDropdownMenu');
+    if (menu) menu.classList.toggle('hidden');
+  }
+
+  function syncSolveDropdownUI(mode) {
+    const map = {
+      auto: { icon: '🤖', label: 'Tự động' },
+      fast: { icon: '⚡', label: 'Giải nhanh' },
+      direct: { icon: '🧠', label: 'Suy nghĩ sâu' }
+    };
+    const item = map[mode] || map.auto;
+    const iconEl = document.getElementById('solveCurrentIcon');
+    const labelEl = document.getElementById('solveCurrentLabel');
+    const btnEl = document.getElementById('solveDropdownBtn');
+
+    if (iconEl) iconEl.textContent = item.icon;
+    if (labelEl) labelEl.textContent = item.label;
+    if (btnEl) {
+      if (map[mode]) btnEl.classList.add('active');
+      else btnEl.classList.remove('active');
+    }
+
+    ['auto', 'fast', 'direct'].forEach(m => {
+      const tick = document.getElementById('tick-' + m);
+      if (tick) tick.classList.toggle('hidden', m !== mode);
+    });
+  }
+
+  function chooseSolveMode(mode, icon, label) {
+    syncSolveDropdownUI(mode);
+    const menu = document.getElementById('solveDropdownMenu');
+    if (menu) menu.classList.add('hidden');
+    if (window.App && typeof App.setMode === 'function') {
+      App.setMode(mode, true);
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    const wrapper = document.getElementById('solveDropdownWrapper');
+    const menu = document.getElementById('solveDropdownMenu');
+    if (menu && !menu.classList.contains('hidden') && wrapper && !wrapper.contains(e.target)) {
+      menu.classList.add('hidden');
+    }
+  });
 </script>
 </body>
 </html>
