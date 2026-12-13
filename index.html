@@ -617,6 +617,74 @@
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     font-weight: 700;
   }
+
+  /* Christmas 10-Day Streak Pixel Tree & Note Card */
+  .xmas-gift-card {
+    background: linear-gradient(180deg, #090d16 0%, #111827 100%);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    border-radius: 1.5rem;
+    padding: 1rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+    overflow: hidden;
+  }
+  .xmas-pixel-canvas {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    image-rendering: pixelated;
+  }
+  .xmas-note-sheet {
+    position: relative;
+    margin-top: 0.75rem;
+    background: #fdf6e3;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 23px,
+      rgba(180, 155, 115, 0.28) 24px
+    );
+    color: #292524;
+    border: 2px solid #d6c3a5;
+    border-radius: 1rem;
+    padding: 0.95rem 1.05rem 1.05rem 1.85rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .xmas-note-sheet.note-hidden {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+    pointer-events: none;
+  }
+  .xmas-note-sheet.note-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .xmas-note-holes {
+    position: absolute;
+    left: 0.55rem;
+    top: 0.85rem;
+    bottom: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .xmas-note-holes span {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: #1e293b;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.6);
+  }
+  .xmas-note-cursor::after {
+    content: '▌';
+    color: #dc2626;
+    animation: cursorBlink 0.75s steps(2) infinite;
+    margin-left: 1px;
+  }
 </style>
 </head>
 <body class="w-screen flex overflow-hidden">
@@ -1012,6 +1080,7 @@
           </div>
           <div class="text-[11px]" style="color: var(--text-muted);">
             Kỷ lục: <strong id="panelBestStreak">0</strong> ngày · <button onclick="App.openNameModal()" class="underline hover:opacity-80">Đổi tên</button>
+            <button id="panelXmasGiftBtn" onclick="ChristmasGift.triggerInChat(StreakSystem.state.currentStreak, true)" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-300 font-semibold hover:opacity-85" title="Mở lại cây thông Noel chuỗi 10 lửa">🎄 Quà Noel</button>
           </div>
         </div>
       </div>
@@ -3609,6 +3678,371 @@ ${systemInstruction}` }] },
 };
 
 /* ============================================================
+   8.4. QUÀ GIÁNG SINH CHUỖI 10 LỬA (CÂY THÔNG PIXEL + NOTE GÕ CHỮ)
+   ============================================================ */
+const ChristmasGift = {
+  CLAIMED_KEY: 'hn_maths_xmas_gift_2026_claimed_v1',
+  MIN_STREAK: 10,
+  activeTimers: [],
+
+  isClaimed() {
+    try { return localStorage.getItem(this.CLAIMED_KEY) === '1'; } catch { return false; }
+  },
+
+  markClaimed() {
+    try { localStorage.setItem(this.CLAIMED_KEY, '1'); } catch {}
+  },
+
+  canUnlock(streakCount) {
+    return Config.SEASONAL_THEME === 'christmas' && Number(streakCount) >= this.MIN_STREAK;
+  },
+
+  buildMessageText(streakCount) {
+    const name = Memory.userName() || StreakSystem.getDisplayName();
+    const days = Math.max(this.MIN_STREAK, Number(streakCount) || 10);
+    return `Merry Christmas, ${name}! 🎅\nÔng già Noel vừa duyệt sổ danh sách ngoan và chấm bạn điểm tuyệt đối nhờ chuỗi ${days} lửa không nghỉ ngày nào!\nChúc bạn Giáng sinh vui vẻ, học đâu nhớ đó, gặp bài khó cũng giải cái rẹt và luôn đồng hành cùng HN Maths nha! 🔥🎁`;
+  },
+
+  triggerInChat(streakCount, isReplay = false) {
+    const days = Math.max(this.MIN_STREAK, Number(streakCount) || 10);
+    if (!isReplay) this.markClaimed();
+
+    if (!State.activeChatId) {
+      const newChat = {
+        id: 'chat_' + Date.now(),
+        title: '🎄 Quà Giáng sinh chuỗi 10 lửa',
+        createdAt: Date.now(),
+        messages: []
+      };
+      State.chats.unshift(newChat);
+      State.activeChatId = newChat.id;
+    }
+
+    const activeChat = State.chats.find(c => c.id === State.activeChatId);
+    if (!activeChat) return;
+
+    const giftId = 'xmas_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    activeChat.messages.push({
+      role: 'model',
+      type: 'christmas_gift',
+      giftId,
+      streakDays: days,
+      text: this.buildMessageText(days),
+      mode: 'auto',
+      animated: false
+    });
+
+    Storage.saveChats();
+    App.renderSidebarHistory();
+    App.renderCurrentChat(false);
+    App.showToast('🎄 Chúc mừng bạn mở khóa Cây thông Noel chuỗi 10 lửa!');
+  },
+
+  renderCardHtml(msg, idx) {
+    const giftId = msg.giftId || `xmas_msg_${idx}`;
+    const days = Math.max(10, Number(msg.streakDays) || 10);
+    const fullText = msg.text || this.buildMessageText(days);
+    const lines = fullText.split('\n');
+    const titleLine = lines[0] || 'Merry Christmas! 🎅';
+    const bodyText = lines.slice(1).join('\n');
+
+    return `
+      <div class="xmas-gift-card my-1" data-xmas-gift="${giftId}" data-xmas-animated="${msg.animated ? '1' : '0'}">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+            <span>🎄</span><span>Món quà đặc biệt · Chuỗi ${days} lửa</span>
+          </span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 font-semibold">✨ Giáng Sinh 2026</span>
+        </div>
+
+        <canvas id="canvas_${giftId}" width="260" height="260" class="xmas-pixel-canvas"></canvas>
+
+        <div id="note_${giftId}" class="xmas-note-sheet ${msg.animated ? 'note-visible' : 'note-hidden'}">
+          <div class="xmas-note-holes" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-red-700">🎄 Chúc mừng đạt chuỗi ${days} ngày!</span>
+            <span class="text-xs">🔔✨</span>
+          </div>
+          <div id="noteTitle_${giftId}" class="font-bold text-sm text-red-800 mb-1">${msg.animated ? Renderer.escapeHtml(titleLine) : ''}</div>
+          <div id="noteBody_${giftId}" class="text-xs sm:text-sm leading-relaxed whitespace-pre-wrap text-stone-800">${msg.animated ? Renderer.escapeHtml(bodyText) : ''}</div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mt-3">
+          <button type="button" onclick="ChristmasGift.replayCard('${giftId}', ${idx})" class="text-xs px-3 py-1.5 rounded-full bg-emerald-600/25 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-600/35 transition-colors">
+            🔄 Vẽ lại cây thông
+          </button>
+          <button type="button" onclick="ChristmasGift.shareAchievement(${days})" class="text-xs px-3 py-1.5 rounded-full bg-amber-500/25 text-amber-200 border border-amber-400/40 hover:bg-amber-500/35 transition-colors">
+            🔥 Khoe thành tích
+          </button>
+        </div>
+      </div>`;
+  },
+
+  mountAll(container) {
+    if (!container) return;
+    const activeChat = State.chats.find(c => c.id === State.activeChatId);
+    container.querySelectorAll('[data-xmas-gift]').forEach(card => {
+      const giftId = card.getAttribute('data-xmas-gift');
+      const alreadyDone = card.getAttribute('data-xmas-animated') === '1';
+      const msg = activeChat?.messages?.find(m => m.giftId === giftId);
+      const fullText = msg?.text || this.buildMessageText(msg?.streakDays || 10);
+      this.playAnimation(giftId, fullText, !alreadyDone, () => {
+        if (msg && !msg.animated) {
+          msg.animated = true;
+          Storage.saveChats();
+        }
+      });
+    });
+  },
+
+  replayCard(giftId, idx) {
+    const activeChat = State.chats.find(c => c.id === State.activeChatId);
+    const msg = activeChat?.messages?.[idx];
+    const fullText = msg?.text || this.buildMessageText(msg?.streakDays || 10);
+    this.playAnimation(giftId, fullText, true);
+  },
+
+  shareAchievement(days) {
+    const name = Memory.userName() || StreakSystem.getDisplayName();
+    const shareText = `🎄 Mình (${name}) vừa đạt chuỗi ${days} ngày học tập liên tiếp trên HN Maths AI và mở khóa Cây thông Noel đặc biệt! 🔥✨ https://hnmaths.id.vn`;
+    navigator.clipboard?.writeText(shareText)
+      .then(() => App.showToast('📋 Đã sao chép thành tích Giáng sinh để khoe bạn bè!'))
+      .catch(() => App.showToast('🎄 Chúc mừng bạn đạt chuỗi ' + days + ' ngày!'));
+  },
+
+  buildTreePixels() {
+    // 52x52 LED pixel matrix matching the pixel tree + ribbon + star + gift boxes
+    const W = 52, H = 52;
+    const pixels = [];
+    const centerX = 25.5;
+
+    // 1. Gift boxes at bottom (y: 44..49)
+    const gifts = [
+      { x0: 8, x1: 14, base: '#dc2626', rib: '#facc15' },
+      { x0: 15, x1: 21, base: '#0d9488', rib: '#f97316' },
+      { x0: 22, x1: 29, base: '#2563eb', rib: '#fde047' },
+      { x0: 30, x1: 36, base: '#ea580c', rib: '#ffffff' },
+      { x0: 37, x1: 43, base: '#7c3aed', rib: '#facc15' }
+    ];
+    for (const g of gifts) {
+      const midX = Math.floor((g.x0 + g.x1) / 2);
+      for (let y = 44; y <= 49; y++) {
+        for (let x = g.x0; x <= g.x1; x++) {
+          const isRibbon = (x === midX || y === 46);
+          pixels.push({ x, y, color: isRibbon ? g.rib : g.base, layer: 0, twinkle: isRibbon });
+        }
+      }
+    }
+
+    // 2. Layered pine tree foliage (y: 11..43)
+    const tiers = [
+      { yStart: 11, yEnd: 18, topW: 1, botW: 7 },
+      { yStart: 17, yEnd: 25, topW: 4, botW: 11 },
+      { yStart: 24, yEnd: 33, topW: 6, botW: 15 },
+      { yStart: 32, yEnd: 43, topW: 9, botW: 20 }
+    ];
+    const occupied = new Set();
+
+    for (const t of tiers) {
+      const span = Math.max(1, t.yEnd - t.yStart);
+      for (let y = t.yStart; y <= t.yEnd; y++) {
+        const progress = (y - t.yStart) / span;
+        const halfW = Math.round(t.topW + progress * (t.botW - t.topW));
+        const xMin = Math.round(centerX - halfW);
+        const xMax = Math.round(centerX + halfW);
+        for (let x = xMin; x <= xMax; x++) {
+          const key = `${x},${y}`;
+          if (occupied.has(key)) continue;
+          occupied.add(key);
+
+          // Diagonal red tinsel garlands
+          const diag = (x + y * 2) % 11;
+          const isGarland = diag === 0 || diag === 1;
+          // Ornaments
+          const hash = (x * 37 + y * 17) % 29;
+          let color = '#16a34a';
+          let twinkle = false;
+
+          if (isGarland) {
+            color = '#ef4444';
+          } else if (hash === 3) {
+            color = '#facc15';
+            twinkle = true;
+          } else if (hash === 9) {
+            color = '#38bdf8';
+            twinkle = true;
+          } else if (hash === 15) {
+            color = '#f43f5e';
+            twinkle = true;
+          } else if (hash === 21) {
+            color = '#c084fc';
+            twinkle = true;
+          } else if ((x + y) % 2 === 0) {
+            color = '#22c55e';
+          } else {
+            color = '#15803d';
+          }
+
+          pixels.push({ x, y, color, layer: 50 - y, twinkle });
+        }
+      }
+    }
+
+    // 3. Golden star & halo on top (y: 4..10)
+    const starCoords = [
+      [25, 5], [26, 5],
+      [25, 6], [26, 6],
+      [22, 7], [23, 7], [24, 7], [25, 7], [26, 7], [27, 7], [28, 7], [29, 7],
+      [23, 8], [24, 8], [25, 8], [26, 8], [27, 8], [28, 8],
+      [24, 9], [25, 9], [26, 9], [27, 9],
+      [23, 10], [28, 10]
+    ];
+    const starSet = new Set(starCoords.map(([x, y]) => `${x},${y}`));
+
+    for (let y = 2; y <= 12; y++) {
+      for (let x = 20; x <= 31; x++) {
+        const dx = x - centerX;
+        const dy = y - 7.5;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (starSet.has(`${x},${y}`)) {
+          pixels.push({ x, y, color: '#fef08a', layer: 46, twinkle: true, isStar: true });
+        } else if (dist <= 5.2 && !occupied.has(`${x},${y}`)) {
+          pixels.push({ x, y, color: 'rgba(250, 204, 21, 0.24)', layer: 45, twinkle: false });
+        }
+      }
+    }
+
+    // Sort bottom-to-top so tree builds upward gradually
+    pixels.sort((a, b) => (b.y - a.y) || (Math.abs(a.x - centerX) - Math.abs(b.x - centerX)));
+    return { W, H, pixels };
+  },
+
+  playAnimation(giftId, fullText, animate = true, onDone = null) {
+    const canvas = document.getElementById(`canvas_${giftId}`);
+    const noteEl = document.getElementById(`note_${giftId}`);
+    const titleEl = document.getElementById(`noteTitle_${giftId}`);
+    const bodyEl = document.getElementById(`noteBody_${giftId}`);
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    const { W, H, pixels } = this.buildTreePixels();
+    const cell = canvas.width / W;
+
+    const lines = fullText.split('\n');
+    const titleLine = lines[0] || 'Merry Christmas! 🎅';
+    const bodyText = lines.slice(1).join('\n');
+
+    let visibleCount = animate ? 0 : pixels.length;
+    let phase = 0;
+
+    if (animate && noteEl && titleEl && bodyEl) {
+      noteEl.classList.remove('note-visible');
+      noteEl.classList.add('note-hidden');
+      titleEl.textContent = '';
+      bodyEl.textContent = '';
+      bodyEl.classList.remove('xmas-note-cursor');
+    }
+
+    const drawFrame = () => {
+      ctx.fillStyle = '#090d16';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Subtle background snow dots
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      for (let i = 0; i < 18; i++) {
+        const sx = ((i * 73 + Math.floor(phase * 3)) % W) * cell + 2;
+        const sy = ((i * 41 + Math.floor(phase * 6)) % H) * cell + 2;
+        ctx.fillRect(sx, sy, 2, 2);
+      }
+
+      const limit = Math.min(pixels.length, visibleCount);
+      for (let i = 0; i < limit; i++) {
+        const p = pixels[i];
+        ctx.fillStyle = p.color;
+        if (p.twinkle) {
+          const pulse = 0.65 + 0.35 * Math.sin(phase * 4 + i * 0.7);
+          ctx.globalAlpha = pulse;
+        } else {
+          ctx.globalAlpha = 1;
+        }
+        const pad = 0.7;
+        ctx.fillRect(
+          p.x * cell + pad,
+          p.y * cell + pad,
+          cell - pad * 2,
+          cell - pad * 2
+        );
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    if (!animate) {
+      drawFrame();
+      return;
+    }
+
+    // Step 1: Build tree pixel-by-pixel from bottom to top (~2.1s)
+    const stepPerTick = Math.max(6, Math.ceil(pixels.length / 55));
+    const buildInterval = setInterval(() => {
+      if (!document.getElementById(`canvas_${giftId}`)) {
+        clearInterval(buildInterval);
+        return;
+      }
+      visibleCount += stepPerTick;
+      phase += 0.25;
+      drawFrame();
+
+      if (visibleCount >= pixels.length) {
+        clearInterval(buildInterval);
+
+        // Keep twinkling gently after full tree is drawn
+        const twinkleInterval = setInterval(() => {
+          if (!document.getElementById(`canvas_${giftId}`)) {
+            clearInterval(twinkleInterval);
+            return;
+          }
+          phase += 0.18;
+          drawFrame();
+        }, 90);
+
+        // Step 2: Reveal note sheet & typewrite greeting character-by-character
+        if (noteEl && titleEl && bodyEl) {
+          noteEl.classList.remove('note-hidden');
+          noteEl.classList.add('note-visible');
+          bodyEl.classList.add('xmas-note-cursor');
+
+          let tIdx = 0;
+          let bIdx = 0;
+          const typeInterval = setInterval(() => {
+            if (!document.getElementById(`noteBody_${giftId}`)) {
+              clearInterval(typeInterval);
+              return;
+            }
+            if (tIdx < titleLine.length) {
+              tIdx++;
+              titleEl.textContent = titleLine.slice(0, tIdx);
+            } else if (bIdx < bodyText.length) {
+              bIdx++;
+              bodyEl.textContent = bodyText.slice(0, bIdx);
+              if (bIdx % 12 === 0) App.scheduleScrollToBottom();
+            } else {
+              clearInterval(typeInterval);
+              bodyEl.classList.remove('xmas-note-cursor');
+              App.scheduleScrollToBottom();
+              if (typeof onDone === 'function') onDone();
+            }
+          }, 28);
+        } else if (typeof onDone === 'function') {
+          onDone();
+        }
+      }
+    }, 36);
+  }
+};
+
+/* ============================================================
    8.5. HỆ THỐNG CHUỖI LỬA (3,7,10,30,100,500,1000) & BXH GÓC PHẢI
    ============================================================ */
 const StreakSystem = {
@@ -3746,6 +4180,9 @@ const StreakSystem = {
     }
     this.subscribeRealtime();
     this.startAutoSync();
+    if (ChristmasGift.canUnlock(this.state.currentStreak) && !ChristmasGift.isClaimed()) {
+      setTimeout(() => ChristmasGift.triggerInChat(this.state.currentStreak, false), 900);
+    }
   },
 
   startAutoSync() {
@@ -3819,7 +4256,9 @@ const StreakSystem = {
       this.state.bestStreak = Math.max(this.state.bestStreak, this.state.currentStreak);
 
       const hitMilestone = this.MILESTONES.find(m => m.days === this.state.currentStreak);
-      if (hitMilestone) {
+      if (ChristmasGift.canUnlock(this.state.currentStreak) && !ChristmasGift.isClaimed()) {
+        setTimeout(() => ChristmasGift.triggerInChat(this.state.currentStreak, false), 650);
+      } else if (hitMilestone) {
         App.showToast(`🎉 CHÚC MỪNG! Bạn đạt cột mốc chuỗi lửa ${hitMilestone.days} ngày (${hitMilestone.title})!`);
       } else {
         App.showToast(`🔥 Tuyệt vời! Đã đủ 3 câu hôm nay — Chuỗi lửa: ${this.state.currentStreak} ngày!`);
@@ -3906,6 +4345,11 @@ const StreakSystem = {
             <span>${m.days}</span>
           </div>`;
       }).join('');
+    }
+
+    const xmasBtn = document.getElementById('panelXmasGiftBtn');
+    if (xmasBtn) {
+      xmasBtn.classList.toggle('hidden', !ChristmasGift.canUnlock(currentStreak));
     }
 
     this.renderLeaderboardList();
@@ -4897,6 +5341,22 @@ const App = {
           </div>`;
       }
 
+      if (msg.type === 'christmas_gift') {
+        return `
+          <div class="flex items-start gap-3 sm:gap-4">
+            <div onclick="App.greetFromMascot(this)" class="w-9 h-9 mascot-interactive shrink-0 mt-0.5" title="Nhấn để chào HN Maths!">
+              <div class="w-full h-full mascot-frame ring-2 ring-red-500/30 mascot-slot bg-slate-900 flex items-center justify-center">${this.getMascotHtml()}</div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs font-semibold">HN Maths</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-300 font-medium">🎄 Quà Giáng sinh</span>
+              </div>
+              ${ChristmasGift.renderCardHtml(msg, idx)}
+            </div>
+          </div>`;
+      }
+
       const isLast = idx === activeChat.messages.length - 1;
       const isFinished = isLast && !msg.isStreaming && !msg.isError && !showTyping;
       const showNextHint = isFinished && msg.mode === 'hint';
@@ -4956,6 +5416,7 @@ const App = {
 
     list.innerHTML = html;
     Renderer.renderMath(list);
+    ChristmasGift.mountAll(list);
     this.scheduleScrollToBottom();
   },
 
