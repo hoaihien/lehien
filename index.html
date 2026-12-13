@@ -3809,8 +3809,8 @@ Chúc bạn Giáng sinh vui vẻ, học đâu nhớ đó, gặp bài khó cũng 
           <button type="button" onclick="ChristmasGift.replayCard('${giftId}', ${idx})" class="text-xs px-3 py-1.5 rounded-full bg-emerald-600/25 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-600/35 transition-colors">
             🔄 Vẽ lại cây thông
           </button>
-          <button type="button" onclick="ChristmasGift.shareAchievement(${days})" class="text-xs px-3 py-1.5 rounded-full bg-amber-500/25 text-amber-200 border border-amber-400/40 hover:bg-amber-500/35 transition-colors">
-            🔥 Khoe thành tích
+          <button type="button" onclick="ChristmasGift.exportImage('${giftId}', ${idx})" class="text-xs px-3 py-1.5 rounded-full bg-amber-500/25 text-amber-200 border border-amber-400/40 hover:bg-amber-500/35 transition-colors">
+            📸 Xuất ảnh
           </button>
         </div>
       </div>`;
@@ -3838,6 +3838,107 @@ Chúc bạn Giáng sinh vui vẻ, học đâu nhớ đó, gặp bài khó cũng 
     const msg = activeChat?.messages?.[idx];
     const fullText = msg?.text || this.buildMessageText(msg?.streakDays || 10);
     this.playAnimation(giftId, fullText, true);
+  },
+
+  async exportImage(giftId, idx) {
+    try {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const activeChat = State.chats.find(c => c.id === State.activeChatId);
+      const msg = activeChat?.messages?.[idx];
+      const days = Math.max(10, Number(msg?.streakDays) || 10);
+      const fullText = msg?.text || this.buildMessageText(days);
+      const lines = fullText.split('\n');
+      const titleLine = lines[0] || 'Merry Christmas! 🎅';
+      const bodyText = lines.slice(1).join('\n');
+
+      const W = 1080, H = 1920;
+      const canvas = document.createElement('canvas');
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      const font = 'system-ui, "Segoe UI", Roboto, Arial, sans-serif';
+
+      // Nền trời đêm + sao
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#0b1220'); bg.addColorStop(1, '#090d16');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(255,255,255,0.35)';
+      for (let i = 0; i < 70; i++) {
+        const x = (i * 97 + 31) % W, y = (i * 211 + 17) % 1100, r = 2 + (i % 3);
+        ctx.fillRect(x, y, r, r);
+      }
+
+      // Tiêu đề nhỏ phía trên
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fcd34d';
+      ctx.font = `700 40px ${font}`;
+      ctx.fillText('🎄 HN Maths AI · Giáng sinh 2026', W / 2, 120);
+
+      // Cây thông (pixel art)
+      const { W: tw, H: th, pixels } = this.buildTreePixels();
+      const cell = 16;
+      const ox = Math.round((W - tw * cell) / 2), oy = 170;
+      for (const px of pixels) {
+        ctx.fillStyle = px.color;
+        ctx.fillRect(ox + px.x * cell + 1, oy + px.y * cell + 1, cell - 2, cell - 2);
+      }
+
+      // Tờ giấy lời chúc
+      const cardX = 80, cardW = W - 160, pad = 48;
+      const bodyFont = `500 36px ${font}`, lh = 52;
+      ctx.font = bodyFont;
+      const wrap = (text, maxW) => {
+        const out = [];
+        for (const para of text.split('\n')) {
+          if (!para.trim()) { out.push(''); continue; }
+          let line = '';
+          for (const word of para.split(' ')) {
+            const test = line ? line + ' ' + word : word;
+            if (ctx.measureText(test).width > maxW && line) { out.push(line); line = word; }
+            else line = test;
+          }
+          out.push(line);
+        }
+        return out;
+      };
+      const bodyLines = wrap(bodyText, cardW - pad * 2);
+      ctx.font = `800 44px ${font}`;
+      const titleLines = wrap(titleLine, cardW - pad * 2);
+      const cardTop = oy + th * cell + 40;
+      const cardH = pad + 44 + titleLines.length * 58 + 12 + bodyLines.length * lh + pad;
+      const cardBottom = Math.min(cardTop + cardH, H - 130);
+
+      ctx.fillStyle = '#fff7e6';
+      StreakStoryExporter._roundRect(ctx, cardX, cardTop, cardW, cardBottom - cardTop, 36);
+      ctx.fill();
+
+      ctx.textAlign = 'left';
+      let y = cardTop + pad + 20;
+      ctx.fillStyle = '#b91c1c';
+      ctx.font = `800 28px ${font}`;
+      ctx.fillText(`🎄 CHÚC MỪNG ĐẠT CHUỖI ${days} NGÀY!`, cardX + pad, y);
+      y += 30;
+      ctx.font = `800 44px ${font}`;
+      ctx.fillStyle = '#991b1b';
+      for (const l of titleLines) { y += 58; ctx.fillText(l, cardX + pad, y); }
+      y += 12;
+      ctx.font = bodyFont;
+      ctx.fillStyle = '#292524';
+      for (const l of bodyLines) { y += lh; if (y < cardBottom - 20) ctx.fillText(l, cardX + pad, y); }
+
+      // Chân trang
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = `700 32px ${font}`;
+      ctx.fillText('hnmaths.id.vn', W / 2, H - 70);
+
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/jpeg', 0.92);
+      a.download = `hn-maths-giang-sinh-chuoi-${days}-ngay.jpg`;
+      a.click();
+      App.showToast('📸 Đã xuất ảnh cây thông và lời chúc Giáng sinh!');
+    } catch {
+      App.showToast('⚠️ Không thể xuất ảnh lúc này, bạn thử lại nhé.');
+    }
   },
 
   shareAchievement(days) {
