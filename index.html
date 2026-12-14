@@ -786,6 +786,17 @@
 
 <!-- Main Workspace -->
 <main id="dropZone" class="flex-1 flex flex-col h-full min-w-0 relative z-10">
+  <!-- Thông báo chạy quảng bá quà Giáng sinh -->
+  <style>
+    .hn-marquee { overflow: hidden; white-space: nowrap; font-size: 12px; line-height: 1; padding: 6px 0; background: linear-gradient(90deg, rgba(220,38,38,0.14), rgba(22,163,74,0.14)); border-bottom: 1px solid rgba(220,38,38,0.25); color: var(--text-primary); }
+    .hn-marquee-text { display: inline-block; padding-left: 100%; animation: hnMarquee 30s linear infinite; }
+    .hn-marquee:hover .hn-marquee-text { animation-play-state: paused; }
+    @keyframes hnMarquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+    @media (prefers-reduced-motion: reduce) { .hn-marquee-text { animation: none; padding-left: 12px; } }
+  </style>
+  <div class="hn-marquee shrink-0" role="note" aria-label="Thông báo">
+    <span class="hn-marquee-text">🎄 Hãy cố gắng chăm chỉ học tập trên HN Maths, đủ chuỗi 10 ngày sẽ có 1 món quà đặc biệt dành cho bạn trong ngày Giáng sinh 🎄</span>
+  </div>
   <!-- Top Header -->
   <header class="h-14 pt-1 px-4 flex items-center justify-between shrink-0 border-b lg:border-b-0 backdrop-blur-sm" style="border-color: var(--border-subtle);">
     <div class="flex items-center gap-2.5 min-w-0">
@@ -3734,9 +3745,59 @@ const ChristmasGift = {
   buildMessageText(streakCount) {
     const name = Memory.userName() || StreakSystem.getDisplayName();
     const days = Math.max(this.MIN_STREAK, Number(streakCount) || 10);
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+    // Câu cá nhân hóa theo thói quen học tập (ngẫu nhiên mỗi lần)
+    const habitPool = [];
+    try {
+      const h = (typeof UserHabits !== 'undefined') ? UserHabits.load() : {};
+      const subs = Object.entries(h.topSubjects || {}).sort((a, b) => b[1] - a[1]).map(([k]) => k);
+      if (subs.length >= 2) {
+        habitPool.push(pick([
+          `Ông già Noel còn để ý bạn hay luyện ${subs[0]} và ${subs[1]}, đúng chất học trò chăm chỉ!`,
+          `${subs[0]} và ${subs[1]} gặp bạn là phải nể, cứ đà này điểm cao nằm trong túi quà rồi!`
+        ]));
+      } else if (subs.length === 1) {
+        habitPool.push(pick([
+          `Ông già Noel còn để ý bạn rất chăm luyện ${subs[0]}, đúng chất học trò chăm chỉ!`,
+          `Bạn mê ${subs[0]} như vậy, cứ đà này điểm cao nằm trong túi quà rồi!`
+        ]));
+      }
+      const grade = String(h.gradeLevel || '').split(' (')[0].trim();
+      if (grade) {
+        habitPool.push(pick([
+          `Ở chặng ${grade}, bạn vẫn giữ lửa đều đặn — Noel nể lắm đó!`,
+          `Hành trình ${grade} có bạn kiên trì như vậy, Noel tin chặng nào cũng vượt qua!`
+        ]));
+      }
+      if (h.stylePref === 'concise') habitPool.push('Bạn thích lời giải ngắn gọn, gãy gọn — Noel cũng gói quà thật gọn cho bạn đây!');
+      else if (h.stylePref === 'detailed') habitPool.push('Bạn thích hiểu cặn kẽ từng bước, kiểu học trò này Noel nể lắm!');
+      const modeLines = {
+        mcq: 'Bạn còn rất siêng làm trắc nghiệm, chốt đáp án chắc sắp thành "thần tốc" rồi!',
+        hint: 'Bạn thích xin gợi ý để tự tìm ra lời giải — kiểu học này nhớ lâu lắm đó!',
+        draw: 'Bạn mê vẽ hình và đồ thị, nhìn hình là hiểu bài ngay — chuẩn học trò tư duy!',
+        social: 'Bạn còn chăm tóm tắt kiến thức Xã hội, nhớ bài gọn gàng đúng kiểu!'
+      };
+      const topMode = Object.entries(h.modeUsage || {})
+        .filter(([k]) => modeLines[k])
+        .sort((a, b) => b[1] - a[1])[0];
+      if (topMode) habitPool.push(modeLines[topMode[0]]);
+    } catch {}
+
+    if (!habitPool.length) {
+      habitPool.push(pick([
+        'Ông già Noel thấy bạn học đều đặn mỗi ngày, đúng chất học trò chăm chỉ!',
+        'Mỗi ngày giữ lửa một chút, hôm nay bạn đã nhận được cả một cây thông quà tặng rồi!'
+      ]));
+    }
+    // Trộn ngẫu nhiên và lấy tối đa 2 câu
+    const habitLines = habitPool.sort(() => Math.random() - 0.5).slice(0, 2).join(' ');
+
     return `Merry Christmas, ${name}! 🎅
 Ông già Noel vừa duyệt sổ danh sách ngoan và chấm bạn điểm tuyệt đối nhờ chuỗi ${days} lửa không nghỉ ngày nào!
-Chúc bạn Giáng sinh vui vẻ, học đâu nhớ đó, gặp bài khó cũng giải cái rẹt và luôn đồng hành cùng HN Maths nha! 🔥🎁`;
+${habitLines}
+Chúc bạn Giáng sinh vui vẻ, học đâu nhớ đó, gặp bài khó cũng giải cái rẹt và luôn đồng hành cùng HN Maths nha! 🔥🎁
+Chúc ${name} có một mùa Giáng sinh ấm áp bên gia đình và người thân! 🎄❤️`;
   },
 
   triggerInChat(streakCount, isReplay = false) {
@@ -3884,7 +3945,7 @@ Chúc bạn Giáng sinh vui vẻ, học đâu nhớ đó, gặp bài khó cũng 
 
       // Tờ giấy lời chúc
       const cardX = 80, cardW = W - 160, pad = 48;
-      const bodyFont = `500 36px ${font}`, lh = 52;
+      let fs = 36, lh = 52, bodyFont = `500 ${fs}px ${font}`;
       ctx.font = bodyFont;
       const wrap = (text, maxW) => {
         const out = [];
@@ -3900,11 +3961,18 @@ Chúc bạn Giáng sinh vui vẻ, học đâu nhớ đó, gặp bài khó cũng 
         }
         return out;
       };
-      const bodyLines = wrap(bodyText, cardW - pad * 2);
       ctx.font = `800 44px ${font}`;
       const titleLines = wrap(titleLine, cardW - pad * 2);
       const cardTop = oy + th * cell + 40;
-      const cardH = pad + 44 + titleLines.length * 58 + 12 + bodyLines.length * lh + pad;
+      let bodyLines, cardH;
+      for (;;) {
+        bodyFont = `500 ${fs}px ${font}`; lh = Math.round(fs * 1.45);
+        ctx.font = bodyFont;
+        bodyLines = wrap(bodyText, cardW - pad * 2);
+        cardH = pad + 44 + titleLines.length * 58 + 12 + bodyLines.length * lh + pad;
+        if (cardTop + cardH <= H - 130 || fs <= 24) break;
+        fs -= 2;
+      }
       const cardBottom = Math.min(cardTop + cardH, H - 130);
 
       ctx.fillStyle = '#fff7e6';
@@ -5781,6 +5849,7 @@ ${f.textContent || '(File không có text trích xuất được)'}`)
     const systemInstruction = GeminiEngine.buildSystemInstruction(activeMode, imagesSnapshot.length > 0, complexity);
 
     let lastStreamRender = 0;
+    this.startSantaProgress(activeChat.messages.length - 1, complexity);
 
     try {
       const finalReply = await GeminiEngine.generate(
@@ -5820,8 +5889,42 @@ ${f.textContent || '(File không có text trích xuất được)'}`)
       this.renderCurrentChat(false);
     } finally {
       State.abortController = null;
+      this.stopSantaProgress();
       this.setGeneratingUI(false);
     }
+  },
+
+  startSantaProgress(msgIdx, complexity) {
+    this.stopSantaProgress();
+    const tau = ({ low: 5, medium: 9, deep: 14, high: 20 })[complexity] || 9;
+    const stages = [
+      [12, 'Ông già Noel đang nhận đề bài...'],
+      [35, 'Ông già Noel đang phân tích đề...'],
+      [65, 'Ông già Noel đang tính toán lời giải...'],
+      [88, 'Ông già Noel đang kiểm tra lại kết quả...'],
+      [101, 'Sắp tới nơi rồi, đang gói đáp án cho bạn...']
+    ];
+    const t0 = Date.now();
+    const tick = () => {
+      const sec = (Date.now() - t0) / 1000;
+      // Tăng nhanh lúc đầu, chậm dần và dừng ở 99% cho tới khi đáp án đầu tiên về
+      const pct = Math.max(1, Math.min(99, Math.round(99 * (1 - Math.exp(-sec / tau)))));
+      const bar = document.getElementById(`santa_bar_${msgIdx}`);
+      if (!bar) return;
+      bar.style.width = pct + '%';
+      const sleigh = document.getElementById(`santa_sleigh_${msgIdx}`);
+      if (sleigh) sleigh.style.left = `calc((100% - 116px) * ${pct / 100})`;
+      const pctEl = document.getElementById(`santa_pct_${msgIdx}`);
+      if (pctEl) pctEl.textContent = pct + '%';
+      const statusEl = document.getElementById(`santa_status_${msgIdx}`);
+      if (statusEl) statusEl.textContent = (stages.find(st => pct < st[0]) || stages[stages.length - 1])[1];
+    };
+    tick();
+    this._santaTimer = setInterval(tick, 250);
+  },
+
+  stopSantaProgress() {
+    if (this._santaTimer) { clearInterval(this._santaTimer); this._santaTimer = null; }
   },
 
   updateStreamingBubble(msgIdx, text, streaming) {
@@ -5829,6 +5932,7 @@ ${f.textContent || '(File không có text trích xuất được)'}`)
     const loadingCard = document.getElementById(`santa_loading_${msgIdx}`);
     if (loadingCard && text.trim()) {
       loadingCard.classList.add('hidden');
+      this.stopSantaProgress();
     }
     if (!el) return;
     el.classList.remove('hidden');
