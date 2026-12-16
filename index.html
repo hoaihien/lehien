@@ -157,16 +157,26 @@
 
   * { box-sizing: border-box; }
 
+  html {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--bg-main);
     color: var(--text-primary);
     transition: background-color 0.25s ease, color 0.25s ease;
     margin: 0;
+    padding: 0;
+    width: 100%;
     height: 100dvh;
-    min-height: 100dvh;
+    max-height: 100dvh;
     overflow: hidden;
-    position: relative;
+    overscroll-behavior: none;
+    position: fixed;
+    inset: 0;
   }
 
   .seasonal-bg {
@@ -785,7 +795,7 @@
 </aside>
 
 <!-- Main Workspace -->
-<main id="dropZone" class="flex-1 flex flex-col h-full min-w-0 relative z-10">
+<main id="dropZone" class="flex-1 flex flex-col h-full min-h-0 overflow-hidden min-w-0 relative z-10">
   <!-- Thông báo chạy quảng bá quà Giáng sinh -->
   <style>
     .hn-marquee { overflow: hidden; white-space: nowrap; font-size: 12px; line-height: 1; padding: 6px 0; background: linear-gradient(90deg, rgba(220,38,38,0.14), rgba(22,163,74,0.14)); border-bottom: 1px solid rgba(220,38,38,0.25); color: var(--text-primary); }
@@ -795,7 +805,7 @@
     @media (prefers-reduced-motion: reduce) { .hn-marquee-text { animation: none; padding-left: 12px; } }
   </style>
   <div class="hn-marquee shrink-0" role="note" aria-label="Thông báo">
-    <span class="hn-marquee-text">🎄 Hãy cố gắng chăm chỉ học tập trên HN Maths, đủ chuỗi 10 ngày sẽ có 1 món quà đặc biệt dành cho bạn trong ngày Giáng sinh 🎄</span>
+    <span class="hn-marquee-text">🎄 Hãy cố gắng chăm chỉ học tập trên HN Maths, đủ chuỗi 3 ngày sẽ có 1 món quà đặc biệt dành cho bạn trong ngày Giáng sinh 🎄</span>
   </div>
   <!-- Top Header -->
   <header class="h-14 pt-1 px-4 flex items-center justify-between shrink-0 border-b lg:border-b-0 backdrop-blur-sm" style="border-color: var(--border-subtle);">
@@ -829,7 +839,7 @@
   </header>
 
   <!-- Chat Viewport -->
-  <section id="chatContainer" class="flex-1 overflow-y-auto px-4 sm:px-6 py-4">
+  <section id="chatContainer" class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 py-4">
     <div class="max-w-3xl mx-auto w-full">
 
       <!-- Welcome Screen -->
@@ -907,7 +917,7 @@
   </section>
 
   <!-- Bottom Composer -->
-  <footer class="px-4 sm:px-6 pb-3 pt-1.5 shrink-0">
+  <footer class="px-4 sm:px-6 pb-3 pt-1.5 shrink-0 z-20" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));">
     <div class="max-w-3xl mx-auto w-full">
 
       <!-- Mode Selector -->
@@ -1099,7 +1109,7 @@
           </div>
           <div class="text-[11px]" style="color: var(--text-muted);">
             Kỷ lục: <strong id="panelBestStreak">0</strong> ngày · <button onclick="App.openNameModal()" class="underline hover:opacity-80">Đổi tên</button>
-            <button id="panelXmasGiftBtn" onclick="ChristmasGift.triggerInChat(StreakSystem.state.currentStreak, true)" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-300 font-semibold hover:opacity-85" title="Mở lại cây thông Noel chuỗi 10 lửa">🎄 Quà Noel</button>
+            <button id="panelXmasGiftBtn" onclick="ChristmasGift.triggerInChat(StreakSystem.state.currentStreak, true)" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-300 font-semibold hover:opacity-85" title="Mở lại cây thông Noel chuỗi 3 lửa">🎄 Quà Noel</button>
           </div>
         </div>
       </div>
@@ -1472,12 +1482,13 @@ const Config = Object.freeze({
 - **Lê Võ Hoài Hiển** và **Lê Thành Hiệp Nghĩa** là sinh viên Trường Đại học Công nghệ Thông tin, ĐHQG-HCM (UIT) và là hai nhà đồng sáng lập ra dự án HN Maths AI.
 - Khi được hỏi chung: giới thiệu cả hai bạn. Khi được hỏi riêng một trong hai bạn: xác nhận bạn đó là sinh viên UIT, ĐHQG-HCM và là một trong hai nhà đồng sáng lập dự án.`,
   API_ENDPOINT: '/gemini',
-FAST_MODEL: 'gemini-3.5-flash-lite',
-DEFAULT_MODEL: 'gemini-3.5-flash-lite',
-GEMMA_MODEL: 'gemini-3.5-flash-lite',
-FALLBACK_MODELS: [
-  'gemini-3.5-flash-lite'
-],
+  FAST_MODEL: 'gemini-2.5-flash-lite',
+  DEFAULT_MODEL: 'gemini-2.5-flash',
+  GEMMA_MODEL: 'gemini-2.5-flash',
+  FALLBACK_MODELS: [
+    'gemini-2.5-flash',
+    'gemini-2.5-flash-lite'
+  ],
   MODE_META: {
     auto: {
       label: '🤖 Tự động',
@@ -3594,10 +3605,21 @@ GHI CHÚ CÁ NHÂN CỦA NGƯỜI DÙNG:
   },
 
   async callModelStream(modelName, contents, systemInstruction, mode, complexity, signal, onChunk, allowThinking = true) {
+    const isFastMode = mode === 'fast';
     const generationConfig = {
-      temperature: (mode === 'fast' || mode === 'mcq') ? 0.05 : (mode === 'hint' ? 0.3 : 0.15),
+      temperature: (mode === 'fast' || mode === 'mcq') ? 0.05 : (mode === 'hint' ? 0.25 : 0.1),
       topP: 0.9
     };
+
+    if (allowThinking && /^gemini-2\.5-/i.test(modelName)) {
+      let budget = 1024;
+      if (isFastMode) budget = 0;
+      else if (complexity === 'low') budget = 512;
+      else if (complexity === 'medium') budget = 1024;
+      else if (complexity === 'high') budget = 2048;
+      else if (complexity === 'deep') budget = 4096;
+      generationConfig.thinkingConfig = { thinkingBudget: budget };
+    }
 
     const isGemma = /^gemma-/i.test(modelName);
     const formattedContents = isGemma && systemInstruction
@@ -3678,10 +3700,10 @@ ${systemInstruction}` }] },
   },
 
   async generate(contents, systemInstruction, mode, complexity, signal, onChunk) {
-    const useLiteFirst = !['direct', 'draw'].includes(mode) && complexity !== 'deep' && complexity !== 'high';
+    const useLiteFirst = mode === 'fast';
     const primaryList = useLiteFirst
       ? [Config.FAST_MODEL, Config.DEFAULT_MODEL]
-      : [Config.DEFAULT_MODEL, Config.GEMMA_MODEL];
+      : [Config.DEFAULT_MODEL, Config.FAST_MODEL];
 
     const candidateModels = [...new Set([...primaryList, ...Config.FALLBACK_MODELS].filter(Boolean))];
     const attemptLogs = [];
@@ -3723,11 +3745,12 @@ ${systemInstruction}` }] },
 };
 
 /* ============================================================
-   8.4. QUÀ GIÁNG SINH CHUỖI 10 LỬA (CÂY THÔNG PIXEL + NOTE GÕ CHỮ)
+   8.4. QUÀ GIÁNG SINH CHUỖI 3 LỬA (CÂY THÔNG PIXEL + NOTE GÕ CHỮ)
    ============================================================ */
 const ChristmasGift = {
   CLAIMED_KEY: 'hn_maths_xmas_gift_2026_claimed_v1',
-  MIN_STREAK: 10,
+  MIN_STREAK: 3,
+  pendingAutoTrigger: 0,
   activeTimers: [],
 
   isClaimed() {
@@ -3744,7 +3767,7 @@ const ChristmasGift = {
 
   buildMessageText(streakCount) {
     const name = Memory.userName() || StreakSystem.getDisplayName();
-    const days = Math.max(this.MIN_STREAK, Number(streakCount) || 10);
+    const days = Math.max(this.MIN_STREAK, Number(streakCount) || this.MIN_STREAK);
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
     // Câu cá nhân hóa theo thói quen học tập (ngẫu nhiên mỗi lần)
@@ -3801,13 +3824,13 @@ Chúc ${name} có một mùa Giáng sinh ấm áp bên gia đình và người t
   },
 
   triggerInChat(streakCount, isReplay = false) {
-    const days = Math.max(this.MIN_STREAK, Number(streakCount) || 10);
+    const days = Math.max(this.MIN_STREAK, Number(streakCount) || this.MIN_STREAK);
     if (!isReplay) this.markClaimed();
 
     if (!State.activeChatId) {
       const newChat = {
         id: 'chat_' + Date.now(),
-        title: '🎄 Quà Giáng sinh chuỗi 10 lửa',
+        title: `🎄 Quà Giáng sinh chuỗi ${days} lửa`,
         createdAt: Date.now(),
         messages: []
       };
@@ -3830,14 +3853,15 @@ Chúc ${name} có một mùa Giáng sinh ấm áp bên gia đình và người t
     });
 
     Storage.saveChats();
+    App.showMessagesView();
     App.renderSidebarHistory();
-    App.renderCurrentChat(false);
-    App.showToast('🎄 Chúc mừng bạn mở khóa Cây thông Noel chuỗi 10 lửa!');
+    App.renderCurrentChat(true);
+    App.showToast(`🎄 Chúc mừng bạn mở khóa Cây thông Noel chuỗi ${days} lửa!`);
   },
 
   renderCardHtml(msg, idx) {
     const giftId = msg.giftId || `xmas_msg_${idx}`;
-    const days = Math.max(10, Number(msg.streakDays) || 10);
+    const days = Math.max(this.MIN_STREAK, Number(msg.streakDays) || this.MIN_STREAK);
     const fullText = msg.text || this.buildMessageText(days);
     const lines = fullText.split('\n');
     const titleLine = lines[0] || 'Merry Christmas! 🎅';
@@ -3884,7 +3908,7 @@ Chúc ${name} có một mùa Giáng sinh ấm áp bên gia đình và người t
       const giftId = card.getAttribute('data-xmas-gift');
       const alreadyDone = card.getAttribute('data-xmas-animated') === '1';
       const msg = activeChat?.messages?.find(m => m.giftId === giftId);
-      const fullText = msg?.text || this.buildMessageText(msg?.streakDays || 10);
+      const fullText = msg?.text || this.buildMessageText(msg?.streakDays || this.MIN_STREAK);
       this.playAnimation(giftId, fullText, !alreadyDone, () => {
         if (msg && !msg.animated) {
           msg.animated = true;
@@ -3897,7 +3921,7 @@ Chúc ${name} có một mùa Giáng sinh ấm áp bên gia đình và người t
   replayCard(giftId, idx) {
     const activeChat = State.chats.find(c => c.id === State.activeChatId);
     const msg = activeChat?.messages?.[idx];
-    const fullText = msg?.text || this.buildMessageText(msg?.streakDays || 10);
+    const fullText = msg?.text || this.buildMessageText(msg?.streakDays || this.MIN_STREAK);
     this.playAnimation(giftId, fullText, true);
   },
 
@@ -3906,7 +3930,7 @@ Chúc ${name} có một mùa Giáng sinh ấm áp bên gia đình và người t
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
       const activeChat = State.chats.find(c => c.id === State.activeChatId);
       const msg = activeChat?.messages?.[idx];
-      const days = Math.max(10, Number(msg?.streakDays) || 10);
+      const days = Math.max(this.MIN_STREAK, Number(msg?.streakDays) || this.MIN_STREAK);
       const fullText = msg?.text || this.buildMessageText(days);
       const lines = fullText.split('\n');
       const titleLine = lines[0] || 'Merry Christmas! 🎅';
@@ -4445,6 +4469,15 @@ const StreakSystem = {
 
     this.saveLocal();
     this.renderUI();
+
+    if (ChristmasGift.canUnlock(this.state.currentStreak) && !ChristmasGift.isClaimed()) {
+      if (State.isGenerating) {
+        ChristmasGift.pendingAutoTrigger = this.state.currentStreak;
+      } else {
+        setTimeout(() => ChristmasGift.triggerInChat(this.state.currentStreak, false), 300);
+      }
+    }
+
     await this.syncToCloud(true);
     await this.fetchLeaderboard(false);
 
@@ -4452,9 +4485,6 @@ const StreakSystem = {
       App.showToast(`${milestoneUnlocked.icon} Chúc mừng! Bạn đạt mốc chuỗi ${milestoneUnlocked.days} ngày (${milestoneUnlocked.title})!`);
     } else if (justCompletedToday) {
       App.showToast(`🔥 Tuyệt vời! Bạn đã hoàn thành ${this.DAILY_TARGET} câu hôm nay — Chuỗi lửa: ${this.state.currentStreak} ngày!`);
-    }
-    if (ChristmasGift.canUnlock(this.state.currentStreak) && !ChristmasGift.isClaimed()) {
-      setTimeout(() => ChristmasGift.triggerInChat(this.state.currentStreak, false), 1100);
     }
   },
 
@@ -5793,6 +5823,10 @@ ${f.textContent || '(File không có text trích xuất được)'}`)
     if (overrideText === null) {
       inputEl.value = '';
       this.autoResizeTextarea(inputEl);
+      if (window.innerWidth < 1024) {
+        inputEl.blur();
+        if (window.scrollY !== 0) window.scrollTo(0, 0);
+      }
     }
     this.clearAllAttachments();
 
@@ -5802,9 +5836,6 @@ ${f.textContent || '(File không có text trích xuất được)'}`)
 
     if (typeof UserHabits !== 'undefined') {
       UserHabits.observePrompt(text, State.currentMode);
-    }
-    if (typeof StreakSystem !== 'undefined') {
-      await StreakSystem.recordQuestionAsked();
     }
 
     this.ensureActiveChat(text || (filesSnapshot[0]?.name ? `Tài liệu: ${filesSnapshot[0].name}` : 'Giải bài tập qua ảnh'));
@@ -5830,18 +5861,23 @@ ${f.textContent || '(File không có text trích xuất được)'}`)
       isStreaming: true
     };
     activeChat.messages.push(modelMsg);
+    const modelMsgIdx = activeChat.messages.length - 1;
 
     this.showMessagesView();
     this.renderSidebarHistory();
     this.renderCurrentChat(true);
     this.setGeneratingUI(true);
 
+    if (typeof StreakSystem !== 'undefined') {
+      StreakSystem.recordQuestionAsked().catch(() => {});
+    }
+
     const abortController = new AbortController();
     State.abortController = abortController;
 
     const complexity = ComplexityRouter.classify(text, imagesSnapshot.length > 0, activeMode, filesSnapshot.length > 0);
     const contents = this.buildContents(
-      activeChat.messages.slice(0, -2),
+      activeChat.messages.slice(0, modelMsgIdx - 1),
       text,
       imagesSnapshot,
       filesSnapshot
@@ -5849,7 +5885,7 @@ ${f.textContent || '(File không có text trích xuất được)'}`)
     const systemInstruction = GeminiEngine.buildSystemInstruction(activeMode, imagesSnapshot.length > 0, complexity);
 
     let lastStreamRender = 0;
-    this.startSantaProgress(activeChat.messages.length - 1, complexity);
+    this.startSantaProgress(modelMsgIdx, complexity);
 
     try {
       const finalReply = await GeminiEngine.generate(
@@ -5863,7 +5899,7 @@ ${f.textContent || '(File không có text trích xuất được)'}`)
           const now = Date.now();
           if (now - lastStreamRender > 55) {
             lastStreamRender = now;
-            this.updateStreamingBubble(activeChat.messages.length - 1, partialText, true);
+            this.updateStreamingBubble(modelMsgIdx, partialText, true);
           }
         }
       );
@@ -5891,6 +5927,12 @@ ${f.textContent || '(File không có text trích xuất được)'}`)
       State.abortController = null;
       this.stopSantaProgress();
       this.setGeneratingUI(false);
+      if (window.scrollY !== 0) window.scrollTo(0, 0);
+      if (typeof ChristmasGift !== 'undefined' && ChristmasGift.pendingAutoTrigger && !ChristmasGift.isClaimed()) {
+        const triggerDays = ChristmasGift.pendingAutoTrigger;
+        ChristmasGift.pendingAutoTrigger = 0;
+        setTimeout(() => ChristmasGift.triggerInChat(triggerDays, false), 350);
+      }
     }
   },
 
@@ -5944,6 +5986,8 @@ ${f.textContent || '(File không có text trích xuất được)'}`)
 
   renderCurrentChat(scrollBottom = true) {
     const list = document.getElementById('messagesList');
+    const chatContainer = document.getElementById('chatContainer');
+    const prevScrollTop = chatContainer ? chatContainer.scrollTop : 0;
     const chat = State.chats.find(c => c.id === State.activeChatId);
     if (!chat) return;
 
@@ -6058,7 +6102,12 @@ ${f.textContent || '(File không có text trích xuất được)'}`)
     this.initMascot();
     list.querySelectorAll('.prose-math').forEach(el => Renderer.renderMath(el));
     if (typeof ChristmasGift !== 'undefined') ChristmasGift.mountAll(list);
-    if (scrollBottom) this.scrollChat('bottom');
+    if (scrollBottom) {
+      this.scrollChat('bottom');
+    } else if (chatContainer) {
+      chatContainer.scrollTop = prevScrollTop;
+      if (window.scrollY !== 0) window.scrollTo(0, 0);
+    }
   },
 
   copyMessage(idx) {
@@ -6113,14 +6162,24 @@ ${f.textContent || '(File không có text trích xuất được)'}`)
     State.scrollScheduled = true;
     requestAnimationFrame(() => {
       State.scrollScheduled = false;
-      this.scrollChat('bottom');
+      const c = document.getElementById('chatContainer');
+      if (!c) return;
+      const nearBottom = (c.scrollHeight - c.scrollTop - c.clientHeight) < 180;
+      if (nearBottom) {
+        c.scrollTop = c.scrollHeight;
+      }
+      if (window.scrollY !== 0) window.scrollTo(0, 0);
     });
   },
 
   scrollChat(pos) {
     const c = document.getElementById('chatContainer');
     if (!c) return;
-    c.scrollTo({ top: pos === 'top' ? 0 : c.scrollHeight, behavior: 'smooth' });
+    if (window.scrollY !== 0) window.scrollTo(0, 0);
+    c.scrollTo({
+      top: pos === 'top' ? 0 : c.scrollHeight,
+      behavior: State.isGenerating ? 'auto' : 'smooth'
+    });
   },
 
   showToast(msg) {
@@ -6143,6 +6202,20 @@ ${f.textContent || '(File không có text trích xuất được)'}`)
 document.addEventListener('DOMContentLoaded', () => {
   SnowEffect.init();
   App.init();
+
+  const syncMobileViewport = () => {
+    if (window.visualViewport) {
+      document.body.style.height = window.visualViewport.height + 'px';
+    }
+    if (window.scrollY !== 0 || window.scrollX !== 0) {
+      window.scrollTo(0, 0);
+    }
+  };
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncMobileViewport);
+    window.visualViewport.addEventListener('scroll', syncMobileViewport);
+  }
+  window.addEventListener('orientationchange', () => setTimeout(syncMobileViewport, 200));
 });
 </script>
 <script>
