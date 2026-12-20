@@ -2,7 +2,11 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop stop-color='%231a73e8'/><stop offset='1' stop-color='%236d3fc4'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><path d='M44 22V16H19l14 16-14 16h25v-6' fill='none' stroke='white' stroke-width='6'/></svg>" />
+<!-- Favicon & logo (file tĩnh ở thư mục gốc repo, Google đọc được) -->
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>HN Maths — Giải Toán AI, Học Toán AI · Lý · Hóa · Sinh Trực Tuyến</title>
 <meta name="description" content="HN Maths — Nền tảng giải Toán AI, học Toán AI, Vật Lý, Hóa Học, Sinh Học thông minh, giải chi tiết từng bước và chụp ảnh giải trắc nghiệm nhanh." />
@@ -14,6 +18,9 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://hnmaths.id.vn/" />
 <meta property="og:site_name" content="HN Maths" />
+<meta property="og:image" content="https://hnmaths.id.vn/logo.png" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://hnmaths.id.vn/logo.png" />
 <meta property="og:title" content="HN Maths — Giải Toán AI &amp; Học Toán AI Thông Minh" />
 <meta property="og:description" content="Trợ lý AI giải Toán, Lý, Hóa, Sinh kỹ lưỡng từng bước và chụp ảnh giải trắc nghiệm nhanh chóng, do Lê Thành Hiệp Nghĩa và Lê Võ Hoài Hiển đồng sáng lập." />
 
@@ -23,30 +30,75 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://hnmaths.id.vn/#website",
+      "url": "https://hnmaths.id.vn/",
+      "name": "HN Maths",
+      "alternateName": [
+        "HN Maths AI",
+        "Giải Toán AI HN Maths"
+      ],
+      "description": "Nền tảng trợ lý AI hỗ trợ học Toán, Vật Lý, Hóa Học, Sinh Học do Lê Thành Hiệp Nghĩa và Lê Võ Hoài Hiển đồng sáng lập.",
+      "inLanguage": "vi",
+      "publisher": {
+        "@id": "https://hnmaths.id.vn/#organization"
+      }
+    },
+    {
       "@type": "Organization",
       "@id": "https://hnmaths.id.vn/#organization",
       "name": "HN Maths",
-      "alternateName": ["HN Maths AI", "HNMATHS", "Giải Toán AI HN Maths"],
+      "alternateName": [
+        "HN Maths AI",
+        "HNMATHS",
+        "Giải Toán AI HN Maths"
+      ],
       "url": "https://hnmaths.id.vn/",
       "description": "HN Maths là nền tảng trợ lý AI hỗ trợ học tập và giải chi tiết Toán học, Vật Lý, Hóa Học, Sinh Học do Lê Thành Hiệp Nghĩa và Lê Võ Hoài Hiển đồng sáng lập.",
       "founder": [
-        { "@id": "https://hnmaths.id.vn/#le-thanh-hiep-nghia" },
-        { "@id": "https://hnmaths.id.vn/#le-vo-hoai-hien" }
-      ]
+        {
+          "@id": "https://hnmaths.id.vn/#le-thanh-hiep-nghia"
+        },
+        {
+          "@id": "https://hnmaths.id.vn/#le-vo-hoai-hien"
+        }
+      ],
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://hnmaths.id.vn/#logo",
+        "url": "https://hnmaths.id.vn/logo.png",
+        "contentUrl": "https://hnmaths.id.vn/logo.png",
+        "width": 512,
+        "height": 512,
+        "caption": "Logo HN Maths"
+      },
+      "image": {
+        "@id": "https://hnmaths.id.vn/#logo"
+      }
     },
     {
       "@type": "Person",
       "@id": "https://hnmaths.id.vn/#le-thanh-hiep-nghia",
       "name": "Lê Thành Hiệp Nghĩa",
-      "alternateName": ["Le Thanh Hiep Nghia", "Lê Thành Hiệp Nghĩa HN Maths"],
+      "alternateName": [
+        "Le Thanh Hiep Nghia",
+        "Lê Thành Hiệp Nghĩa HN Maths"
+      ],
       "jobTitle": "Nhà đồng sáng lập HN Maths",
       "description": "Lê Thành Hiệp Nghĩa là nhà đồng sáng lập nền tảng trợ lý học tập AI HN Maths (Toán, Lý, Hóa, Sinh), sinh viên Trường Đại học Công nghệ Thông tin, ĐHQG-HCM (UIT).",
       "affiliation": {
         "@type": "CollegeOrUniversity",
         "name": "Trường Đại học Công nghệ Thông tin, Đại học Quốc gia TP.HCM (UIT)"
       },
-      "worksFor": { "@id": "https://hnmaths.id.vn/#organization" },
-      "knowsAbout": ["Trí tuệ nhân tạo", "Toán học", "HN Maths", "EdTech"],
+      "worksFor": {
+        "@id": "https://hnmaths.id.vn/#organization"
+      },
+      "knowsAbout": [
+        "Trí tuệ nhân tạo",
+        "Toán học",
+        "HN Maths",
+        "EdTech"
+      ],
       "url": "https://hnmaths.id.vn/",
       "sameAs": []
     },
@@ -54,15 +106,25 @@
       "@type": "Person",
       "@id": "https://hnmaths.id.vn/#le-vo-hoai-hien",
       "name": "Lê Võ Hoài Hiển",
-      "alternateName": ["Le Vo Hoai Hien", "Lê Võ Hoài Hiển HN Maths"],
+      "alternateName": [
+        "Le Vo Hoai Hien",
+        "Lê Võ Hoài Hiển HN Maths"
+      ],
       "jobTitle": "Nhà đồng sáng lập HN Maths",
       "description": "Lê Võ Hoài Hiển là nhà đồng sáng lập nền tảng trợ lý học tập AI HN Maths (Toán, Lý, Hóa, Sinh), sinh viên Trường Đại học Công nghệ Thông tin, ĐHQG-HCM (UIT).",
       "affiliation": {
         "@type": "CollegeOrUniversity",
         "name": "Trường Đại học Công nghệ Thông tin, Đại học Quốc gia TP.HCM (UIT)"
       },
-      "worksFor": { "@id": "https://hnmaths.id.vn/#organization" },
-      "knowsAbout": ["Trí tuệ nhân tạo", "Toán học", "HN Maths", "EdTech"],
+      "worksFor": {
+        "@id": "https://hnmaths.id.vn/#organization"
+      },
+      "knowsAbout": [
+        "Trí tuệ nhân tạo",
+        "Toán học",
+        "HN Maths",
+        "EdTech"
+      ],
       "url": "https://hnmaths.id.vn/",
       "sameAs": []
     },
@@ -70,16 +132,26 @@
       "@type": "WebApplication",
       "@id": "https://hnmaths.id.vn/#webapp",
       "name": "HN Maths",
-      "alternateName": ["HN Maths AI", "Giải Toán AI HN Maths", "Học Toán AI HN Maths"],
+      "alternateName": [
+        "HN Maths AI",
+        "Giải Toán AI HN Maths",
+        "Học Toán AI HN Maths"
+      ],
       "url": "https://hnmaths.id.vn/",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "All",
       "inLanguage": "vi",
       "creator": [
-        { "@id": "https://hnmaths.id.vn/#le-thanh-hiep-nghia" },
-        { "@id": "https://hnmaths.id.vn/#le-vo-hoai-hien" }
+        {
+          "@id": "https://hnmaths.id.vn/#le-thanh-hiep-nghia"
+        },
+        {
+          "@id": "https://hnmaths.id.vn/#le-vo-hoai-hien"
+        }
       ],
-      "publisher": { "@id": "https://hnmaths.id.vn/#organization" },
+      "publisher": {
+        "@id": "https://hnmaths.id.vn/#organization"
+      },
       "description": "Trợ lý AI hỗ trợ giải Toán, Vật Lý, Hóa Học, Sinh Học kỹ lưỡng từng bước và giải trắc nghiệm qua hình ảnh."
     }
   ]
@@ -754,6 +826,14 @@
       <span id="sidebarDocLockBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 bg-amber-500/15 text-amber-600 dark:text-amber-300">🔒 Khóa</span>
     </button>
 
+    <button onclick="AzotaExams.open()" class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-sm font-medium border transition-all hover:shadow-sm" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);" title="Làm đề thi thử trực tuyến trên Azota">
+      <span class="flex items-center gap-2.5 min-w-0">
+        <span class="text-base shrink-0">📝</span>
+        <span class="truncate">Đề thi thử</span>
+      </span>
+      <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">Azota</span>
+    </button>
+
     <button onclick="DocLibrary.openUploadModal()" class="w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium border transition-all hover:opacity-90" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);" title="Gửi ít nhất 1 file tài liệu liên quan để mở khóa xem & tải kho đề thi">
       <span class="flex items-center gap-2.5 min-w-0">
         <span class="text-base shrink-0">📤</span>
@@ -1252,6 +1332,38 @@
 
     <div id="docGridContainer" class="flex-1 overflow-y-auto p-4 sm:p-5">
       <div id="docListGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL: ĐỀ THI THỬ AZOTA (danh sách đọc từ Supabase, bảng azota_exams)
+     ========================================================= -->
+<div id="azotaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-3 sm:p-5 backdrop-blur-sm" onclick="AzotaExams.close()">
+  <div class="w-full max-w-6xl h-[92vh] rounded-3xl shadow-2xl border flex flex-col overflow-hidden" style="background-color: var(--bg-card); border-color: var(--border-subtle);" onclick="event.stopPropagation()">
+    <div class="px-5 py-3.5 border-b flex items-center justify-between gap-3" style="border-color: var(--border-subtle);">
+      <div class="min-w-0">
+        <div class="font-bold text-base sm:text-lg flex items-center gap-2"><span>📝</span><span>Đề thi thử trực tuyến</span></div>
+        <div class="text-xs mt-0.5" style="color: var(--text-muted);">Chọn một đề bên dưới để làm bài ngay trong HN Maths (nền tảng Azota)</div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="AzotaExams.load(true)" class="p-2 rounded-full border text-xs hover:bg-black/5 dark:hover:bg-white/10 transition-colors" style="border-color: var(--border-subtle);" title="Làm mới danh sách">🔄</button>
+        <button onclick="AzotaExams.close()" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label="Đóng">✕</button>
+      </div>
+    </div>
+    <div class="flex-1 min-h-0 flex flex-col md:flex-row">
+      <aside id="azotaList" class="md:w-80 shrink-0 border-b md:border-b-0 md:border-r max-h-[34vh] md:max-h-none overflow-y-auto p-3 space-y-2" style="border-color: var(--border-subtle);"></aside>
+      <section class="flex-1 min-w-0 min-h-0 flex flex-col">
+        <div class="px-4 py-2.5 border-b flex items-center justify-between gap-2" style="border-color: var(--border-subtle);">
+          <div id="azotaCurrentTitle" class="text-sm font-semibold truncate">Chọn một đề để bắt đầu làm bài</div>
+          <a id="azotaOpenTab" href="#" target="_blank" rel="noopener noreferrer" class="hidden shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold hover:opacity-90" style="background-color: var(--accent); color: #fff;">↗ Mở tab mới</a>
+        </div>
+        <div class="flex-1 min-h-0 relative" style="background-color: #ffffff;">
+          <div id="azotaPlaceholder" class="absolute inset-0 flex items-center justify-center text-center p-6 text-sm" style="color: #64748b;">Đề thi sẽ hiển thị ở đây sau khi bạn chọn.</div>
+          <iframe id="azotaFrame" title="Đề thi thử Azota" class="hidden w-full h-full" style="border: 0; background: #ffffff; min-height: 360px;" allow="fullscreen; clipboard-write" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads"></iframe>
+        </div>
+        <div class="px-4 py-1.5 border-t text-[11px]" style="border-color: var(--border-subtle); color: var(--text-muted);">Nếu khung đề không hiển thị hoặc bị chặn, hãy bấm “Mở tab mới” để làm bài trên Azota.</div>
+      </section>
     </div>
   </div>
 </div>
@@ -5109,6 +5221,122 @@ const StreakStoryExporter = {
     ctx.arcTo(x, y + h, x, y, radius);
     ctx.arcTo(x, y, x + w, y, radius);
     ctx.closePath();
+  }
+};
+
+/* ============================================================
+   ĐỀ THI THỬ AZOTA (đọc danh sách từ Supabase: bảng azota_exams)
+   Thêm đề mới: chỉ cần thêm 1 dòng vào bảng trên Supabase, không sửa code.
+   ============================================================ */
+const AzotaExams = {
+  TABLE: 'azota_exams',
+  exams: [],
+  selectedId: null,
+  loaded: false,
+  loading: false,
+  error: '',
+
+  // Chuẩn hóa link/mã đề Azota về https://azota.vn/de-thi/<id>; không hợp lệ thì trả về null
+  toAzotaEmbedUrl(input) {
+    const raw = String(input ?? '').trim();
+    if (!raw || raw.length > 300) return null;
+    if (/^[A-Za-z0-9_-]{3,64}$/.test(raw)) return `https://azota.vn/de-thi/${raw}`;
+    let url;
+    try { url = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`); } catch { return null; }
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+    if (url.username || url.password || url.port) return null;
+    const host = url.hostname.toLowerCase();
+    if (host !== 'azota.vn' && host !== 'www.azota.vn') return null;
+    const m = url.pathname.match(/^\/de-thi\/([A-Za-z0-9_-]{3,64})\/?$/);
+    return m ? `https://azota.vn/de-thi/${m[1]}` : null;
+  },
+
+  open() {
+    document.getElementById('azotaModal').classList.replace('hidden', 'flex');
+    if (typeof App !== 'undefined' && App.toggleSidebar) App.toggleSidebar(false);
+    if (!this.loaded) this.load();
+    else this.render();
+  },
+
+  close() {
+    document.getElementById('azotaModal').classList.replace('flex', 'hidden');
+  },
+
+  async load(force = false) {
+    if (this.loading) return;
+    const sb = (typeof DocLibrary !== 'undefined') ? DocLibrary.supabase : null;
+    if (!sb) {
+      this.error = 'Chưa kết nối được máy chủ dữ liệu. Bạn tải lại trang rồi thử lại nhé.';
+      this.render();
+      return;
+    }
+    this.loading = true;
+    this.error = '';
+    this.render();
+    try {
+      const { data, error } = await sb
+        .from(this.TABLE)
+        .select('id, title, subject, description, azota_link, created_at')
+        .eq('is_active', true)
+        .order('created_at', { ascending: false });
+      if (error) throw error;
+      this.exams = (data || [])
+        .map(r => ({ ...r, embedUrl: this.toAzotaEmbedUrl(r.azota_link) }))
+        .filter(r => r.embedUrl);
+      this.loaded = true;
+    } catch (e) {
+      this.error = `Không tải được danh sách đề: ${e?.message || 'lỗi không xác định'}`;
+    } finally {
+      this.loading = false;
+      this.render();
+    }
+  },
+
+  render() {
+    const box = document.getElementById('azotaList');
+    if (!box) return;
+    const esc = (v) => Renderer.escapeHtml(String(v ?? ''));
+    if (this.loading) {
+      box.innerHTML = '<div class="text-xs text-center py-6" style="color: var(--text-muted);">Đang tải danh sách đề...</div>';
+      return;
+    }
+    if (this.error) {
+      box.innerHTML = `<div class="text-xs p-3 rounded-xl" style="background-color: var(--bg-surface); color: var(--text-secondary);">⚠️ ${esc(this.error)}</div>`;
+      return;
+    }
+    if (!this.exams.length) {
+      box.innerHTML = '<div class="text-xs text-center py-6" style="color: var(--text-muted);">Chưa có đề thi thử nào. Bạn quay lại sau nhé!</div>';
+      return;
+    }
+    box.innerHTML = this.exams.map(ex => {
+      const active = ex.id === this.selectedId;
+      const date = ex.created_at ? new Date(ex.created_at).toLocaleDateString('vi-VN') : '';
+      return `
+        <button type="button" onclick="AzotaExams.select('${esc(ex.id)}')" class="w-full text-left p-3 rounded-2xl border transition-all hover:shadow-sm" style="background-color: ${active ? 'var(--accent-soft)' : 'var(--bg-surface)'}; border-color: ${active ? 'var(--accent)' : 'var(--border-subtle)'}; color: var(--text-primary);">
+          <div class="text-sm font-semibold leading-snug">${esc(ex.title)}</div>
+          ${ex.subject ? `<span class="inline-block mt-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">${esc(ex.subject)}</span>` : ''}
+          ${ex.description ? `<div class="text-[11px] mt-1.5 line-clamp-2" style="color: var(--text-muted);">${esc(ex.description)}</div>` : ''}
+          ${date ? `<div class="text-[10px] mt-1.5" style="color: var(--text-muted);">${esc(date)}</div>` : ''}
+        </button>`;
+    }).join('');
+  },
+
+  // Chỉ nạp iframe khi người dùng bấm chọn đề
+  select(id) {
+    const ex = this.exams.find(e => e.id === id);
+    if (!ex) return;
+    const url = this.toAzotaEmbedUrl(ex.azota_link);
+    if (!url) { App.showToast('⚠️ Link đề không hợp lệ.'); return; }
+    this.selectedId = id;
+    const frame = document.getElementById('azotaFrame');
+    if (frame.getAttribute('src') !== url) frame.setAttribute('src', url);
+    frame.classList.remove('hidden');
+    document.getElementById('azotaPlaceholder').classList.add('hidden');
+    document.getElementById('azotaCurrentTitle').textContent = ex.title;
+    const link = document.getElementById('azotaOpenTab');
+    link.href = url;
+    link.classList.remove('hidden');
+    this.render();
   }
 };
 
