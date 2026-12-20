@@ -1336,12 +1336,32 @@
   </div>
 </div>
 
+<style>
+  /* Đề thi thử: chế độ toàn màn hình trên mobile (class azota-fs do AzotaExams.enterFs() thêm vào) */
+  .azota-exit { display: none; }
+  @media (max-width: 768px), (pointer: coarse) {
+    html.azota-lock, body.azota-lock { overflow: hidden !important; height: 100%; overscroll-behavior: none; }
+    #azotaModal.azota-fs { padding: 0; width: 100vw; height: 100vh; height: 100dvh; align-items: stretch; background-color: var(--bg-card); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    #azotaModal.azota-fs > div { width: 100vw; max-width: none; height: 100vh; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+    #azotaModal.azota-fs #azotaHeader, #azotaModal.azota-fs #azotaTabs, #azotaModal.azota-fs #azotaList { display: none; }
+    #azotaModal.azota-fs .azota-exit { display: inline-flex; }
+    #azotaModal.azota-fs #azotaTopbar { padding: calc(0.5rem + env(safe-area-inset-top, 0px)) calc(0.75rem + env(safe-area-inset-right, 0px)) 0.5rem calc(0.75rem + env(safe-area-inset-left, 0px)); }
+    #azotaModal.azota-fs #azotaPane { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 1rem calc(1rem + env(safe-area-inset-right, 0px)) 0.5rem calc(1rem + env(safe-area-inset-left, 0px)); }
+    #azotaModal.azota-fs #azotaFrameWrap { overflow: auto; -webkit-overflow-scrolling: touch; }
+    #azotaModal.azota-fs #azotaFooter { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px)); }
+    #azotaModal.azota-fs #azotaBanner { bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)); }
+    #azotaModal.azota-fs .azota-quiz { min-height: 100%; display: flex; flex-direction: column; }
+    #azotaModal.azota-fs .azota-quiz .azota-nav { margin-top: auto; }
+    #azotaModal.azota-fs .azota-nav { position: sticky; bottom: 0; z-index: 2; padding: 0.75rem 0 calc(0.75rem + env(safe-area-inset-bottom, 0px)); background-color: var(--bg-card); border-top: 1px solid var(--border-subtle); }
+    #azotaModal.azota-fs .azota-safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  }
+</style>
 <!-- =========================================================
      MODAL: ĐỀ THI THỬ (Azota + bản dự phòng nội bộ, mở khóa bằng thắp lửa streak)
      ========================================================= -->
 <div id="azotaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-2 sm:p-5 backdrop-blur-sm" onclick="AzotaExams.close()">
   <div class="w-full max-w-6xl h-[94vh] rounded-3xl shadow-2xl border flex flex-col overflow-hidden" style="background-color: var(--bg-card); border-color: var(--border-subtle);" onclick="event.stopPropagation()">
-    <div class="px-4 sm:px-5 py-3 border-b flex items-center justify-between gap-3" style="border-color: var(--border-subtle);">
+    <div id="azotaHeader" class="px-4 sm:px-5 py-3 border-b flex items-center justify-between gap-3" style="border-color: var(--border-subtle);">
       <div class="min-w-0">
         <div class="font-bold text-base sm:text-lg flex items-center gap-2"><span>📝</span><span>Đề thi thử trực tuyến</span></div>
         <div class="text-xs mt-0.5" style="color: var(--text-muted);">Thắp lửa 3 câu mỗi ngày để mở khóa làm đề (Azota hoặc bản dự phòng)</div>
@@ -1355,8 +1375,9 @@
     <div class="flex-1 min-h-0 flex flex-col md:flex-row">
       <aside id="azotaList" class="md:w-80 shrink-0 border-b md:border-b-0 md:border-r max-h-[32vh] md:max-h-none overflow-y-auto p-3 space-y-2" style="border-color: var(--border-subtle);"></aside>
       <section class="flex-1 min-w-0 min-h-0 flex flex-col">
-        <div class="px-4 py-2.5 border-b flex items-center justify-between gap-2" style="border-color: var(--border-subtle);">
-          <div id="azotaCurrentTitle" class="text-sm font-semibold truncate">Chọn một đề để bắt đầu</div>
+        <div id="azotaTopbar" class="px-4 py-2.5 border-b flex items-center justify-between gap-2" style="border-color: var(--border-subtle);">
+          <button id="azotaExitBtn" type="button" onclick="AzotaExams.exitFs()" class="azota-exit shrink-0 items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold border" style="border-color: var(--border-subtle); background-color: var(--bg-surface); color: var(--text-primary);" aria-label="Thoát toàn màn hình, quay lại danh sách đề">✕ Thoát</button>
+          <div id="azotaCurrentTitle" class="text-sm font-semibold truncate flex-1 min-w-0">Chọn một đề để bắt đầu</div>
           <a id="azotaOpenTab" href="#" target="_blank" rel="noopener noreferrer" class="hidden shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold hover:opacity-90" style="background-color: var(--accent); color: #fff;">↗ Mở tab mới (đăng nhập Azota)</a>
         </div>
         <div id="azotaPane" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6"></div>
@@ -5254,7 +5275,7 @@ const AzotaExams = {
     { q: '1 byte bằng bao nhiêu bit?', o: ['4', '8', '16', '1024'], c: 1, e: '1 byte = 8 bit.' }
   ],
   exams: [], subject: 'all', selectedId: null, current: null, pending: null,
-  loaded: false, loading: false, error: '', fbCache: {}, quiz: null, _t: null,
+  loaded: false, loading: false, error: '', fbCache: {}, quiz: null, _t: null, _vp: null, _mq: null,
 
   esc(v) { return Renderer.escapeHtml(String(v ?? '')); },
   norm(v) { return String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); },
@@ -5304,13 +5325,39 @@ const AzotaExams = {
     } catch {}
   },
 
+  // ----- Toàn màn hình dọc trên mobile -----
+  MOBILE_MQ: '(max-width: 768px), (pointer: coarse)',
+  isMobile() { return window.matchMedia(this.MOBILE_MQ).matches; },
+  enterFs() {
+    if (!this.isMobile()) return;
+    const m = document.getElementById('azotaModal');
+    if (m.classList.contains('azota-fs')) return;
+    m.classList.add('azota-fs');
+    document.documentElement.classList.add('azota-lock');
+    document.body.classList.add('azota-lock');
+    // viewport-fit=cover để env(safe-area-inset-*) có giá trị trên iPhone (chỉ bật khi đang thi)
+    const vp = document.querySelector('meta[name="viewport"]');
+    if (vp && !/viewport-fit/.test(vp.content)) { this._vp = vp.content; vp.content += ', viewport-fit=cover'; }
+  },
+  exitFs() {
+    document.getElementById('azotaModal').classList.remove('azota-fs');
+    document.documentElement.classList.remove('azota-lock');
+    document.body.classList.remove('azota-lock');
+    const vp = document.querySelector('meta[name="viewport"]');
+    if (vp && this._vp !== null) { vp.content = this._vp; this._vp = null; }
+  },
+
   open() {
+    if (!this._mq) {
+      this._mq = window.matchMedia(this.MOBILE_MQ);
+      this._mq.addEventListener?.('change', (e) => { if (!e.matches) this.exitFs(); });
+    }
     document.getElementById('azotaModal').classList.replace('hidden', 'flex');
     if (typeof App !== 'undefined' && App.toggleSidebar) App.toggleSidebar(false);
     if (!this.loaded) this.load(); else this.render();
     if (!this.current) this.showPane('<div class="text-sm text-center py-10" style="color: var(--text-muted);">Chọn một đề ở danh sách để bắt đầu.</div>');
   },
-  close() { document.getElementById('azotaModal').classList.replace('flex', 'hidden'); },
+  close() { this.exitFs(); document.getElementById('azotaModal').classList.replace('flex', 'hidden'); },
 
   async load() {
     if (this.loading) return;
@@ -5376,6 +5423,7 @@ const AzotaExams = {
     this.selectedId = id; this.current = ex;
     document.getElementById('azotaCurrentTitle').textContent = ex.title;
     this.render();
+    this.enterFs();
     if (!this.isLit()) { this.pending = { id, mode }; this.showGate(); return; }
     this.start(ex, mode);
   },
@@ -5457,13 +5505,13 @@ const AzotaExams = {
     const nav = instant
       ? btn(last ? 'Hoàn thành 🔥' : 'Câu tiếp theo →', last ? 'AzotaExams.finishGate()' : 'AzotaExams.nav(1)', true, picked == null)
       : `${btn('← Trước', 'AzotaExams.nav(-1)', false, q.i === 0)}${last ? btn('Nộp bài', 'AzotaExams.submitExam()', true) : btn('Sau →', 'AzotaExams.nav(1)', true)}`;
-    this.showPane(`<div class="max-w-2xl mx-auto">
+    this.showPane(`<div class="azota-quiz max-w-2xl mx-auto">
       <div class="flex items-center justify-between text-xs mb-2" style="color: var(--text-muted);"><span>${this.esc(q.title)}</span><span>Câu ${q.i + 1}/${q.questions.length}${instant ? '' : ` · đã chọn ${q.ans.filter(a => a != null).length}`}</span></div>
       <div class="h-1.5 rounded-full mb-4 overflow-hidden" style="background-color: var(--bg-surface-hover);"><div class="h-full" style="width: ${pct}%; background-color: var(--accent);"></div></div>
       <div class="text-base font-semibold mb-4 leading-relaxed">${this.esc(cur.q)}</div>
       <div class="space-y-2.5">${opts}</div>
       ${locked ? `<div class="mt-3 text-xs p-3 rounded-xl" style="background-color: var(--bg-surface); color: var(--text-secondary);">${picked === cur.correct ? '✅ Chính xác! ' : '❌ Chưa đúng. '}${this.esc(cur.explanation)}</div>` : ''}
-      <div class="mt-5 flex items-center justify-between gap-2">${nav}</div></div>`);
+      <div class="azota-nav mt-5 flex items-center justify-between gap-2">${nav}</div></div>`);
   },
 
   pick(i) {
@@ -5496,7 +5544,7 @@ const AzotaExams = {
         <div class="text-xs" style="color: var(--text-secondary);">Bạn chọn: ${q.ans[i] == null ? '(bỏ trống)' : this.esc(x.options[q.ans[i]])} · Đáp án đúng: <b>${this.esc(x.options[x.correct])}</b></div>
         ${x.explanation ? `<div class="text-xs mt-1" style="color: var(--text-muted);">${this.esc(x.explanation)}</div>` : ''}</div>`;
     }).join('');
-    this.showPane(`<div class="max-w-2xl mx-auto">
+    this.showPane(`<div class="max-w-2xl mx-auto azota-safe-bottom">
       <div class="text-center mb-5"><div class="text-4xl mb-1">${pct >= 80 ? '🏆' : pct >= 50 ? '👍' : '💪'}</div>
         <div class="text-2xl font-bold">${correct}/${total} câu đúng (${pct}%)</div>
         <div class="text-xs mt-1" style="color: var(--text-muted);">Kết quả đã được lưu vào tiến độ của bạn.</div></div>
