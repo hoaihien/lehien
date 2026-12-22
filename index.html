@@ -6885,5 +6885,37 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 </script>
+<script>
+/* Lớp chống xem code NHẸ: chỉ cản người dùng thông thường, không thể giấu code tuyệt đối.
+   Tắt hoàn toàn: đổi ENABLED thành false. Không chạy với trình thu thập (Google, Bing...). */
+(() => {
+  const ANTI_INSPECT = { ENABLED: true, DETECT_DEVTOOLS: false };
+  if (!ANTI_INSPECT.ENABLED) return;
+  if (/bot|crawl|spider|slurp|mediapartners|lighthouse|facebookexternalhit/i.test(navigator.userAgent)) return;
+  const editable = (t) => !!(t && t.closest && t.closest('input, textarea, select, [contenteditable="true"], [contenteditable=""]'));
+  // Chuột phải: chặn ở vùng nội dung, vẫn cho dùng trong ô nhập (dán/sao chép)
+  document.addEventListener('contextmenu', (e) => { if (!editable(e.target)) e.preventDefault(); });
+  // F12, Ctrl+Shift+I/J/C/K, Ctrl+U (Windows/Linux) và Cmd+Option+I/J/C/U (Mac)
+  document.addEventListener('keydown', (e) => {
+    const c = e.code, ctrl = e.ctrlKey, meta = e.metaKey;
+    const hit = c === 'F12'
+      || (ctrl && e.shiftKey && ['KeyI', 'KeyJ', 'KeyC', 'KeyK'].includes(c))
+      || (ctrl && !e.shiftKey && !e.altKey && c === 'KeyU')
+      || (meta && e.altKey && ['KeyI', 'KeyJ', 'KeyC', 'KeyU'].includes(c));
+    if (hit) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  // Tùy chọn (mặc định TẮT, chưa kiểm chứng trên mọi trình duyệt): che trang khi phát hiện DevTools đang mở
+  if (ANTI_INSPECT.DETECT_DEVTOOLS && !matchMedia('(pointer: coarse)').matches) {
+    let opened = false;
+    const probe = new Image();
+    Object.defineProperty(probe, 'id', { get() { opened = true; return ''; } });
+    const ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;background:#0b1220;color:#fff;font:600 16px system-ui,sans-serif';
+    ov.textContent = 'Vui lòng đóng công cụ nhà phát triển (F12) để tiếp tục sử dụng HN Maths.';
+    document.body.appendChild(ov);
+    setInterval(() => { opened = false; console.log(probe); ov.style.display = opened ? 'flex' : 'none'; }, 1500);
+  }
+})();
+</script>
 </body>
 </html>
