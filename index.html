@@ -3758,6 +3758,12 @@ GHI CHÚ CÁ NHÂN CỦA NGƯỜI DÙNG:
       generationConfig.thinkingConfig = { thinkingBudget: budget };
     }
 
+    // Giới hạn đầu ra đủ lớn theo chế độ (token suy nghĩ của gemini-2.5 cũng tính vào giới hạn này)
+    const baseMax = ({ fast: 2048, mcq: 3072, hint: 4096, social: 6144, draw: 8192, direct: 8192, auto: 8192 })[mode] || 8192;
+    const deepBoost = (complexity === 'high' || complexity === 'deep') && mode !== 'fast' && mode !== 'mcq' ? 4096 : 0;
+    generationConfig.maxOutputTokens = Math.min(/^gemma-/i.test(modelName) ? 8192 : 16384,
+      baseMax + deepBoost + (generationConfig.thinkingConfig?.thinkingBudget || 0));
+
     const isGemma = /^gemma-/i.test(modelName);
     const formattedContents = isGemma && systemInstruction
       ? [
@@ -3776,67 +3782,96 @@ ${systemInstruction}` }] },
       generationConfig
     };
 
-    const res = await fetch(Config.API_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal
-    });
+    // Gọi tối đa 3 lượt: lượt đầu + tối đa 2 lượt "viết tiếp" nếu câu trả lời bị cắt giữa chừng
+    let accumulated = '';
+    let stillCut = false;
+    for (let round = 0; round < 3; round++) {
+      const reqContents = round === 0 ? formattedContents : [
+        ...formattedContents,
+        { role: 'model', parts: [{ text: accumulated }] },
+        { role: 'user', parts: [{ text: 'Câu trả lời trên bị dừng giữa chừng. Hãy viết tiếp NGAY từ chỗ đang dừng, không lặp lại phần đã viết, không chào hỏi lại.' }] }
+      ];
+      const res = await fetch(Config.API_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...payload, contents: reqContents }),
+        signal
+      });
 
-    if (!res.ok) {
-      const errData = await res.json().catch(() => ({}));
-      const msg = errData?.error?.message || errData?.message || `HTTP_${res.status}`;
-      const err = new Error(msg);
-      err.status = res.status;
-      err.code = errData?.error?.code || errData?.code;
-      throw err;
-    }
-
-    const contentType = res.headers.get('content-type') || '';
-
-    if (contentType.includes('text/event-stream') && res.body) {
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder('utf-8');
-      let buffer = '';
-      let accumulated = '';
-
-      while (true) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        const lines = buffer.split('\n');
-        buffer = lines.pop() || '';
-
-        for (const line of lines) {
-          const trimmed = line.trim();
-          if (!trimmed.startsWith('data:')) continue;
-          const jsonStr = trimmed.slice(5).trim();
-          if (!jsonStr || jsonStr === '[DONE]') continue;
-          try {
-            const parsed = JSON.parse(jsonStr);
-            const delta = this.extractTextFromCandidate(parsed);
-            if (delta) {
-              accumulated += delta;
-              if (onChunk) onChunk(SilentVerifier.cleanFinalOutput(accumulated));
-            }
-          } catch {}
-        }
+      if (!res.ok) {
+        if (accumulated) { stillCut = true; break; } // đã có nội dung: giữ lại và hiện nút "Tiếp tục trả lời"
+        const errData = await res.json().catch(() => ({}));
+        const msg = errData?.error?.message || errData?.message || `HTTP_${res.status}`;
+        const err = new Error(msg);
+        err.status = res.status;
+        err.code = errData?.error?.code || errData?.code;
+        throw err;
       }
 
-      const finalClean = SilentVerifier.cleanFinalOutput(accumulated);
-      if (!finalClean) throw new Error('EMPTY_RESPONSE');
-      return finalClean;
+      const contentType = res.headers.get('content-type') || '';
+      let finish = null, broken = false, roundText = '';
+
+      if (contentType.includes('text/event-stream') && res.body) {
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder('utf-8');
+        let buffer = '';
+        try {
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop() || '';
+            for (const line of lines) {
+              const trimmed = line.trim();
+              if (!trimmed.startsWith('data:')) continue;
+              const jsonStr = trimmed.slice(5).trim();
+              if (!jsonStr || jsonStr === '[DONE]') continue;
+              try {
+                const parsed = JSON.parse(jsonStr);
+                finish = parsed?.candidates?.[0]?.finishReason || finish;
+                const delta = this.extractTextFromCandidate(parsed);
+                if (delta) {
+                  roundText += delta;
+                  accumulated += delta;
+                  if (onChunk) onChunk(SilentVerifier.cleanFinalOutput(accumulated));
+                }
+              } catch {}
+            }
+          }
+        } catch (e) {
+          if (e?.name === 'AbortError' || signal?.aborted) throw e;
+          broken = true; // mất kết nối giữa luồng (ví dụ ERR_INCOMPLETE_CHUNKED_ENCODING)
+        }
+      } else {
+        const data = await res.json();
+        roundText = this.extractTextFromCandidate(data).trim();
+        finish = data?.candidates?.[0]?.finishReason || null;
+        accumulated += roundText;
+        if (roundText && onChunk) onChunk(SilentVerifier.cleanFinalOutput(accumulated));
+      }
+
+      if (!accumulated) {
+        if (broken) throw new Error('STREAM_INTERRUPTED');
+        break;
+      }
+      if (!roundText && round > 0) { stillCut = true; break; }
+      // Bị cắt nếu: đứt kết nối, hết token, hoặc luồng kết thúc mà không có finishReason
+      const cut = broken || finish === 'MAX_TOKENS' || (!finish && !!roundText);
+      stillCut = cut;
+      if (!cut) break;
     }
 
-    const data = await res.json();
-    const rawAnswer = this.extractTextFromCandidate(data).trim();
-    const cleanedAnswer = SilentVerifier.cleanFinalOutput(rawAnswer);
-    if (!cleanedAnswer) throw new Error('EMPTY_RESPONSE');
-    if (onChunk) onChunk(cleanedAnswer);
-    return cleanedAnswer;
+    const finalClean = SilentVerifier.cleanFinalOutput(accumulated);
+    if (!finalClean) throw new Error('EMPTY_RESPONSE');
+    this.lastIncomplete = stillCut;
+    return finalClean;
   },
 
+  lastIncomplete: false,
+
   async generate(contents, systemInstruction, mode, complexity, signal, onChunk) {
+    this.lastIncomplete = false;
     const useLiteFirst = mode === 'fast';
     const primaryList = useLiteFirst
       ? [Config.FAST_MODEL, Config.DEFAULT_MODEL]
@@ -3886,16 +3921,17 @@ ${systemInstruction}` }] },
    ============================================================ */
 const ChristmasGift = {
   CLAIMED_KEY: 'hn_maths_xmas_gift_2026_claimed_v1',
+  AUTO_KEY: 'hn_maths_xmas_auto_2026_m3_v1', // cờ theo mùa 2026 + mốc 3 lửa: tự hiện đúng 1 lần
   MIN_STREAK: 3,
   pendingAutoTrigger: 0,
   activeTimers: [],
 
   isClaimed() {
-    try { return localStorage.getItem(this.CLAIMED_KEY) === '1'; } catch { return false; }
+    try { return localStorage.getItem(this.AUTO_KEY) === '1'; } catch { return false; }
   },
 
   markClaimed() {
-    try { localStorage.setItem(this.CLAIMED_KEY, '1'); } catch {}
+    try { localStorage.setItem(this.AUTO_KEY, '1'); localStorage.setItem(this.CLAIMED_KEY, '1'); } catch {}
   },
 
   canUnlock(streakCount) {
@@ -3962,7 +3998,11 @@ Chúc ${name} có một mùa Giáng sinh ấm áp bên gia đình và người t
 
   triggerInChat(streakCount, isReplay = false) {
     const days = Math.max(this.MIN_STREAK, Number(streakCount) || this.MIN_STREAK);
-    if (!isReplay) this.markClaimed();
+    if (!isReplay) {
+      if (this.isClaimed()) return; // đã tự hiện rồi, không bật lặp
+      if (State.isGenerating) { this.pendingAutoTrigger = days; return; } // không chen ngang lúc đang trả lời
+      this.markClaimed();
+    }
 
     if (!State.activeChatId) {
       const newChat = {
@@ -4527,6 +4567,11 @@ const StreakSystem = {
     }
     this.applyPanelVisibility();
     this.renderUI();
+
+    // Hiện lời chúc Noel ngay khi tải trang nếu đã đạt chuỗi 3 (không phụ thuộc mạng/Supabase)
+    if (ChristmasGift.canUnlock(this.state.currentStreak) && !ChristmasGift.isClaimed()) {
+      setTimeout(() => ChristmasGift.triggerInChat(this.state.currentStreak, false), 1200);
+    }
 
     await this.fetchLeaderboard(false);
     if (this.state.totalQuestions > 0 || this.state.currentStreak > 0 || this.state.bestStreak > 0 || Memory.userName()) {
@@ -6184,15 +6229,18 @@ Ngay khi được duyệt, kiến thức này sẽ được cập nhật và áp
   buildContents(chatMessages, currentText, currentImages, currentFiles) {
     const contents = [];
     const historySlice = chatMessages.slice(-6);
+    let lastUserIdx = -1;
+    historySlice.forEach((m, i) => { if (m.role === 'user') lastUserIdx = i; });
 
-    for (const msg of historySlice) {
+    for (const [hi, msg] of historySlice.entries()) {
       if (msg.type === 'christmas_gift') continue;
       if (msg.role === 'user') {
         const parts = [];
         const imgs = Array.isArray(msg.images) && msg.images.length
           ? msg.images
           : (msg.imageBase64 ? [{ base64: msg.imageBase64, mime: msg.imageMime || 'image/jpeg' }] : []);
-        for (const im of imgs) {
+        // Chỉ gửi lại ảnh của lượt người dùng gần nhất; ảnh cũ bỏ đi để nhẹ payload
+        for (const im of (hi === lastUserIdx ? imgs : [])) {
           if (im.base64) parts.push({ inlineData: { mimeType: im.mime || 'image/jpeg', data: im.base64 } });
         }
         let bodyText = msg.text || '';
@@ -6200,14 +6248,15 @@ Ngay khi được duyệt, kiến thức này sẽ được cập nhật và áp
           const fileBlock = msg.files.map(f => `
 
 --- NỘI DUNG FILE: ${f.name} ---
-${f.textContent || ''}`).join('');
+${hi === lastUserIdx ? (f.textContent || '') : (f.textContent || '').slice(0, 1500)}`).join('');
           bodyText += fileBlock;
         }
         if (bodyText.trim()) parts.push({ text: bodyText });
         else if (parts.length) parts.push({ text: 'Hãy giải chi tiết bài tập trong ảnh này giúp mình.' });
+        else if (imgs.length) parts.push({ text: '[Ảnh đã gửi ở lượt trước]' });
         if (parts.length) contents.push({ role: 'user', parts });
       } else if (msg.role === 'model' && msg.text) {
-        contents.push({ role: 'model', parts: [{ text: SilentVerifier.cleanFinalOutput(msg.text) }] });
+        contents.push({ role: 'model', parts: [{ text: SilentVerifier.cleanFinalOutput(msg.text).slice(0, 3500) }] });
       }
     }
 
@@ -6324,7 +6373,14 @@ ${f.textContent || '(File không có text trích xuất được)'}`)
     );
     const systemInstruction = GeminiEngine.buildSystemInstruction(activeMode, imagesSnapshot.length > 0, complexity);
 
-    let lastStreamRender = 0;
+    let lastStreamRender = 0, rafId = 0, pendingPartial = '';
+    const flushStream = () => {
+      rafId = 0;
+      const t = performance.now();
+      if (t - lastStreamRender < 80) { rafId = requestAnimationFrame(flushStream); return; }
+      lastStreamRender = t;
+      this.updateStreamingBubble(modelMsgIdx, pendingPartial, true);
+    };
     this.startSantaProgress(modelMsgIdx, complexity);
 
     try {
@@ -6336,15 +6392,14 @@ ${f.textContent || '(File không có text trích xuất được)'}`)
         abortController.signal,
         (partialText) => {
           modelMsg.text = partialText;
-          const now = Date.now();
-          if (now - lastStreamRender > 55) {
-            lastStreamRender = now;
-            this.updateStreamingBubble(modelMsgIdx, partialText, true);
-          }
+          pendingPartial = partialText;
+          if (!rafId) rafId = requestAnimationFrame(flushStream); // gom render Markdown/KaTeX theo khung hình
         }
       );
 
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       modelMsg.text = finalReply;
+      modelMsg.incomplete = !!GeminiEngine.lastIncomplete;
       modelMsg.isStreaming = false;
       Storage.saveChats();
       this.renderCurrentChat(false);
@@ -6364,6 +6419,7 @@ ${f.textContent || '(File không có text trích xuất được)'}`)
       Storage.saveChats();
       this.renderCurrentChat(false);
     } finally {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       State.abortController = null;
       this.stopSantaProgress();
       this.setGeneratingUI(false);
@@ -6534,6 +6590,7 @@ ${f.textContent || '(File không có text trích xuất được)'}`)
                 <button onclick="App.copyMessage(${idx})" class="text-xs px-2.5 py-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors inline-flex items-center gap-1" style="color: var(--text-muted);">
                   <span>📋</span><span>Sao chép</span>
                 </button>
+                ${m.incomplete ? `<button onclick="App.continueAnswer()" class="text-xs px-2.5 py-1 rounded-lg font-semibold hover:opacity-90" style="background-color: var(--accent); color: #fff;">➡️ Tiếp tục trả lời</button>` : ''}
               </div>` : ''}
           </div>
         </div>`;
@@ -6548,6 +6605,14 @@ ${f.textContent || '(File không có text trích xuất được)'}`)
       chatContainer.scrollTop = prevScrollTop;
       if (window.scrollY !== 0) window.scrollTo(0, 0);
     }
+  },
+
+  continueAnswer() {
+    if (State.isGenerating) return;
+    const chat = State.chats.find(c => c.id === State.activeChatId);
+    const last = chat?.messages?.[chat.messages.length - 1];
+    if (last) last.incomplete = false;
+    this.sendMessage('Hãy tiếp tục câu trả lời ngay từ chỗ đang dừng, không lặp lại phần đã viết.');
   },
 
   copyMessage(idx) {
