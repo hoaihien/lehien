@@ -1339,12 +1339,18 @@
 <style>
   /* Đề thi thử: chế độ toàn màn hình trên mobile (class azota-fs do AzotaExams.enterFs() thêm vào) */
   .azota-exit { display: none; }
+  body.exam-locked #sendBtn { pointer-events: none; opacity: 0.4; }
   @media (max-width: 768px), (pointer: coarse) {
     html.azota-lock, body.azota-lock { overflow: hidden !important; height: 100%; overscroll-behavior: none; }
     #azotaModal.azota-fs { padding: 0; width: 100vw; height: 100vh; height: 100dvh; align-items: stretch; background-color: var(--bg-card); -webkit-backdrop-filter: none; backdrop-filter: none; }
     #azotaModal.azota-fs > div { width: 100vw; max-width: none; height: 100vh; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
     #azotaModal.azota-fs #azotaHeader, #azotaModal.azota-fs #azotaTabs, #azotaModal.azota-fs #azotaList { display: none; }
     #azotaModal.azota-fs .azota-exit { display: inline-flex; }
+    #azotaModal.azota-fs #azotaTopbar { flex-wrap: wrap; }
+    #azotaModal.azota-fs #azotaExitBtn { order: 1; }
+    #azotaModal.azota-fs #azotaTimer { order: 2; margin-left: auto; }
+    #azotaModal.azota-fs #azotaCurrentTitle { order: 3; flex-basis: 100%; }
+    #azotaModal.azota-fs #azotaOpenTab { order: 4; }
     #azotaModal.azota-fs #azotaTopbar { padding: calc(0.5rem + env(safe-area-inset-top, 0px)) calc(0.75rem + env(safe-area-inset-right, 0px)) 0.5rem calc(0.75rem + env(safe-area-inset-left, 0px)); }
     #azotaModal.azota-fs #azotaPane { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 1rem calc(1rem + env(safe-area-inset-right, 0px)) 0.5rem calc(1rem + env(safe-area-inset-left, 0px)); }
     #azotaModal.azota-fs #azotaFrameWrap { overflow: auto; -webkit-overflow-scrolling: touch; }
@@ -1376,9 +1382,10 @@
       <aside id="azotaList" class="md:w-80 shrink-0 border-b md:border-b-0 md:border-r max-h-[32vh] md:max-h-none overflow-y-auto p-3 space-y-2" style="border-color: var(--border-subtle);"></aside>
       <section class="flex-1 min-w-0 min-h-0 flex flex-col">
         <div id="azotaTopbar" class="px-4 py-2.5 border-b flex items-center justify-between gap-2" style="border-color: var(--border-subtle);">
-          <button id="azotaExitBtn" type="button" onclick="AzotaExams.exitFs()" class="azota-exit shrink-0 items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold border" style="border-color: var(--border-subtle); background-color: var(--bg-surface); color: var(--text-primary);" aria-label="Thoát toàn màn hình, quay lại danh sách đề">✕ Thoát</button>
+          <button id="azotaExitBtn" type="button" onclick="AzotaExams.leaveExam()" class="azota-exit shrink-0 items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold border" style="border-color: var(--border-subtle); background-color: var(--bg-surface); color: var(--text-primary);" aria-label="Thoát toàn màn hình, quay lại danh sách đề">✕ Thoát</button>
           <div id="azotaCurrentTitle" class="text-sm font-semibold truncate flex-1 min-w-0">Chọn một đề để bắt đầu</div>
           <a id="azotaOpenTab" href="#" target="_blank" rel="noopener noreferrer" class="hidden shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold hover:opacity-90" style="background-color: var(--accent); color: #fff;">↗ Mở tab mới (đăng nhập Azota)</a>
+          <span id="azotaTimer" class="hidden shrink-0 px-2.5 py-1 rounded-full text-xs font-bold" style="background-color: var(--accent-soft); color: var(--text-primary); font-variant-numeric: tabular-nums;" role="timer">⏱ 00:00</span>
         </div>
         <div id="azotaPane" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6"></div>
         <div id="azotaFrameWrap" class="hidden flex-1 min-h-0 relative" style="background-color: #ffffff;">
@@ -1386,8 +1393,9 @@
           <div id="azotaBanner" class="hidden absolute left-3 right-3 bottom-3 p-3 rounded-2xl shadow-lg text-xs flex items-center justify-between gap-2 flex-wrap" style="background-color: #fff7ed; color: #9a3412; border: 1px solid #fed7aa;"><span>Azota phản hồi chậm hoặc đang bị chặn.</span><button onclick="AzotaExams.request(AzotaExams.selectedId, 'fallback')" class="px-3 py-1.5 rounded-full font-semibold" style="background-color: #ea580c; color: #fff;">🛟 Làm bản dự phòng</button></div>
         </div>
         <div id="azotaFooter" class="hidden px-4 py-2 border-t text-[11px] flex items-center justify-between gap-2 flex-wrap" style="border-color: var(--border-subtle); color: var(--text-muted);">
-          <span>Khung đề không hiển thị? Azota có thể đang quá tải.</span>
+          <span>🔒 AI tạm khóa khi đang làm bài. Khung đề không hiển thị? Azota có thể đang quá tải.</span>
           <button onclick="AzotaExams.request(AzotaExams.selectedId, 'fallback')" class="px-3 py-1 rounded-full border font-semibold hover:opacity-90" style="border-color: var(--border-subtle); color: var(--text-primary);">🛟 Làm bản dự phòng nội bộ</button>
+          <button onclick="AzotaExams.finishAzota()" class="px-3 py-1 rounded-full font-semibold hover:opacity-90" style="background-color: var(--accent); color: #fff;">✅ Đã nộp bài</button>
         </div>
       </section>
     </div>
@@ -1468,8 +1476,8 @@
         <div id="previewDocMeta" class="text-xs mt-0.5" style="color: var(--text-muted);"></div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button id="previewSolveAiBtn" onclick="DocLibrary.sendPreviewDocToAI()" class="hidden px-3 py-1.5 rounded-full text-xs font-semibold transition-all hover:opacity-90" style="background-color: var(--accent-soft); color: var(--accent-text);">
-          🤖 Hỏi AI giải đề này
+        <button id="previewSolveAiBtn" onclick="DocLibrary.solveActiveDoc()" class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all hover:opacity-90" style="background-color: var(--accent-soft); color: var(--accent-text);">
+          💡 Giải đề
         </button>
         <button id="previewDownloadBtn" onclick="DocLibrary.downloadActivePreview()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 transition-colors">
           ⬇️ Tải xuống
@@ -1666,6 +1674,8 @@ const Config = Object.freeze({
    2. APPLICATION STATE
    ============================================================ */
 const State = {
+  isTakingExam: false, // cờ trung tâm: đang làm đề thi thử (khóa AI)
+  examSource: null,
   chats: [],
   activeChatId: null,
   currentMode: 'auto',
@@ -2941,7 +2951,7 @@ const DocLibrary = {
     const solveBtn = document.getElementById('previewSolveAiBtn');
 
     if (doc.isCommunityDoc) {
-      solveBtn.classList.add('hidden');
+      solveBtn.classList.remove('hidden');
       const ext = (doc.format || '').toLowerCase();
       const url = doc.fileUrl;
 
@@ -2983,6 +2993,18 @@ const DocLibrary = {
 
   downloadActivePreview() {
     if (this.state.activePreviewDocId) this.downloadDoc(this.state.activePreviewDocId);
+  },
+
+  // Nút "Giải đề": có nội dung chữ thì giải từng bước, là file (PDF/ảnh) thì hướng dẫn phương pháp
+  solveActiveDoc() {
+    if (ExamLock.guard()) return;
+    const doc = this.getAllDocs().find(d => d.id === this.state.activePreviewDocId);
+    if (!doc) return;
+    if (doc.content) { this.sendPreviewDocToAI(); return; }
+    this.closePreviewModal();
+    this.closeLibrary();
+    App.setMode('direct');
+    App.sendMessage(`Mình đang xem tài liệu "${doc.title}" (${doc.subject || 'chưa rõ môn'}, ${this.getLevelLabel(doc.level)}). Hãy hướng dẫn phương pháp ôn tập và cách giải các dạng bài thường gặp của đề này. Nếu mình gửi nội dung hoặc ảnh chụp câu cụ thể, hãy giải chi tiết từng bước.`);
   },
 
   sendPreviewDocToAI() {
@@ -3872,6 +3894,11 @@ ${systemInstruction}` }] },
 
   async generate(contents, systemInstruction, mode, complexity, signal, onChunk) {
     this.lastIncomplete = false;
+    if (State.isTakingExam) { // lớp chặn thứ hai ở tầng gửi request
+      const lockErr = new Error(ExamLock.MESSAGE);
+      lockErr.isFormatted = true;
+      throw lockErr;
+    }
     const useLiteFirst = mode === 'fast';
     const primaryList = useLiteFirst
       ? [Config.FAST_MODEL, Config.DEFAULT_MODEL]
@@ -5296,6 +5323,17 @@ const StreakStoryExporter = {
 };
 
 /* ============================================================
+   KHÓA AI KHI ĐANG LÀM ĐỀ THI THỬ (một cờ trung tâm: State.isTakingExam)
+   ============================================================ */
+const ExamLock = {
+  MESSAGE: 'Xin lỗi, bạn đang trong quá trình làm bài kiểm tra. Hãy tập trung làm thật tốt và nếu có vấn đề hãy hỏi mình sau khi nộp bài xong nhé 😊',
+  active() { return !!State.isTakingExam; },
+  begin(source) { State.isTakingExam = true; State.examSource = source || null; document.body.classList.add('exam-locked'); },
+  end() { State.isTakingExam = false; State.examSource = null; document.body.classList.remove('exam-locked'); },
+  guard() { if (!this.active()) return false; App.showToast(this.MESSAGE); return true; }
+};
+
+/* ============================================================
    ĐỀ THI THỬ: Azota (iframe) + bản dự phòng nội bộ
    - Danh sách: bảng azota_exams (chỉ is_active = true)
    - Mở khóa: thắp lửa streak (mini-quiz 3 câu/ngày)
@@ -5320,7 +5358,7 @@ const AzotaExams = {
     { q: '1 byte bằng bao nhiêu bit?', o: ['4', '8', '16', '1024'], c: 1, e: '1 byte = 8 bit.' }
   ],
   exams: [], subject: 'all', selectedId: null, current: null, pending: null,
-  loaded: false, loading: false, error: '', fbCache: {}, quiz: null, _t: null, _vp: null, _mq: null,
+  loaded: false, loading: false, error: '', fbCache: {}, quiz: null, _t: null, _vp: null, _mq: null, _timer: null, _tStart: 0, review: null,
 
   esc(v) { return Renderer.escapeHtml(String(v ?? '')); },
   norm(v) { return String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); },
@@ -5402,7 +5440,70 @@ const AzotaExams = {
     if (!this.loaded) this.load(); else this.render();
     if (!this.current) this.showPane('<div class="text-sm text-center py-10" style="color: var(--text-muted);">Chọn một đề ở danh sách để bắt đầu.</div>');
   },
-  close() { this.exitFs(); document.getElementById('azotaModal').classList.replace('flex', 'hidden'); },
+  // ----- Phiên làm bài: đồng hồ, xác nhận rời bài, dọn dẹp -----
+  fmtTime(ms) {
+    const t = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), sec = t % 60;
+    const two = (n) => String(n).padStart(2, '0');
+    return h > 0 ? `${two(h)}:${two(m)}:${two(sec)}` : `${two(m)}:${two(sec)}`;
+  },
+  elapsed() { return this._tStart ? Date.now() - this._tStart : 0; },
+  startTimer() {
+    this.stopTimer();
+    this._tStart = Date.now();
+    const el = document.getElementById('azotaTimer');
+    el.classList.remove('hidden');
+    const tick = () => { el.textContent = `⏱ ${this.fmtTime(this.elapsed())}`; };
+    tick();
+    this._timer = setInterval(tick, 1000);
+  },
+  stopTimer() { if (this._timer) { clearInterval(this._timer); this._timer = null; } },
+  hideTimer() { document.getElementById('azotaTimer').classList.add('hidden'); },
+  endExam() { this.stopTimer(); this.hideTimer(); this._tStart = 0; ExamLock.end(); },
+  confirmLeave() {
+    return !ExamLock.active() || window.confirm('Bạn đang làm bài. Thoát bây giờ sẽ hủy bài làm hiện tại và mở lại AI. Bạn chắc chắn muốn thoát?');
+  },
+  resetStage() {
+    this.quiz = null; this.review = null; this.current = null; this.selectedId = null;
+    clearTimeout(this._t);
+    document.getElementById('azotaFrame').removeAttribute('src');
+    document.getElementById('azotaCurrentTitle').textContent = 'Chọn một đề để bắt đầu';
+    document.getElementById('azotaOpenTab').classList.add('hidden');
+    this.showPane('<div class="text-sm text-center py-10" style="color: var(--text-muted);">Chọn một đề ở danh sách để bắt đầu.</div>');
+    this.render();
+  },
+  leaveExam() {
+    if (ExamLock.active()) {
+      if (!this.confirmLeave()) return;
+      this.endExam(); this.resetStage();
+    }
+    this.exitFs();
+  },
+  finishAzota() {
+    if (!ExamLock.active()) return;
+    if (!window.confirm('Xác nhận bạn đã nộp bài trên Azota? AI sẽ được mở lại.')) return;
+    this.endExam();
+    App.showToast('✅ Đã kết thúc phiên làm bài, AI đã mở lại.');
+  },
+  close() {
+    if (ExamLock.active()) {
+      if (!this.confirmLeave()) return;
+      this.endExam(); this.resetStage();
+    }
+    this.exitFs();
+    document.getElementById('azotaModal').classList.replace('flex', 'hidden');
+  },
+  // "Giải câu này": chỉ dùng được sau khi đã nộp bài (lúc đó khóa AI đã mở)
+  explainQuestion(i) {
+    if (ExamLock.guard()) return;
+    const r = this.review, x = r?.questions?.[i];
+    if (!x) return;
+    const L = (k) => String.fromCharCode(65 + k);
+    const chosen = r.ans[i] == null ? 'bỏ trống' : `${L(r.ans[i])}. ${x.options[r.ans[i]]}`;
+    const prompt = `Giải thích chi tiết từng bước câu trắc nghiệm sau:\n\nCâu hỏi: ${x.q}\n${x.options.map((o, k) => `${L(k)}. ${o}`).join('\n')}\n\nĐáp án đúng của đề: ${L(x.correct)}. ${x.options[x.correct]}\nMình đã chọn: ${chosen}.\nHãy giải thích vì sao đáp án đúng là đúng, vì sao các đáp án còn lại chưa đúng và chỉ ra chỗ mình dễ nhầm.`;
+    this.close();
+    App.setMode('direct');
+    App.sendMessage(prompt);
+  },
 
   async load() {
     if (this.loading) return;
@@ -5465,6 +5566,7 @@ const AzotaExams = {
   request(id, mode) {
     const ex = this.exams.find(e => e.id === id);
     if (!ex) return;
+    if (ExamLock.active()) { if (!this.confirmLeave()) return; this.endExam(); }
     this.selectedId = id; this.current = ex;
     document.getElementById('azotaCurrentTitle').textContent = ex.title;
     this.render();
@@ -5481,6 +5583,7 @@ const AzotaExams = {
     document.getElementById('azotaPane').classList.add('hidden');
     document.getElementById('azotaFrameWrap').classList.remove('hidden');
     document.getElementById('azotaFooter').classList.remove('hidden');
+    ExamLock.begin('azota');
     banner.classList.add('hidden');
     clearTimeout(this._t);
     if (frame.getAttribute('src') !== ex.embedUrl) {
@@ -5534,7 +5637,11 @@ const AzotaExams = {
     }
   },
 
-  startQuiz(cfg) { this.quiz = { ...cfg, i: 0, ans: [], done: false }; this.renderQuiz(); },
+  startQuiz(cfg) {
+    this.quiz = { ...cfg, i: 0, ans: [], done: false };
+    if (cfg.mode === 'exam') { ExamLock.begin('internal'); this.startTimer(); } else { this.stopTimer(); this.hideTimer(); }
+    this.renderQuiz();
+  },
 
   renderQuiz() {
     const q = this.quiz, cur = q.questions[q.i], instant = q.mode === 'gate', picked = q.ans[q.i];
@@ -5551,10 +5658,11 @@ const AzotaExams = {
       ? btn(last ? 'Hoàn thành 🔥' : 'Câu tiếp theo →', last ? 'AzotaExams.finishGate()' : 'AzotaExams.nav(1)', true, picked == null)
       : `${btn('← Trước', 'AzotaExams.nav(-1)', false, q.i === 0)}${last ? btn('Nộp bài', 'AzotaExams.submitExam()', true) : btn('Sau →', 'AzotaExams.nav(1)', true)}`;
     this.showPane(`<div class="azota-quiz max-w-2xl mx-auto">
-      <div class="flex items-center justify-between text-xs mb-2" style="color: var(--text-muted);"><span>${this.esc(q.title)}</span><span>Câu ${q.i + 1}/${q.questions.length}${instant ? '' : ` · đã chọn ${q.ans.filter(a => a != null).length}`}</span></div>
+      <div class="flex items-center justify-between text-xs mb-2" style="color: var(--text-muted);"><span>${this.esc(q.title)}${instant ? '' : ' · 🔒 AI tạm khóa'}</span><span>Câu ${q.i + 1}/${q.questions.length}${instant ? '' : ` · đã chọn ${q.ans.filter(a => a != null).length}`}</span></div>
       <div class="h-1.5 rounded-full mb-4 overflow-hidden" style="background-color: var(--bg-surface-hover);"><div class="h-full" style="width: ${pct}%; background-color: var(--accent);"></div></div>
       <div class="text-base font-semibold mb-4 leading-relaxed">${this.esc(cur.q)}</div>
       <div class="space-y-2.5">${opts}</div>
+      ${instant ? '' : '<div class="mt-3"><button type="button" disabled class="px-3 py-1.5 rounded-full text-xs font-semibold border opacity-50 cursor-not-allowed" style="border-color: var(--border-subtle);">🔒 Giải câu này (mở sau khi nộp bài)</button></div>'}
       ${locked ? `<div class="mt-3 text-xs p-3 rounded-xl" style="background-color: var(--bg-surface); color: var(--text-secondary);">${picked === cur.correct ? '✅ Chính xác! ' : '❌ Chưa đúng. '}${this.esc(cur.explanation)}</div>` : ''}
       <div class="azota-nav mt-5 flex items-center justify-between gap-2">${nav}</div></div>`);
   },
@@ -5577,6 +5685,10 @@ const AzotaExams = {
 
   submitExam() {
     const q = this.quiz, total = q.questions.length;
+    const elapsed = this.elapsed();
+    this.stopTimer();            // dừng đồng hồ khi nộp bài
+    ExamLock.end();              // mở lại AI
+    this.review = { questions: q.questions, ans: [...q.ans] };
     const correct = q.questions.reduce((n, x, i) => n + (q.ans[i] === x.correct ? 1 : 0), 0);
     q.done = true;
     this.saveProgress(q.examId, correct, total);
@@ -5587,12 +5699,13 @@ const AzotaExams = {
       return `<div class="p-3 rounded-2xl border text-sm" style="border-color: ${ok ? '#16a34a' : '#dc2626'}; background-color: var(--bg-surface);">
         <div class="font-semibold mb-1">${ok ? '✅' : '❌'} Câu ${i + 1}. ${this.esc(x.q)}</div>
         <div class="text-xs" style="color: var(--text-secondary);">Bạn chọn: ${q.ans[i] == null ? '(bỏ trống)' : this.esc(x.options[q.ans[i]])} · Đáp án đúng: <b>${this.esc(x.options[x.correct])}</b></div>
-        ${x.explanation ? `<div class="text-xs mt-1" style="color: var(--text-muted);">${this.esc(x.explanation)}</div>` : ''}</div>`;
+        ${x.explanation ? `<div class="text-xs mt-1" style="color: var(--text-muted);">${this.esc(x.explanation)}</div>` : ''}
+        <button type="button" onclick="AzotaExams.explainQuestion(${i})" class="mt-2 px-3 py-1 rounded-full text-[11px] font-semibold border hover:opacity-90" style="border-color: var(--border-subtle);">💡 Giải câu này</button></div>`;
     }).join('');
     this.showPane(`<div class="max-w-2xl mx-auto azota-safe-bottom">
       <div class="text-center mb-5"><div class="text-4xl mb-1">${pct >= 80 ? '🏆' : pct >= 50 ? '👍' : '💪'}</div>
         <div class="text-2xl font-bold">${correct}/${total} câu đúng (${pct}%)</div>
-        <div class="text-xs mt-1" style="color: var(--text-muted);">Kết quả đã được lưu vào tiến độ của bạn.</div></div>
+        <div class="text-xs mt-1" style="color: var(--text-muted);">Thời gian làm bài: ${this.fmtTime(elapsed)} · Kết quả đã lưu vào tiến độ của bạn.</div></div>
       <div class="space-y-2.5">${review}</div>
       <div class="mt-5 flex justify-center gap-2"><button onclick="AzotaExams.startFallback(AzotaExams.current)" class="px-4 py-2 rounded-full text-sm font-semibold" style="background-color: var(--accent); color: #fff;">Làm lại</button></div></div>`);
   }
@@ -6288,6 +6401,7 @@ ${f.textContent || '(File không có text trích xuất được)'}`)
 
   async sendMessage(overrideText = null) {
     if (State.isGenerating) return;
+    if (ExamLock.guard()) return; // đang làm đề thi thử: khóa AI
 
     const inputEl = document.getElementById('promptInput');
     const text = (overrideText !== null ? overrideText : inputEl.value).trim();
